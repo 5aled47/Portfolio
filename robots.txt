@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /resume-source/
 
 # All pages, including the case studies under /work/, are public and indexable.
-# Add the sitemap line once the public site URL is confirmed (see DEPLOYMENT-NOTES.md):
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml
+# /resume-source/ only holds the HTML source of the résumé PDF.
+Sitemap: https://portfolio-ifxkv.sevalla.page/sitemap.xml

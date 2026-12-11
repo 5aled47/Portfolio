@@ -14,9 +14,14 @@
 <meta property="og:description" content="Advanced troubleshooting across the managed-hosting stack, and a 98.1% personal CSAT in 2024 (team average 97.7%).">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Khaled Barbar">
-<meta name="twitter:card" content="summary">
-<!-- Domain-dependent tags (canonical, og:url, og:image) are added once the public URL is confirmed.
-     See DEPLOYMENT-NOTES.md; share image ready at /assets/og/kinsta-customer-experience.jpg. -->
+<link rel="canonical" href="https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html">
+<meta property="og:url" content="https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html">
+<meta property="og:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/kinsta-customer-experience.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Kinsta case study by Khaled Barbar, where infrastructure meets customer experience.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/kinsta-customer-experience.jpg">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
@@ -27,32 +32,37 @@
   "headline": "Where infrastructure meets customer experience",
   "description": "How Khaled Barbar, Support Engineer at Kinsta (2022 to 2025), troubleshot issues across WordPress, PHP, databases, Nginx, DNS and SSL, and reached a 98.1% personal customer satisfaction score in 2024 against a 97.7% team average.",
   "inLanguage": "en",
+  "url": "https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html",
+  "mainEntityOfPage": "https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html",
+  "image": "https://portfolio-ifxkv.sevalla.page/assets/og/kinsta-customer-experience.jpg",
   "datePublished": "2026-12-11",
   "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
-    "@id": "/#person",
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person",
     "name": "Khaled Barbar",
+    "url": "https://portfolio-ifxkv.sevalla.page/",
     "sameAs": [
       "https://www.linkedin.com/in/kh-barbar/"
     ]
   },
   "publisher": {
-    "@id": "/#person"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person"
   },
   "about": {
     "@type": "Organization",
     "name": "Kinsta"
   },
   "isPartOf": {
-    "@id": "/#website"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#website"
   }
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
 <style>
@@ -81,12 +91,14 @@
   .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
 
   /* ---- right-side dot rail (auto-built from .page[data-label]) ---- */
-  .rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:11px;align-items:center;}
-  .rail button{position:relative;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted);background:transparent;cursor:pointer;padding:0;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
-  .rail button:hover{border-color:var(--pop);transform:scale(1.3);}
-  .rail button[aria-current="true"]{background:var(--pop);border-color:var(--pop);}
+  .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:0;align-items:center;}
+  /* 24px touch target; the visible 9px dot is ::before */
+  .rail button{position:relative;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .rail button::before{content:"";position:absolute;left:7.5px;top:7.5px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid var(--muted);background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .rail button:hover::before{border-color:var(--pop);transform:scale(1.3);}
+  .rail button[aria-current="true"]::before{background:var(--pop);border-color:var(--pop);}
   .rail button::after{
-    content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    content:attr(data-label);position:absolute;right:26px;top:50%;transform:translateY(-50%);
     white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
     color:var(--ink);background:rgba(10,13,16,.86);border:1px solid var(--line);border-radius:999px;
     padding:5px 11px;opacity:0;pointer-events:none;transition:opacity .18s ease;
@@ -175,6 +187,40 @@
   .conv .hub{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
   .conv text{font-family:var(--body);}
 
+  /* ---- case-study diagram (SVG, desktop and phone variants) ---- */
+  .diagram{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);}
+  .diagram svg{display:block;width:100%;height:auto;color:var(--pop);}
+  .diagram .dg--sm{display:none;max-width:420px;margin:0 auto;}
+  .diagram figcaption{margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:80ch;}
+  .dg text{font-family:var(--body);}
+  .dg .box{fill:#151922;stroke:#3a3f4d;stroke-width:1.2;}
+  .dg .box--hi{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .dg .box--res{fill:color-mix(in srgb,currentColor 9%,#11141a);stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;}
+  .dg .box--src{fill:#13161d;stroke:#4a5060;}
+  .dg .t{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:16px;}
+  .dg .t--sm{font-size:15px;}
+  .dg .s{fill:#a7acb7;font-size:12.5px;}
+  .dg .s--sm{font-size:12.5px;}
+  .dg .s--xs{font-size:11px;fill:#8d929e;}
+  .dg .k{fill:currentColor;font-size:11px;font-weight:700;letter-spacing:.14em;}
+  .dg .k--muted{fill:#9498a3;}
+  .dg .num{fill:currentColor;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  .dg .n{fill:currentColor;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;}
+  .dg .v{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:14px;}
+  .dg .ln{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;}
+  .dg .ln--thin{stroke-opacity:.28;stroke-width:1.1;}
+  .dg .ln--trace{stroke-opacity:.85;stroke-width:2;stroke-dasharray:5 6;}
+  .dg .ln--back{stroke:#9498a3;stroke-opacity:.6;stroke-dasharray:2 5;}
+  .dg .ah{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dg .dot{fill:currentColor;}
+  .dg .track{fill:rgba(255,255,255,.06);}
+  .dg .bar--before{fill:#5b6070;}
+  .dg .bar--after{fill:currentColor;}
+  @media (max-width:700px){
+    .diagram .dg--lg{display:none;}
+    .diagram .dg--sm{display:block;}
+  }
+
   /* close slide */
   .page.close{min-height:64vh;}
   .close .page__inner{text-align:center;}
@@ -237,17 +283,17 @@
   <div class="cover__bg" aria-hidden="true"></div>
   <div class="page__glow" aria-hidden="true"></div>
   <div class="page__inner">
-    <p class="eyebrow reveal">Kinsta &middot; Case study</p>
-    <h1 class="reveal" id="cover-h">Where infrastructure meets customer experience</h1>
-    <p class="lead reveal">As a Support Engineer at Kinsta, I worked on customer issues that could start anywhere in the hosting stack, and saw how directly infrastructure work shapes the way customers feel about a service.</p>
-    <div class="meta-row reveal">
+    <p class="eyebrow">Kinsta &middot; Case study</p>
+    <h1 id="cover-h">Where infrastructure meets customer experience</h1>
+    <p class="lead">As a Support Engineer at Kinsta, I worked on customer issues that could start anywhere in the hosting stack, and saw how directly infrastructure work shapes the way customers feel about a service.</p>
+    <div class="meta-row">
       <span>Role: <b>Support Engineer</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Company: <b>Kinsta, premium managed WordPress hosting</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>When: <b>Jan 2022 &ndash; Oct 2025</b></span>
     </div>
-    <div class="stats reveal">
+    <div class="stats">
       <div class="stat"><b>98.1%</b><span>My personal customer satisfaction score, 2024</span></div>
       <div class="stat stat--muted"><b>97.7%</b><span>Team average for the same year</span></div>
     </div>
@@ -312,23 +358,13 @@
   <div class="page__inner">
     <p class="idx reveal"><span class="bar" aria-hidden="true"></span> My approach</p>
     <h2 class="slide-h reveal" id="approach-h">Work through the layers, follow the evidence</h2>
-    <div class="twocol">
-      <div>
-        <p class="body reveal">I start by reproducing the problem, then narrow it down one layer at a time, using logs, command-line tools and the data itself rather than assumptions.</p>
-        <p class="body reveal">Once the cause is clear, both the fix and the explanation to the customer can be specific. That&rsquo;s what turns a resolved ticket into a customer who trusts the next answer too.</p>
-      </div>
-      <div class="reveal">
-        <ol class="layers" aria-label="The layers behind one support conversation">
-          <li><b>Customer experience</b><span>what the customer sees</span></li>
-          <li><b>Edge</b><span>DNS &middot; Cloudflare &middot; SSL</span></li>
-          <li><b>Web server</b><span>Nginx</span></li>
-          <li><b>Application</b><span>WordPress &middot; PHP &middot; deployments</span></li>
-          <li><b>Database</b><span>MariaDB &middot; SQL</span></li>
-          <li><b>Platform</b><span>Google Cloud Platform &middot; LXD</span></li>
-        </ol>
-        <p class="layers__cap">The layers a single issue can pass through, from the customer&rsquo;s view down to the platform.</p>
-      </div>
-    </div>
+    <p class="body reveal">I start by reproducing the problem, then narrow it down one layer at a time, using logs, command-line tools and the data itself rather than assumptions.</p>
+    <p class="body reveal">Once the cause is clear, both the fix and the explanation to the customer can be specific. That&rsquo;s what turns a resolved ticket into a customer who trusts the next answer too.</p>
+    <figure class="diagram reveal">
+      <svg class="dg dg--lg" viewBox="0 0 880 431" role="img" aria-labelledby="kd-t kd-d" focusable="false"><title id="kd-t">Layered troubleshooting: how a support investigation moves through the stack</title><desc id="kd-d">Six stacked layers, top to bottom: Customer experience (what the customer reports and sees); DNS · Cloudflare · SSL (edge: domains, proxying, certificates); Nginx (web server: responses, redirects, caching); WordPress · PHP (application: core, plugins, themes, code); MariaDB · SQL (database: data and queries); Google Cloud Platform · LXD (platform the sites run on). An investigation arrow runs down through the layers to the cause, and a return arrow carries the fix and a clear explanation back up to the customer.</desc><path class="ln ln--trace" d="M120 51.0V391.0"/><path class="ah" d="M113 398.0L120 405.0L127 398.0"/><rect class="box box--hi" x="170" y="24" width="600" height="54" rx="12"/><text class="num" x="192" y="57">01</text><text class="t" x="232" y="57">Customer experience</text><text class="s" x="748" y="57" text-anchor="end">What the customer reports and sees</text><circle class="dot" cx="120" cy="51.0" r="5"/><path class="ln" d="M126 51.0H164"/><rect class="box" x="170" y="92" width="600" height="54" rx="12"/><text class="num" x="192" y="125">02</text><text class="t" x="232" y="125">DNS · Cloudflare · SSL</text><text class="s" x="748" y="125" text-anchor="end">Edge: domains, proxying, certificates</text><circle class="dot" cx="120" cy="119.0" r="5"/><path class="ln" d="M126 119.0H164"/><rect class="box" x="170" y="160" width="600" height="54" rx="12"/><text class="num" x="192" y="193">03</text><text class="t" x="232" y="193">Nginx</text><text class="s" x="748" y="193" text-anchor="end">Web server: responses, redirects, caching</text><circle class="dot" cx="120" cy="187.0" r="5"/><path class="ln" d="M126 187.0H164"/><rect class="box" x="170" y="228" width="600" height="54" rx="12"/><text class="num" x="192" y="261">04</text><text class="t" x="232" y="261">WordPress · PHP</text><text class="s" x="748" y="261" text-anchor="end">Application: core, plugins, themes, code</text><circle class="dot" cx="120" cy="255.0" r="5"/><path class="ln" d="M126 255.0H164"/><rect class="box" x="170" y="296" width="600" height="54" rx="12"/><text class="num" x="192" y="329">05</text><text class="t" x="232" y="329">MariaDB · SQL</text><text class="s" x="748" y="329" text-anchor="end">Database: data and queries</text><circle class="dot" cx="120" cy="323.0" r="5"/><path class="ln" d="M126 323.0H164"/><rect class="box" x="170" y="364" width="600" height="54" rx="12"/><text class="num" x="192" y="397">06</text><text class="t" x="232" y="397">Google Cloud Platform · LXD</text><text class="s" x="748" y="397" text-anchor="end">Platform the sites run on</text><circle class="dot" cx="120" cy="391.0" r="5"/><path class="ln" d="M126 391.0H164"/><path class="ln ln--trace" d="M120 397.0V403.0"/><text class="k" x="96" y="207.5" text-anchor="middle" transform="rotate(-90 96 207.5)">INVESTIGATE: FOLLOW THE EVIDENCE</text><path class="ln ln--back" d="M800 391.0V59.0"/><path class="ah" d="M793 58.0L800 51.0L807 58.0"/><text class="k k--muted" x="826" y="207.5" text-anchor="middle" transform="rotate(90 826 207.5)">RESOLVE AND EXPLAIN</text></svg>
+      <svg class="dg dg--sm" viewBox="0 0 360 479" role="img" aria-labelledby="km-t km-d" focusable="false"><title id="km-t">Layered troubleshooting: how a support investigation moves through the stack</title><desc id="km-d">Six stacked layers, top to bottom: Customer experience (what the customer reports and sees); DNS · Cloudflare · SSL (edge: domains, proxying, certificates); Nginx (web server: responses, redirects, caching); WordPress · PHP (application: core, plugins, themes, code); MariaDB · SQL (database: data and queries); Google Cloud Platform · LXD (platform the sites run on). An investigation arrow runs down through the layers to the cause, and a return arrow carries the fix and a clear explanation back up to the customer.</desc><path class="ln ln--trace" d="M18 45.0V445.0"/><path class="ah" d="M11 446.0L18 453.0L25 446.0"/><rect class="box box--hi" x="44" y="12" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="40">Customer experience</text><text class="s s--sm" x="60" y="62">What the customer reports and sees</text><circle class="dot" cx="18" cy="45.0" r="5"/><rect class="box" x="44" y="90" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="118">DNS · Cloudflare · SSL</text><text class="s s--sm" x="60" y="140">Edge: domains, proxying, certificates</text><circle class="dot" cx="18" cy="123.0" r="5"/><rect class="box" x="44" y="168" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="196">Nginx</text><text class="s s--sm" x="60" y="218">Web server: responses, redirects, caching</text><circle class="dot" cx="18" cy="201.0" r="5"/><rect class="box" x="44" y="246" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="274">WordPress · PHP</text><text class="s s--sm" x="60" y="296">Application: core, plugins, themes, code</text><circle class="dot" cx="18" cy="279.0" r="5"/><rect class="box" x="44" y="324" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="352">MariaDB · SQL</text><text class="s s--sm" x="60" y="374">Database: data and queries</text><circle class="dot" cx="18" cy="357.0" r="5"/><rect class="box" x="44" y="402" width="300" height="66" rx="12"/><text class="t t--sm" x="60" y="430">Google Cloud Platform · LXD</text><text class="s s--sm" x="60" y="452">Platform the sites run on</text><circle class="dot" cx="18" cy="435.0" r="5"/></svg>
+      <figcaption>Layered troubleshooting. An issue the customer sees at the top can start in any layer below it, so I work down through the evidence to the cause, then bring the fix and a clear explanation back up to the customer. The platform layers were built and run by Kinsta&rsquo;s engineering and systems teams.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -398,7 +434,7 @@
     <p class="lead2 reveal">Two more stories from my career, or head back to the full portfolio.</p>
     <div class="more reveal">
       <a href="whc-support-operations.html">
-        <span class="co">WHC &middot; 2017&ndash;2021</span>
+        <span class="co">Web Hosting Canada (WHC) &middot; 2017&ndash;2021</span>
         <span class="t">Leading a support organization through growth</span>
         <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
       </a>
@@ -453,8 +489,6 @@
   slides.forEach(function(s){ spy.observe(s); });
 </script>
 
-<!-- Jig Studio (https://github.com/mullinsben/jig-studio): does nothing until someone adds ?jig to the URL. Then the page becomes measurable: nudge crops, type, buttons and spacing within the site's own scales, audit accessibility, copy a patch for your AI. -->
-<script>if(location.search.indexOf('jig')>-1){var j=document.createElement('script');j.src='https://cdn.jsdelivr.net/gh/mullinsben/jig-studio@v0.1.1/jig.js';document.body.appendChild(j);}</script>
 
 </body>
 </html>

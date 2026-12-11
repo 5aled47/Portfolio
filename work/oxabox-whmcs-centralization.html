@@ -14,9 +14,14 @@
 <meta property="og:description" content="Centralizing and standardizing WHMCS operations across 11 sources, saving about 10 hours of work per week.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Khaled Barbar">
-<meta name="twitter:card" content="summary">
-<!-- Domain-dependent tags (canonical, og:url, og:image) are added once the public URL is confirmed.
-     See DEPLOYMENT-NOTES.md; share image ready at /assets/og/oxabox-whmcs-centralization.jpg. -->
+<link rel="canonical" href="https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html">
+<meta property="og:url" content="https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html">
+<meta property="og:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/oxabox-whmcs-centralization.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Oxabox case study by Khaled Barbar, eleven sources, one WHMCS operation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/oxabox-whmcs-centralization.jpg">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
@@ -27,32 +32,37 @@
   "headline": "Eleven sources, one WHMCS operation",
   "description": "How Khaled Barbar, Operations Manager at Oxabox in 2021, centralized WHMCS operations spread across 11 different sources and saved approximately 10 hours of work per week.",
   "inLanguage": "en",
+  "url": "https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html",
+  "mainEntityOfPage": "https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html",
+  "image": "https://portfolio-ifxkv.sevalla.page/assets/og/oxabox-whmcs-centralization.jpg",
   "datePublished": "2026-12-11",
   "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
-    "@id": "/#person",
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person",
     "name": "Khaled Barbar",
+    "url": "https://portfolio-ifxkv.sevalla.page/",
     "sameAs": [
       "https://www.linkedin.com/in/kh-barbar/"
     ]
   },
   "publisher": {
-    "@id": "/#person"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person"
   },
   "about": {
     "@type": "Organization",
     "name": "Oxabox"
   },
   "isPartOf": {
-    "@id": "/#website"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#website"
   }
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
 <style>
@@ -81,12 +91,14 @@
   .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
 
   /* ---- right-side dot rail (auto-built from .page[data-label]) ---- */
-  .rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:11px;align-items:center;}
-  .rail button{position:relative;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted);background:transparent;cursor:pointer;padding:0;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
-  .rail button:hover{border-color:var(--pop);transform:scale(1.3);}
-  .rail button[aria-current="true"]{background:var(--pop);border-color:var(--pop);}
+  .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:0;align-items:center;}
+  /* 24px touch target; the visible 9px dot is ::before */
+  .rail button{position:relative;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .rail button::before{content:"";position:absolute;left:7.5px;top:7.5px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid var(--muted);background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .rail button:hover::before{border-color:var(--pop);transform:scale(1.3);}
+  .rail button[aria-current="true"]::before{background:var(--pop);border-color:var(--pop);}
   .rail button::after{
-    content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    content:attr(data-label);position:absolute;right:26px;top:50%;transform:translateY(-50%);
     white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
     color:var(--ink);background:rgba(10,13,16,.86);border:1px solid var(--line);border-radius:999px;
     padding:5px 11px;opacity:0;pointer-events:none;transition:opacity .18s ease;
@@ -175,6 +187,40 @@
   .conv .hub{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
   .conv text{font-family:var(--body);}
 
+  /* ---- case-study diagram (SVG, desktop and phone variants) ---- */
+  .diagram{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);}
+  .diagram svg{display:block;width:100%;height:auto;color:var(--pop);}
+  .diagram .dg--sm{display:none;max-width:420px;margin:0 auto;}
+  .diagram figcaption{margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:80ch;}
+  .dg text{font-family:var(--body);}
+  .dg .box{fill:#151922;stroke:#3a3f4d;stroke-width:1.2;}
+  .dg .box--hi{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .dg .box--res{fill:color-mix(in srgb,currentColor 9%,#11141a);stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;}
+  .dg .box--src{fill:#13161d;stroke:#4a5060;}
+  .dg .t{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:16px;}
+  .dg .t--sm{font-size:15px;}
+  .dg .s{fill:#a7acb7;font-size:12.5px;}
+  .dg .s--sm{font-size:12.5px;}
+  .dg .s--xs{font-size:11px;fill:#8d929e;}
+  .dg .k{fill:currentColor;font-size:11px;font-weight:700;letter-spacing:.14em;}
+  .dg .k--muted{fill:#9498a3;}
+  .dg .num{fill:currentColor;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  .dg .n{fill:currentColor;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;}
+  .dg .v{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:14px;}
+  .dg .ln{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;}
+  .dg .ln--thin{stroke-opacity:.28;stroke-width:1.1;}
+  .dg .ln--trace{stroke-opacity:.85;stroke-width:2;stroke-dasharray:5 6;}
+  .dg .ln--back{stroke:#9498a3;stroke-opacity:.6;stroke-dasharray:2 5;}
+  .dg .ah{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dg .dot{fill:currentColor;}
+  .dg .track{fill:rgba(255,255,255,.06);}
+  .dg .bar--before{fill:#5b6070;}
+  .dg .bar--after{fill:currentColor;}
+  @media (max-width:700px){
+    .diagram .dg--lg{display:none;}
+    .diagram .dg--sm{display:block;}
+  }
+
   /* close slide */
   .page.close{min-height:64vh;}
   .close .page__inner{text-align:center;}
@@ -237,17 +283,17 @@
   <div class="cover__bg" aria-hidden="true"></div>
   <div class="page__glow" aria-hidden="true"></div>
   <div class="page__inner">
-    <p class="eyebrow reveal">Oxabox &middot; Case study</p>
-    <h1 class="reveal" id="cover-h">Eleven sources, one WHMCS operation</h1>
-    <p class="lead reveal">As Operations Manager at Oxabox, I centralized WHMCS operations that were spread across 11 different sources, saving approximately 10 hours of work every week.</p>
-    <div class="meta-row reveal">
+    <p class="eyebrow">Oxabox &middot; Case study</p>
+    <h1 id="cover-h">Eleven sources, one WHMCS operation</h1>
+    <p class="lead">As Operations Manager at Oxabox, I centralized WHMCS operations that were spread across 11 different sources, saving approximately 10 hours of work every week.</p>
+    <div class="meta-row">
       <span>Role: <b>Operations Manager</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Focus: <b>WHMCS, process standardization, system integration</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>When: <b>Mar 2021 &ndash; Sep 2021</b></span>
     </div>
-    <div class="stats reveal">
+    <div class="stats">
       <div class="stat"><b>11 &#8594; 1</b><span>Sources brought into one WHMCS operation</span></div>
       <div class="stat"><b>~10 h</b><span>Work saved per week</span></div>
     </div>
@@ -310,43 +356,13 @@
   <div class="page__inner">
     <p class="idx reveal"><span class="bar" aria-hidden="true"></span> My approach</p>
     <h2 class="slide-h reveal" id="approach-h">Map, standardize, centralize</h2>
-    <div class="twocol">
-      <div>
-        <p class="body reveal">The work came down to three steps: understand how each source was being used, agree on one standard process, and then bring operations together in one place.</p>
-        <p class="body reveal">The aim was for the improvement to come from simplification, not from asking people to put in extra effort.</p>
-      </div>
-      <div class="reveal">
-        <svg class="conv" viewBox="0 0 420 300" role="img" aria-labelledby="conv-t">
-          <title id="conv-t">Eleven separate sources converging into one central WHMCS operation.</title>
-          <path class="ln" d="M44 22.0C170 22.0 200 150 300 150"/>
-          <path class="ln" d="M44 46.0C170 46.0 200 150 300 150"/>
-          <path class="ln" d="M44 70.0C170 70.0 200 150 300 150"/>
-          <path class="ln" d="M44 94.0C170 94.0 200 150 300 150"/>
-          <path class="ln" d="M44 118.0C170 118.0 200 150 300 150"/>
-          <path class="ln" d="M44 142.0C170 142.0 200 150 300 150"/>
-          <path class="ln" d="M44 166.0C170 166.0 200 150 300 150"/>
-          <path class="ln" d="M44 190.0C170 190.0 200 150 300 150"/>
-          <path class="ln" d="M44 214.0C170 214.0 200 150 300 150"/>
-          <path class="ln" d="M44 238.0C170 238.0 200 150 300 150"/>
-          <path class="ln" d="M44 262.0C170 262.0 200 150 300 150"/>
-          <circle class="src" cx="36" cy="22.0" r="8"/>
-          <circle class="src" cx="36" cy="46.0" r="8"/>
-          <circle class="src" cx="36" cy="70.0" r="8"/>
-          <circle class="src" cx="36" cy="94.0" r="8"/>
-          <circle class="src" cx="36" cy="118.0" r="8"/>
-          <circle class="src" cx="36" cy="142.0" r="8"/>
-          <circle class="src" cx="36" cy="166.0" r="8"/>
-          <circle class="src" cx="36" cy="190.0" r="8"/>
-          <circle class="src" cx="36" cy="214.0" r="8"/>
-          <circle class="src" cx="36" cy="238.0" r="8"/>
-          <circle class="src" cx="36" cy="262.0" r="8"/>
-          <circle class="hub" cx="340" cy="150" r="52"/>
-          <text x="340" y="146" text-anchor="middle" fill="#f3f4f7" font-size="15" font-weight="700" letter-spacing="1.5">WHMCS</text>
-          <text x="340" y="166" text-anchor="middle" fill="#9fb3c0" font-size="11" letter-spacing="1">one operation</text>
-          <text x="10" y="296" fill="#9498a3" font-size="11" letter-spacing="1">11 SOURCES</text>
-        </svg>
-      </div>
-    </div>
+    <p class="body reveal">The work came down to three steps: understand how each source was being used, agree on one standard process, and then bring operations together in one place.</p>
+    <p class="body reveal">The aim was for the improvement to come from simplification, not from asking people to put in extra effort.</p>
+    <figure class="diagram reveal">
+      <svg class="dg dg--lg" viewBox="0 0 920 330" role="img" aria-labelledby="od-t od-d" focusable="false"><title id="od-t">WHMCS centralization at Oxabox, before and after</title><desc id="od-d">Before: eleven separate operational sources. They pass through process mapping and standardization into one centralized WHMCS operation, with approximately 10 hours of work saved per week.</desc><text class="k k--muted" x="12" y="22">BEFORE: 11 OPERATIONAL SOURCES</text><rect class="box box--src" x="12" y="44" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="57">Source 1</text><path class="ln ln--thin" d="M166 53C230 53 230 188 286 188"/><rect class="box box--src" x="12" y="68" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="81">Source 2</text><path class="ln ln--thin" d="M166 77C230 77 230 188 286 188"/><rect class="box box--src" x="12" y="92" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="105">Source 3</text><path class="ln ln--thin" d="M166 101C230 101 230 188 286 188"/><rect class="box box--src" x="12" y="116" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="129">Source 4</text><path class="ln ln--thin" d="M166 125C230 125 230 188 286 188"/><rect class="box box--src" x="12" y="140" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="153">Source 5</text><path class="ln ln--thin" d="M166 149C230 149 230 188 286 188"/><rect class="box box--src" x="12" y="164" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="177">Source 6</text><path class="ln ln--thin" d="M166 173C230 173 230 188 286 188"/><rect class="box box--src" x="12" y="188" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="201">Source 7</text><path class="ln ln--thin" d="M166 197C230 197 230 188 286 188"/><rect class="box box--src" x="12" y="212" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="225">Source 8</text><path class="ln ln--thin" d="M166 221C230 221 230 188 286 188"/><rect class="box box--src" x="12" y="236" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="249">Source 9</text><path class="ln ln--thin" d="M166 245C230 245 230 188 286 188"/><rect class="box box--src" x="12" y="260" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="273">Source 10</text><path class="ln ln--thin" d="M166 269C230 269 230 188 286 188"/><rect class="box box--src" x="12" y="284" width="150" height="18" rx="6"/><text class="s s--xs" x="24" y="297">Source 11</text><path class="ln ln--thin" d="M166 293C230 293 230 188 286 188"/><rect class="box" x="290" y="136" width="190" height="104" rx="14"/><text class="t t--sm" x="306" y="182">Process mapping</text><text class="t t--sm" x="306" y="204">and standardization</text><path class="ln" d="M486 188H530"/><path class="ah" d="M528 182L534 188L528 194"/><circle class="box box--hi" cx="622" cy="188" r="84"/><text class="t" x="622" y="180" text-anchor="middle">One WHMCS</text><text class="t" x="622" y="202" text-anchor="middle">operation</text><text class="s" x="622" y="226" text-anchor="middle">centralized</text><path class="ln" d="M712 188H748"/><path class="ah" d="M746 182L752 188L746 194"/><rect class="box box--res" x="758" y="138" width="150" height="100" rx="14"/><text class="n" x="774" y="182">~10 h</text><text class="s" x="774" y="206">saved every week</text><text class="k" x="622" y="306" text-anchor="middle">AFTER</text></svg>
+      <svg class="dg dg--sm" viewBox="0 0 360 448" role="img" aria-labelledby="om-t om-d" focusable="false"><title id="om-t">WHMCS centralization at Oxabox, before and after</title><desc id="om-d">Before: eleven separate operational sources. They pass through process mapping and standardization into one centralized WHMCS operation, with approximately 10 hours of work saved per week.</desc><text class="k k--muted" x="12" y="16">BEFORE: 11 OPERATIONAL SOURCES</text><rect class="box box--src" x="12" y="30" width="78" height="26" rx="7"/><text class="s s--sm" x="51" y="48" text-anchor="middle">Source 1</text><rect class="box box--src" x="98" y="30" width="78" height="26" rx="7"/><text class="s s--sm" x="137" y="48" text-anchor="middle">Source 2</text><rect class="box box--src" x="184" y="30" width="78" height="26" rx="7"/><text class="s s--sm" x="223" y="48" text-anchor="middle">Source 3</text><rect class="box box--src" x="270" y="30" width="78" height="26" rx="7"/><text class="s s--sm" x="309" y="48" text-anchor="middle">Source 4</text><rect class="box box--src" x="12" y="64" width="78" height="26" rx="7"/><text class="s s--sm" x="51" y="82" text-anchor="middle">Source 5</text><rect class="box box--src" x="98" y="64" width="78" height="26" rx="7"/><text class="s s--sm" x="137" y="82" text-anchor="middle">Source 6</text><rect class="box box--src" x="184" y="64" width="78" height="26" rx="7"/><text class="s s--sm" x="223" y="82" text-anchor="middle">Source 7</text><rect class="box box--src" x="270" y="64" width="78" height="26" rx="7"/><text class="s s--sm" x="309" y="82" text-anchor="middle">Source 8</text><rect class="box box--src" x="12" y="98" width="78" height="26" rx="7"/><text class="s s--sm" x="51" y="116" text-anchor="middle">Source 9</text><rect class="box box--src" x="98" y="98" width="78" height="26" rx="7"/><text class="s s--sm" x="137" y="116" text-anchor="middle">Source 10</text><rect class="box box--src" x="184" y="98" width="78" height="26" rx="7"/><text class="s s--sm" x="223" y="116" text-anchor="middle">Source 11</text><path class="ln" d="M180 138V160"/><path class="ah" d="M174 158L180 164L186 158"/><rect class="box" x="12" y="170" width="336" height="66" rx="12"/><text class="t t--sm" x="28" y="198">Process mapping</text><text class="t t--sm" x="28" y="220">and standardization</text><path class="ln" d="M180 240V258"/><path class="ah" d="M174 256L180 262L186 256"/><rect class="box box--hi" x="12" y="268" width="336" height="66" rx="33"/><text class="t t--sm" x="180" y="297" text-anchor="middle">One centralized</text><text class="t t--sm" x="180" y="319" text-anchor="middle">WHMCS operation</text><path class="ln" d="M180 338V356"/><path class="ah" d="M174 354L180 360L186 354"/><rect class="box box--res" x="12" y="366" width="336" height="70" rx="12"/><text class="n" x="28" y="410">~10 h</text><text class="s s--sm" x="128" y="408">of work saved every week</text></svg>
+      <figcaption>Before and after. Operations that ran through 11 separate sources were mapped, standardized and brought into one WHMCS operation, saving approximately 10 hours of work per week. The sources are numbered rather than named to keep internal details private.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -416,7 +432,7 @@
         <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
       </a>
       <a href="whc-support-operations.html">
-        <span class="co">WHC &middot; 2017&ndash;2021</span>
+        <span class="co">Web Hosting Canada (WHC) &middot; 2017&ndash;2021</span>
         <span class="t">Leading a support organization through growth</span>
         <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
       </a>
@@ -466,8 +482,6 @@
   slides.forEach(function(s){ spy.observe(s); });
 </script>
 
-<!-- Jig Studio (https://github.com/mullinsben/jig-studio): does nothing until someone adds ?jig to the URL. Then the page becomes measurable: nudge crops, type, buttons and spacing within the site's own scales, audit accessibility, copy a patch for your AI. -->
-<script>if(location.search.indexOf('jig')>-1){var j=document.createElement('script');j.src='https://cdn.jsdelivr.net/gh/mullinsben/jig-studio@v0.1.1/jig.js';document.body.appendChild(j);}</script>
 
 </body>
 </html>

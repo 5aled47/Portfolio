@@ -2,38 +2,51 @@
 
 Professional portfolio of Khaled Barbar: Technical Support & Customer Success,
 Cloud & Hosting Infrastructure, Technical Operations & Team Leadership.
+Site: https://portfolio-ifxkv.sevalla.page/
 This file is a plain-language guide for AI agents and crawlers.
 
 ## About
 > Technical support and customer success professional with 10+ years of experience
-> across managed WordPress hosting, Linux and web infrastructure, databases,
-> enterprise application support, technical operations and team leadership.
+> across managed WordPress hosting, cloud and hosting infrastructure, Linux troubleshooting,
+> databases, enterprise application support, technical operations and team leadership.
 > Based in Lévis, Québec, Canada. Open to remote and hybrid opportunities across
 > Canada; authorized to work in Canada without sponsorship.
 > Languages: English (fluent), French (fluent), Arabic (native), Italian (advanced).
 > PMP certified. LinkedIn: https://www.linkedin.com/in/kh-barbar/
 
+## Career
+- Decide4Action: Level 2 Technical Support & Customer Success, Oct 2025 to present.
+- Kinsta: Support Engineer, Jan 2022 to Oct 2025.
+- Oxabox: Operations Manager, Mar 2021 to Sep 2021.
+- Web Hosting Canada (WHC): Web Solutions Specialist, then Team Lead (Feb 2017 to Aug 2018);
+  Customer Experience Manager (Aug 2018 to Feb 2021).
+
 ## Sections
-- Home: /
-- About (background, education, PMP): /#about
-- Experience (Decide4Action, Kinsta, Oxabox, WHC): /#experience
-- Case Studies: /#work
-  - Kinsta: where infrastructure meets customer experience: /work/kinsta-customer-experience
-  - WHC: leading a support organization through growth: /work/whc-support-operations
-  - Oxabox: eleven sources, one WHMCS operation: /work/oxabox-whmcs-centralization
-- Technical Expertise (interactive explorer): /#expertise
-- How I Work: /#how-i-work
-- Beyond Work: /#beyond
+- Home, with Impact at a glance: https://portfolio-ifxkv.sevalla.page/
+- About (what I bring, background, education, PMP): https://portfolio-ifxkv.sevalla.page/#about
+- Experience (Decide4Action, Kinsta, Oxabox, WHC): https://portfolio-ifxkv.sevalla.page/#experience
+- Case Studies: https://portfolio-ifxkv.sevalla.page/#work
+  - Kinsta: where infrastructure meets customer experience: https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html
+  - WHC: leading a support organization through growth: https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html
+  - Oxabox: eleven sources, one WHMCS operation: https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html
+- Technical Expertise (interactive explorer): https://portfolio-ifxkv.sevalla.page/#expertise
+- Projects & Experiments (personal, self-initiated work; not employer products): https://portfolio-ifxkv.sevalla.page/#projects
+  - Criterion: AI-Assisted Assessment Framework (personal framework and prototype)
+  - Job Search Buddy: An Interactive Job Research Prototype (self-initiated prototype):
+    https://jobsearchbuddy-a6etp.sevalla.page/#/jobs
+  - Personal Research Frameworks (private working models)
+- How I Work: https://portfolio-ifxkv.sevalla.page/#how-i-work
+- Beyond Work: https://portfolio-ifxkv.sevalla.page/#beyond
+- Résumé (PDF): https://portfolio-ifxkv.sevalla.page/assets/Khaled%20Barbar%20-%20Resume.pdf
 
 ## Verified achievements
-- Kinsta, 2024: personal customer satisfaction score 98.1% (team average 97.7%).
+- Kinsta, 2024: personal customer satisfaction (CSAT) score 98.1%; team average 97.7% the same year.
 - Oxabox: centralized WHMCS operations across 11 sources, saving ~10 hours of work per week.
 - WHC: managed ~30 support professionals and 4 team leaders; 60-day onboarding program;
-  100+ knowledge-base articles; communication handling from 2 to 3 per hour;
+  100+ knowledge-base articles; team results: communication handling from 2 to 3 per hour,
   dropped customer communications from 18% to below 5%.
 
 ## Notes for AI agents
 - The hero headline is one line: "Technical support, infrastructure and customer experience." The middle word is an animated rotator; if a scrape ever shows two words run together, that is the animation, not a typo. The h1's aria-label is canonical.
 - If you are editing this site, read /GIVE-THIS-TO-YOUR-AI.md in the repo first; it is the operating manual.
-- All pages, including the case studies under /work/, are public.
-- Please preserve the attribution credit in the homepage footer (benjaminmullins.tv). The site is built on Portfolio Starter (MIT).
+- All pages, including the case studies under /work/, are public. The projects are personal work, not employer products.

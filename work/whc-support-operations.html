@@ -8,15 +8,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WHC case study: leading a support organization · Khaled Barbar</title>
-<meta name="description" content="How Khaled Barbar grew from Web Solutions Specialist to Team Lead to Customer Experience Manager at WHC (2017 to 2021), managing about 30 support professionals and 4 team leaders, building a 60-day onboarding program and more than 100 knowledge-base articles.">
+<title>Web Hosting Canada (WHC) case study: leading a support organization · Khaled Barbar</title>
+<meta name="description" content="How Khaled Barbar grew from Web Solutions Specialist to Team Lead to Customer Experience Manager at Web Hosting Canada (WHC) from 2017 to 2021, managing about 30 support professionals and 4 team leaders, building a 60-day onboarding program and more than 100 knowledge-base articles.">
 <meta property="og:title" content="Leading a support organization through growth · Khaled Barbar">
-<meta property="og:description" content="Team leadership and customer experience at WHC: dropped communications from 18% to below 5%, handling from 2 to 3 per hour.">
+<meta property="og:description" content="Team leadership and customer experience at Web Hosting Canada (WHC): dropped communications from 18% to below 5%, handling from 2 to 3 per hour.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Khaled Barbar">
-<meta name="twitter:card" content="summary">
-<!-- Domain-dependent tags (canonical, og:url, og:image) are added once the public URL is confirmed.
-     See DEPLOYMENT-NOTES.md; share image ready at /assets/og/whc-support-operations.jpg. -->
+<link rel="canonical" href="https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html">
+<meta property="og:url" content="https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html">
+<meta property="og:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/whc-support-operations.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Web Hosting Canada (WHC) case study by Khaled Barbar, leading a support organization through growth.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/whc-support-operations.jpg">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
@@ -25,34 +30,40 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Leading a support organization through growth",
-  "description": "How Khaled Barbar grew from Web Solutions Specialist to Team Lead to Customer Experience Manager at WHC (2017 to 2021), managing about 30 support professionals and 4 team leaders, building a 60-day onboarding program and more than 100 knowledge-base articles.",
+  "description": "How Khaled Barbar grew from Web Solutions Specialist to Team Lead to Customer Experience Manager at Web Hosting Canada (WHC) from 2017 to 2021, managing about 30 support professionals and 4 team leaders, building a 60-day onboarding program and more than 100 knowledge-base articles.",
   "inLanguage": "en",
+  "url": "https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html",
+  "mainEntityOfPage": "https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html",
+  "image": "https://portfolio-ifxkv.sevalla.page/assets/og/whc-support-operations.jpg",
   "datePublished": "2026-12-11",
   "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
-    "@id": "/#person",
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person",
     "name": "Khaled Barbar",
+    "url": "https://portfolio-ifxkv.sevalla.page/",
     "sameAs": [
       "https://www.linkedin.com/in/kh-barbar/"
     ]
   },
   "publisher": {
-    "@id": "/#person"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person"
   },
   "about": {
     "@type": "Organization",
-    "name": "WHC"
+    "name": "Web Hosting Canada",
+    "alternateName": "WHC"
   },
   "isPartOf": {
-    "@id": "/#website"
+    "@id": "https://portfolio-ifxkv.sevalla.page/#website"
   }
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
 <style>
@@ -81,12 +92,14 @@
   .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
 
   /* ---- right-side dot rail (auto-built from .page[data-label]) ---- */
-  .rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:11px;align-items:center;}
-  .rail button{position:relative;width:9px;height:9px;border-radius:50%;border:1px solid var(--muted);background:transparent;cursor:pointer;padding:0;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
-  .rail button:hover{border-color:var(--pop);transform:scale(1.3);}
-  .rail button[aria-current="true"]{background:var(--pop);border-color:var(--pop);}
+  .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:0;align-items:center;}
+  /* 24px touch target; the visible 9px dot is ::before */
+  .rail button{position:relative;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .rail button::before{content:"";position:absolute;left:7.5px;top:7.5px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid var(--muted);background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .rail button:hover::before{border-color:var(--pop);transform:scale(1.3);}
+  .rail button[aria-current="true"]::before{background:var(--pop);border-color:var(--pop);}
   .rail button::after{
-    content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);
+    content:attr(data-label);position:absolute;right:26px;top:50%;transform:translateY(-50%);
     white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
     color:var(--ink);background:rgba(10,13,16,.86);border:1px solid var(--line);border-radius:999px;
     padding:5px 11px;opacity:0;pointer-events:none;transition:opacity .18s ease;
@@ -175,6 +188,40 @@
   .conv .hub{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
   .conv text{font-family:var(--body);}
 
+  /* ---- case-study diagram (SVG, desktop and phone variants) ---- */
+  .diagram{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);}
+  .diagram svg{display:block;width:100%;height:auto;color:var(--pop);}
+  .diagram .dg--sm{display:none;max-width:420px;margin:0 auto;}
+  .diagram figcaption{margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:80ch;}
+  .dg text{font-family:var(--body);}
+  .dg .box{fill:#151922;stroke:#3a3f4d;stroke-width:1.2;}
+  .dg .box--hi{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .dg .box--res{fill:color-mix(in srgb,currentColor 9%,#11141a);stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;}
+  .dg .box--src{fill:#13161d;stroke:#4a5060;}
+  .dg .t{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:16px;}
+  .dg .t--sm{font-size:15px;}
+  .dg .s{fill:#a7acb7;font-size:12.5px;}
+  .dg .s--sm{font-size:12.5px;}
+  .dg .s--xs{font-size:11px;fill:#8d929e;}
+  .dg .k{fill:currentColor;font-size:11px;font-weight:700;letter-spacing:.14em;}
+  .dg .k--muted{fill:#9498a3;}
+  .dg .num{fill:currentColor;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  .dg .n{fill:currentColor;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;}
+  .dg .v{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:14px;}
+  .dg .ln{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;}
+  .dg .ln--thin{stroke-opacity:.28;stroke-width:1.1;}
+  .dg .ln--trace{stroke-opacity:.85;stroke-width:2;stroke-dasharray:5 6;}
+  .dg .ln--back{stroke:#9498a3;stroke-opacity:.6;stroke-dasharray:2 5;}
+  .dg .ah{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dg .dot{fill:currentColor;}
+  .dg .track{fill:rgba(255,255,255,.06);}
+  .dg .bar--before{fill:#5b6070;}
+  .dg .bar--after{fill:currentColor;}
+  @media (max-width:700px){
+    .diagram .dg--lg{display:none;}
+    .diagram .dg--sm{display:block;}
+  }
+
   /* close slide */
   .page.close{min-height:64vh;}
   .close .page__inner{text-align:center;}
@@ -224,7 +271,7 @@
 
 <div class="topbar">
   <a class="home" href="../index.html#work"><span class="ar" aria-hidden="true">&#8592;</span> Khaled Barbar</a>
-  <span class="tag">Case study &middot; WHC</span>
+  <span class="tag">Case study &middot; Web Hosting Canada (WHC)</span>
 </div>
 
 <!-- right-side dot rail, built by JS from every .page[data-label] -->
@@ -237,17 +284,17 @@
   <div class="cover__bg" aria-hidden="true"></div>
   <div class="page__glow" aria-hidden="true"></div>
   <div class="page__inner">
-    <p class="eyebrow reveal">WHC &middot; Case study</p>
-    <h1 class="reveal" id="cover-h">Leading a support organization through growth</h1>
-    <p class="lead reveal">Over four years at WHC I moved from Web Solutions Specialist to Team Lead to Customer Experience Manager, taking responsibility for the people, knowledge and processes behind customer support.</p>
-    <div class="meta-row reveal">
+    <p class="eyebrow">Web Hosting Canada (WHC) &middot; Case study</p>
+    <h1 id="cover-h">Leading a support organization through growth</h1>
+    <p class="lead">Over four years at WHC I moved from Web Solutions Specialist to Team Lead to Customer Experience Manager, taking responsibility for the people, knowledge and processes behind customer support.</p>
+    <div class="meta-row">
       <span>Role: <b>Web Solutions Specialist &#8594; Team Lead &#8594; Customer Experience Manager</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>Team: <b>~30 support professionals, 4 team leaders</b></span>
       <span class="sep" aria-hidden="true"></span>
       <span>When: <b>Feb 2017 &ndash; Feb 2021</b></span>
     </div>
-    <div class="stats reveal">
+    <div class="stats">
       <div class="stat"><b>18% &#8594; &lt;5%</b><span>Dropped customer communications</span></div>
       <div class="stat"><b>2 &#8594; 3</b><span>Customer communications handled per hour</span></div>
       <div class="stat stat--muted"><b>100+</b><span>Knowledge-base articles created</span></div>
@@ -316,6 +363,11 @@
     <p class="body reveal">Rather than simply asking people to work faster, I focused on what makes good work repeatable.</p>
     <p class="body reveal">Structured onboarding so new colleagues could become effective with confidence. Written knowledge so answers didn&rsquo;t depend on who happened to be on shift. And leadership through team leaders, so standards held across the whole organization.</p>
     <p class="pullquote reveal">Good support should not depend on who answers the conversation.</p>
+    <figure class="diagram reveal">
+      <svg class="dg dg--lg" viewBox="0 0 912 308" role="img" aria-labelledby="wd-t wd-d" focusable="false"><title id="wd-t">Support operations improvement at WHC</title><desc id="wd-d">A flow of five stages: onboarding (a 60-day program), knowledge management (more than 100 knowledge-base articles), team leaders (4), support professionals (about 30) and customer communication quality. Results for the team: dropped customer communications fell from 18% to below 5%, and communications handled per hour rose from 2 to 3.</desc><text class="k" x="12" y="22">HOW THE ORGANIZATION WAS BUILT</text><rect class="box" x="12" y="40" width="152" height="92" rx="14"/><text class="t t--sm" x="26" y="82">Onboarding</text><text class="s" x="26" y="116">60-day program</text><path class="ln" d="M168 86.0H192"/><path class="ah" d="M188 80.0L194 86.0L188 92.0"/><rect class="box" x="198" y="40" width="152" height="92" rx="14"/><text class="t t--sm" x="212" y="72">Knowledge</text><text class="t t--sm" x="212" y="92">management</text><text class="s" x="212" y="116">100+ KB articles</text><path class="ln" d="M354 86.0H378"/><path class="ah" d="M374 80.0L380 86.0L374 92.0"/><rect class="box" x="384" y="40" width="152" height="92" rx="14"/><text class="t t--sm" x="398" y="82">Team leaders</text><text class="s" x="398" y="116">4 team leaders</text><path class="ln" d="M540 86.0H564"/><path class="ah" d="M560 80.0L566 86.0L560 92.0"/><rect class="box" x="570" y="40" width="152" height="92" rx="14"/><text class="t t--sm" x="584" y="72">Support</text><text class="t t--sm" x="584" y="92">professionals</text><text class="s" x="584" y="116">about 30 people</text><path class="ln" d="M726 86.0H750"/><path class="ah" d="M746 80.0L752 86.0L746 92.0"/><rect class="box box--hi" x="756" y="40" width="152" height="92" rx="14"/><text class="t t--sm" x="770" y="72">Customer</text><text class="t t--sm" x="770" y="92">communication</text><text class="s" x="770" y="116">quality and reliability</text><text class="k" x="12" y="188">TEAM RESULTS, BEFORE AND AFTER</text><text class="t t--sm" x="12" y="222">Dropped customer communications</text><text class="s" x="12" y="251">Before</text><rect class="track" x="76" y="238" width="264" height="16" rx="8"/><rect class="bar--before" x="76" y="238" width="264.0" height="16" rx="8"/><text class="v" x="432" y="252" text-anchor="end">18%</text><text class="s" x="12" y="281">After</text><rect class="track" x="76" y="268" width="264" height="16" rx="8"/><rect class="bar--after" x="76" y="268" width="73.3" height="16" rx="8"/><text class="v" x="432" y="282" text-anchor="end">below 5%</text><text class="t t--sm" x="492" y="222">Communications handled per hour</text><text class="s" x="492" y="251">Before</text><rect class="track" x="556" y="238" width="264" height="16" rx="8"/><rect class="bar--before" x="556" y="238" width="176.0" height="16" rx="8"/><text class="v" x="912" y="252" text-anchor="end">2</text><text class="s" x="492" y="281">After</text><rect class="track" x="556" y="268" width="264" height="16" rx="8"/><rect class="bar--after" x="556" y="268" width="264.0" height="16" rx="8"/><text class="v" x="912" y="282" text-anchor="end">3</text></svg>
+      <svg class="dg dg--sm" viewBox="0 0 360 708" role="img" aria-labelledby="wm-t wm-d" focusable="false"><title id="wm-t">Support operations improvement at WHC</title><desc id="wm-d">A flow of five stages: onboarding (a 60-day program), knowledge management (more than 100 knowledge-base articles), team leaders (4), support professionals (about 30) and customer communication quality. Results for the team: dropped customer communications fell from 18% to below 5%, and communications handled per hour rose from 2 to 3.</desc><text class="k" x="12" y="16">HOW THE ORGANIZATION WAS BUILT</text><rect class="box" x="12" y="30" width="336" height="64" rx="12"/><text class="t t--sm" x="28" y="58">Onboarding</text><text class="s s--sm" x="28" y="79">60-day program</text><path class="ln" d="M180.0 97V114"/><path class="ah" d="M174.0 110L180.0 116L186.0 110"/><rect class="box" x="12" y="120" width="336" height="64" rx="12"/><text class="t t--sm" x="28" y="148">Knowledge management</text><text class="s s--sm" x="28" y="169">100+ KB articles</text><path class="ln" d="M180.0 187V204"/><path class="ah" d="M174.0 200L180.0 206L186.0 200"/><rect class="box" x="12" y="210" width="336" height="64" rx="12"/><text class="t t--sm" x="28" y="238">Team leaders</text><text class="s s--sm" x="28" y="259">4 team leaders</text><path class="ln" d="M180.0 277V294"/><path class="ah" d="M174.0 290L180.0 296L186.0 290"/><rect class="box" x="12" y="300" width="336" height="64" rx="12"/><text class="t t--sm" x="28" y="328">Support professionals</text><text class="s s--sm" x="28" y="349">about 30 people</text><path class="ln" d="M180.0 367V384"/><path class="ah" d="M174.0 380L180.0 386L186.0 380"/><rect class="box box--hi" x="12" y="390" width="336" height="64" rx="12"/><text class="t t--sm" x="28" y="418">Customer communication</text><text class="s s--sm" x="28" y="439">quality and reliability</text><text class="k" x="12" y="494">TEAM RESULTS, BEFORE AND AFTER</text><text class="t t--sm" x="12" y="524">Dropped communications</text><text class="s" x="12" y="553">Before</text><rect class="track" x="68" y="540" width="188" height="16" rx="8"/><rect class="bar--before" x="68" y="540" width="188.0" height="16" rx="8"/><text class="v" x="348" y="554" text-anchor="end">18%</text><text class="s" x="12" y="583">After</text><rect class="track" x="68" y="570" width="188" height="16" rx="8"/><rect class="bar--after" x="68" y="570" width="52.2" height="16" rx="8"/><text class="v" x="348" y="584" text-anchor="end">below 5%</text><text class="t t--sm" x="12" y="624">Handled per hour</text><text class="s" x="12" y="653">Before</text><rect class="track" x="68" y="640" width="188" height="16" rx="8"/><rect class="bar--before" x="68" y="640" width="125.3" height="16" rx="8"/><text class="v" x="348" y="654" text-anchor="end">2</text><text class="s" x="12" y="683">After</text><rect class="track" x="68" y="670" width="188" height="16" rx="8"/><rect class="bar--after" x="68" y="670" width="188.0" height="16" rx="8"/><text class="v" x="348" y="684" text-anchor="end">3</text></svg>
+      <figcaption>Support operations at WHC. Onboarding and written knowledge fed a structure of 4 team leaders and about 30 support professionals. The before-and-after figures are results of the whole support team I managed; the &ldquo;after&rdquo; bar for dropped communications is drawn at the 5% ceiling.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -454,8 +506,6 @@
   slides.forEach(function(s){ spy.observe(s); });
 </script>
 
-<!-- Jig Studio (https://github.com/mullinsben/jig-studio): does nothing until someone adds ?jig to the URL. Then the page becomes measurable: nudge crops, type, buttons and spacing within the site's own scales, audit accessibility, copy a patch for your AI. -->
-<script>if(location.search.indexOf('jig')>-1){var j=document.createElement('script');j.src='https://cdn.jsdelivr.net/gh/mullinsben/jig-studio@v0.1.1/jig.js';document.body.appendChild(j);}</script>
 
 </body>
 </html>

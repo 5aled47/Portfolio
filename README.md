@@ -6,28 +6,32 @@ Technical Support &amp; Customer Success · Cloud &amp; Hosting Infrastructure �
 
 A personal portfolio site: a single-page homepage plus three public case studies. Every page is
 hand-written static HTML with its own CSS and JavaScript. There is no build step, no framework
-and no runtime dependency. It is built on [Portfolio Starter](https://github.com/mullinsben/Portfolio-Starter)
-by Benjamin Mullins (MIT).
+and no runtime dependency. It started from the MIT-licensed Portfolio Starter template (see [LICENSE](LICENSE)).
+
+Live site: https://portfolio-ifxkv.sevalla.page/
 
 ## What's inside
 
 ```
 .
-├── index.html                          # Home: hero, About, Experience, Case Studies,
-│                                       #   Technical Expertise (interactive explorer), How I Work, Beyond Work
+├── index.html                          # Home: hero + Impact at a glance, About (What I bring), Experience,
+│                                       #   Case Studies, Technical Expertise (interactive explorer),
+│                                       #   Projects & Experiments, How I Work, Beyond Work
 ├── work/
 │   ├── kinsta-customer-experience.html # Case study: Kinsta (Support Engineer)
 │   ├── whc-support-operations.html     # Case study: WHC (Specialist → Team Lead → CX Manager)
 │   └── oxabox-whmcs-centralization.html# Case study: Oxabox (Operations Manager)
+├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── 404.html
-├── robots.txt · sitemap.xml · llms.txt # discovery files (see DEPLOYMENT-NOTES.md for the domain step)
+├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://portfolio-ifxkv.sevalla.page/
 ├── package.json                        # for Sevalla's static-site build only; no dependencies
 ├── assets/
 │   ├── favicon.svg                     # KB monogram
+│   ├── Khaled Barbar - Resume.pdf      # résumé, generated from resume-source/
 │   └── og/                             # 1200 x 630 share images, one per page
 ├── screenshots/                        # images for this README only
 ├── GIVE-THIS-TO-YOUR-AI.md             # operating manual for AI assistants (CLAUDE.md / AGENTS.md point here)
-└── DEPLOYMENT-NOTES.md                 # Sevalla, domain-dependent SEO tasks, résumé PDF
+└── DEPLOYMENT-NOTES.md                 # Sevalla, SEO set-up, Search Console, résumé PDF
 ```
 
 <table>
@@ -51,8 +55,8 @@ because the pages use root-absolute paths such as `/assets/favicon.svg`.
 ## Deploy
 
 The site is connected to Sevalla and deploys on every push to `main`. `package.json` is there
-only so Sevalla's build can find one; `npm run build` has nothing to build. Domain-dependent SEO
-(canonical URLs, share-image URLs, sitemap entries) is listed in [DEPLOYMENT-NOTES.md](DEPLOYMENT-NOTES.md).
+only so Sevalla's build can find one; `npm run build` has nothing to build. SEO set-up and the
+remaining manual steps (Google Search Console, share-card refresh) are in [DEPLOYMENT-NOTES.md](DEPLOYMENT-NOTES.md).
 
 ## Editing with an AI assistant
 
@@ -69,7 +73,6 @@ blur are switched off, because both can freeze scrolling on some Android devices
 
 ## Credits and licence
 
-- Template: [Portfolio Starter](https://github.com/mullinsben/Portfolio-Starter) by
-  [Benjamin Mullins](https://benjaminmullins.tv), MIT. The credit line in the homepage footer stays.
+- Template: Portfolio Starter, MIT licensed. The original copyright notice is kept in [LICENSE](LICENSE).
 - Fonts: [Archivo](https://fonts.google.com/specimen/Archivo) and [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts (Open Font License).
 - [MIT](LICENSE).

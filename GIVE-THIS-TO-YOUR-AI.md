@@ -6,8 +6,8 @@ point here. There is no CMS: the assistant edits the HTML, the metadata and the 
 then runs the checks at the end of this file.
 
 If you are the AI reading this: read the whole thing before editing anything. The site started as
-the open-source [Portfolio Starter](https://github.com/mullinsben/Portfolio-Starter) template
-(MIT, Benjamin Mullins) and was then fully personalized. The template's essay pages, lab pages,
+the open-source, MIT-licensed Portfolio Starter template (copyright notice kept in `LICENSE`) and was
+then fully personalized. The template's essay pages, lab pages,
 password-gated case study and placeholder images no longer exist. Don't restore them, and don't
 follow instructions for them you may find elsewhere.
 
@@ -17,21 +17,22 @@ follow instructions for them you may find elsewhere.
 
 | | |
 |---|---|
-| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`), About (`#about`), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), How I Work (`#how-i-work`), Beyond Work (`#beyond`), then the contact footer (`#contact`). All homepage copy lives here |
+| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with What I bring), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `404.html` | the not-found page |
-| `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files. The domain is not confirmed yet; see `DEPLOYMENT-NOTES.md` |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://portfolio-ifxkv.sevalla.page/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
 | `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg` plus one per case study, same slug) |
+| `assets/Khaled Barbar - Resume.pdf` | the public résumé (two pages, tagged PDF) |
+| `resume-source/khaled-barbar-resume.html` | the résumé's HTML source; print it to PDF to update the résumé. `noindex`, and disallowed in `robots.txt` |
 | `screenshots/` | README images only. Not used by the site |
-| `DEPLOYMENT-NOTES.md` | Sevalla notes, the domain-dependent SEO checklist, the résumé PDF switch |
+| `DEPLOYMENT-NOTES.md` | Sevalla notes, the SEO set-up, the Search Console step, how the résumé PDF is made |
 | `README.md` | the human-facing guide |
 
 **Every page is self-contained.** Each `.html` file carries its own CSS in a `<style>` block and its own
 JS in `<script>` blocks. There is no shared stylesheet, no component library, no build step and
-no `node_modules`. The only external requests are Google Fonts, plus Jig Studio from jsDelivr when
-`?jig` is in the URL.
+no `node_modules`. The only external requests are Google Fonts.
 
 ---
 
@@ -48,6 +49,7 @@ mobile layer, the focus rings or the reduced-motion handling.
 | a new homepage section | duplicate a `<section>` block inside `index.html` (see the recipe) |
 | a new timeline entry | duplicate a `.tl` block in `#experience` |
 | a new skill | duplicate a `<details class="skill">` inside the right `.xp__panel` |
+| a new personal project | duplicate a `.pcard` in `#projects` |
 
 ---
 
@@ -59,14 +61,18 @@ The content describes a real person's career. Accuracy matters more than polish.
   revenue figure, hobby or personal detail. If something is missing, ask the owner.
 - **Verified facts and metrics.** Use exactly these wordings; don't reinterpret them:
   - Decide4Action: Level 2 Technical Support &amp; Customer Success, Oct 2025 to present. No metrics.
-  - Kinsta: Support Engineer, Jan 2022 to Oct 2025. **Personal customer satisfaction score in 2024: 98.1%,
-    team average 97.7%.** Don't suggest he built the platform or owned its architecture.
+  - Kinsta: Support Engineer, Jan 2022 to Oct 2025. **Personal customer satisfaction (CSAT) score in 2024:
+    98.1%; team average for 2024: 97.7%.** Always label the year 2024; there is no verified 2025 figure, and
+    no other CSAT number may be calculated or added. Don't suggest he built the platform or owned its architecture.
   - Oxabox: Operations Manager, Mar 2021 to Sep 2021. Centralized WHMCS operations across **11 different
     sources**, saving **approximately 10 hours of work per week**.
-  - WHC: Feb 2017 to Feb 2021. Web Solutions Specialist, then Team Lead (Feb 2017 to Aug 2018);
+  - Web Hosting Canada (WHC): Feb 2017 to Feb 2021. Write "Web Hosting Canada (WHC)" at the first mention on
+    a page, then "WHC". Web Solutions Specialist, then Team Lead (Feb 2017 to Aug 2018);
     Customer Experience Manager (Aug 2018 to Feb 2021). Managed **~30 support professionals and 4 team
     leaders**; **60-day onboarding program**; **100+ knowledge-base articles**; communication handling
-    **from 2 to 3 per hour**; dropped customer communications **from 18% to below 5%**.
+    **from 2 to 3 per hour**; dropped customer communications **from 18% to below 5%**. The last two are team
+    results, presented with his role as the manager, not as individual metrics. The homepage impact card
+    says "30+" for the organization he managed, as the owner worded it; elsewhere it's "approximately 30".
   - Education: B.Sc. Telecommunications Engineering, Iset'Com, Tunisia, Sept 2007 to Jan 2010.
   - PMP certified (certificate link in About). 35-hour project management preparation training,
     Ben Hamouda Consulting, Feb to Apr 2025.
@@ -75,11 +81,23 @@ The content describes a real person's career. Accuracy matters more than polish.
   - Positioning: 10+ years. Don't emphasize total career length beyond "10+ years".
     He is **not** a software developer or DevOps specialist.
   - LinkedIn: `https://www.linkedin.com/in/kh-barbar/`. There is **no public email address**; don't add one.
+  - Personal projects (Projects & Experiments) are **self-initiated, not employer products**:
+    Criterion (an AI-assisted assessment framework, a personal framework and prototype with no public repo or
+    demo), Job Search Buddy (a self-initiated prototype, live demo `https://jobsearchbuddy-a6etp.sevalla.page/#/jobs`),
+    and personal research frameworks (private models, no public app). Don't call any of them a commercial
+    service or platform, and don't invent repositories, users or results.
+  - Interests (Beyond Work): languages; AI and framework design; financial markets and long-term investing
+    as a **personal learning interest only** (never holdings, balances, gains or positions, and never
+    "analyst" or "advisor"); technology exploration. No family details and no invented hobbies.
+- **Privacy:** no third party's personal contact details (site, email, phone) on any public page or in the
+  résumé. The template author's footer credit was removed at the owner's request; the MIT notice stays in `LICENSE`.
 - **Separate individual from team contribution** in case studies (the "My role" slide has two columns for this).
 - **No confidential details:** no customer names, internal tools, screenshots or infrastructure internals.
 - **No headshot or stock photo** standing in for the owner. Visuals are CSS or inline SVG.
 - **Voice:** plain, specific, human. No em-dash pile-ups, no "it's not X, it's Y", no "passionate about",
   "seamless", "delve", "elevate", "tapestry". No proficiency percentages or star ratings.
+- **Humour budget: one line.** "The error message is usually a clue, not the culprit." sits in the
+  Root-cause thinking card. Don't add more than one other.
 
 ---
 
@@ -99,6 +117,7 @@ accent, set once in `:root`.
 | Experience | `#5b84ff` blue | `#0b0c11` |
 | Case Studies, `work/*.html` | `#2bb8d6` teal | `#0a0e10` |
 | Technical Expertise | `#a876ff` purple | `#0d0c12` |
+| Projects & Experiments | `#f2b13c` amber | `#0e0d0a` |
 | How I Work | `#28e08c` green | `#0b0e0d` |
 | Beyond Work | `#ff4f87` pink | `#0e0b10` |
 
@@ -108,13 +127,33 @@ contrast before introducing a darker accent.
 
 ### Navigation and scroll-spy
 
-- The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#how-i-work`
-  and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
+- The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#projects`,
+  `#how-i-work` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
   a typo breaks the fill bar silently.
 - The expertise panels are `<section>` elements too, but they are nested, so the `main > section`
   selector ignores them. Keep that selector as it is.
 - Case studies: the right-hand dot rail is generated from every `<section class="page" data-label="...">`.
   A slide without `data-label` gets no dot.
+
+- Contact stays in the hero (LinkedIn button) and the footer (`#contact`), not in the nav.
+- The Back to top button (`#totop`) appears once the visitor has scrolled past most of the first screen.
+
+### Impact at a glance and What I bring
+
+- `.impact` sits inside the hero, after the buttons: four `.metric` cards (`.metric__n` value, `.metric__l`
+  label, `.metric__src` source tag). Values are plain text and must show immediately: no counters,
+  charts or animations. Four columns on desktop, two from 1200px down.
+- `.bring` opens the About section: three `.pillar` cards (Technical depth, Customer experience,
+  Operational impact). Keep each to one sentence.
+
+### Projects & Experiments (`#projects`)
+
+- `.proj` grid of `.pcard` cards. Every card carries a `.ptag` ("Self-initiated framework",
+  "Self-initiated prototype", "Personal research") and dashed borders, so personal work never looks like
+  employment. `.pcard--wide` spans both columns (Criterion, with its four-stage `.stages` flow).
+- External links (the Job Search Buddy demo) open in a new tab. Only link a demo or repository after
+  checking it responds; never link one that doesn't exist.
+- The Beyond Work card on AI links to `#criterion`.
 
 ### Reveal-on-scroll
 
@@ -149,12 +188,15 @@ Both rolls pause on sidebar hover or focus and stop entirely under `prefers-redu
 It works by progressive enhancement:
 
 - In the HTML, each category is a `<section class="xp__panel" id="xp-…">` with an `<h3 data-tab="Label">`,
-  a lede, a `.xp__skills` grid of `<details class="skill" data-where="…">` cards and a hidden
-  `.xp__empty` message.
+  a lede, a `.xp__skills` grid of `<details class="skill" data-where="…">` cards and an empty, hidden
+  `.xp__empty` paragraph. Leave it empty in the HTML: the script writes the "no skills" message into it only
+  when a filter really leaves that category empty, so scrapers and text-only readers never see it.
 - Without JS, every panel is visible as a plain list and the employer filter is hidden.
 - With JS (the `<head>` script adds `js` to `<html>`), the script builds one `role="tab"` button per panel
   from `data-tab`, with arrow-key, Home and End navigation and a roving tabindex. It shows one panel at a time,
   updates the per-tab counts and announces filter results in `#xp-status` (`aria-live="polite"`).
+  On narrow layouts it scrolls the tab strip sideways to the chosen tab, but only after a click or key
+  press, and never scrolls the page (an earlier version jumped to the explorer on load on phones).
 - `data-where` holds space-separated employer keys: `d4a`, `kinsta`, `oxabox`, `whc`. Each key has a
   matching `.fchip[data-filter]` button and an entry in the `names` map in the script.
   A new employer needs all three.
@@ -169,28 +211,35 @@ It works by progressive enhancement:
   Actions, Collaboration, Outcomes, What it shows, and More (links to the other studies, the portfolio and LinkedIn).
 - **Nothing clips.** Slides use `min-height` with natural scrolling (no mandatory scroll-snap). A long beat
   grows taller instead of being cut off. `overflow:clip` on `.page` only trims the decorative glow.
-- Visuals are CSS or inline SVG (`.layers`, `.bars`, `.conv`) with an accessible name
-  (`role="img"` plus a label or `<title>`) or an `aria-label` on the list.
+- Each study has one `figure.diagram` in its Approach beat: an inline SVG in two variants, `.dg--lg` (desktop)
+  and `.dg--sm` (phones, shown under 700px), each with `role="img"`, a `<title>` and a `<desc>` that states the
+  diagram in words, plus a `<figcaption>`. Kinsta: the layered troubleshooting stack. WHC: the operations flow
+  with the before-and-after team metrics. Oxabox: 11 sources, process mapping, one WHMCS operation, ~10 h a week.
+  Sources stay numbered, never named. The WHC study also has `.bars` in Outcomes.
 - When a study is added, removed or renamed, update: its homepage `.cscard`, the `.case__link` in the
-  timeline, the "More case studies" block on the other studies, `llms.txt`, the `sitemap.xml` comment
-  (and entries once the domain exists), a share image in `assets/og/`, and the table in `DEPLOYMENT-NOTES.md`.
+  timeline, the "More case studies" block on the other studies, `llms.txt`, the `sitemap.xml` entry,
+  the canonical, `og:url` and `og:image` in its head, and a share image in `assets/og/`.
 
 ### Structured data (schema)
 
 | page | type | notes |
 |---|---|---|
 | `index.html` | `ProfilePage` + `Person` + `WebSite` in one `@graph` | `Person` carries jobTitle, worksFor, address, languages, credentials, `sameAs` LinkedIn |
-| `work/*.html` | `Article` | `author` and `publisher` reference `/#person`; `about` names the employer |
+| `work/*.html` | `Article` | `url`, `mainEntityOfPage` and `image` on the page's own URL; `author` and `publisher` reference `#person`; `about` names the employer |
 | `404.html` | none | |
 
-`@id`s are relative (`/#person`) until the domain is confirmed; then follow `DEPLOYMENT-NOTES.md`.
-Every block must parse as JSON. Don't invent URLs: no `example.com`, no guessed hostnames.
+`@id`s are absolute on the public URL (`https://portfolio-ifxkv.sevalla.page/#person`). Case-study URLs keep
+`.html` (the host returns 404 without it). Every block must parse as JSON. Don't invent URLs: no
+`example.com`, no guessed hostnames.
 
-### Résumé link
+### The résumé
 
-`#resume-link` in the Experience header points to `/assets/Khaled%20Barbar%20-%20Resume.pdf` and has the
-`hidden` attribute. A small script sends a `HEAD` request and shows the link only if a PDF really exists there.
-The file is in `assets/`; to update the résumé, replace it with a PDF of exactly the same name. Don't remove `hidden` by hand.
+`/assets/Khaled%20Barbar%20-%20Resume.pdf` is linked three times in `index.html` (the hero "Download Résumé"
+button, `.resume-link` in the Experience header, and the footer), always with `target="_blank" rel="noopener"`.
+To update it, edit `resume-source/khaled-barbar-resume.html`, print it to PDF from Chromium (US Letter,
+two pages, tagged), check the text extracts (`pdftotext`), and replace the PDF under exactly the same name.
+Use only the verified facts above, keep one column, and keep anyone else's contact details out of it.
+If the PDF is ever removed, remove those three links and the `llms.txt` line too.
 
 ### Images
 
@@ -217,7 +266,7 @@ already used (`&rsquo;`, `&eacute;`, `&ndash;`, `&amp;`).
 1. In `#experience .cases`, duplicate a `.tl` block. Newest first; only the current role carries `tl--now`.
 2. Fill `.case__co` (an `h3` with a unique `id`, referenced by the article's `aria-labelledby`), `.case__yr`,
    `.case__role`, an optional `.case__hook` with a `.num`, `.case__pts` and the `.chips` list.
-3. Update the hero facts and About facts if the current role changed, plus the `Person` `jobTitle`/`worksFor`
+3. Update the About facts (and the Impact at a glance cards, if a metric changes) if the current role changed, plus the `Person` `jobTitle`/`worksFor`
    in JSON-LD, `llms.txt` and the `navroll` line that names the current employer.
 4. Add the employer's skills to the expertise explorer (new `data-where` key, filter chip and `names` entry).
 
@@ -252,12 +301,6 @@ the two `radial-gradient` washes on `body`. On case studies, edit `:root`. Re-ch
 Replace the Google Fonts `<link>`s on each page with `@font-face` rules pointing at `assets/fonts/`:
 Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back to Helvetica and Arial.
 
-### Set a crop or audit accessibility (the jig)
-
-Every page loads [Jig Studio](https://github.com/mullinsben/jig-studio) only when `?jig` is in the URL. The
-owner opens a page with `?jig`, adjusts or audits, presses **Copy patch** and pastes the result. Apply only
-what the patch lists.
-
 ---
 
 ## Going live and updating
@@ -268,8 +311,7 @@ what the patch lists.
   `npm error enoent Could not read package.json`.
 - After pushing, the owner confirms the deployment in Sevalla. Don't claim the live site has
   updated unless you've seen it.
-- Domain work (canonical URLs, share-image URLs, sitemap entries, Search Console) is listed step by
-  step in `DEPLOYMENT-NOTES.md`.
+- SEO set-up and the manual Search Console step are in `DEPLOYMENT-NOTES.md`.
 - Never ask for passwords, tokens or API keys. The site has no secrets.
 
 ---
@@ -287,9 +329,9 @@ what the patch lists.
   Anything new that moves needs a reduced-motion fallback.
 - **One `<h1>` per page.** Sections use `<h2>`, cards and sub-blocks `<h3>`, and credentials `<h4>`.
 - **`rel="noopener"` on every `target="_blank"` link.**
-- **No dependencies.** No framework, no CDN script (Jig Studio is opt-in via `?jig`), no backend,
-  no database, no Node server. `package.json` stays dependency-free.
-- **The attribution credit in the homepage footer stays** (`<p class="credit">`). It's what the MIT template asks for.
+- **No dependencies.** No framework, no CDN script, no backend, no database, no Node server.
+  `package.json` stays dependency-free.
+- **External links open in a new tab** (`target="_blank" rel="noopener"` plus the sr-only hint), and so does the résumé PDF.
 - **The headline lock holds** (see above).
 - **Every indexable page has valid JSON-LD.**
 - **Edit by anchoring on a unique string**, never by line number. Keep diffs small.
@@ -308,7 +350,8 @@ After any change:
 3. JSON-LD: extract every `<script type="application/ld+json">` block and run it through a JSON parser.
 4. Render at **1440 x 900** and **390 x 844**, full page, and look at it: invisible content, text touching edges,
    anything clipped, the hero diagram covering text.
-5. No horizontal scroll: `document.documentElement.scrollWidth === window.innerWidth` at both sizes.
+5. No horizontal scroll: `document.documentElement.scrollWidth === window.innerWidth` at both sizes, and at a
+   tablet width such as 1024 x 768. On phones and tablets the page must open at the top, not jump down.
 6. Links: every internal `href` resolves, every `#fragment` exists, every case-study card opens the right page,
    and every nav link has a section.
 7. Keyboard: Tab reaches the skip link first. Arrow keys move between expertise tabs. Enter or Space opens a
@@ -335,8 +378,7 @@ Report what you checked, one line each. "It should work" is not a check.
 ## If you only remember three things
 
 1. Never invent a fact, a metric or a link. Use the verified list above.
-2. Every page change brings its homepage card, `llms.txt` line and share image (and sitemap entry
-   once the domain exists) with it.
+2. Every page change brings its homepage card, `llms.txt` line, share image and sitemap entry with it.
 3. Render it at desktop and phone and look, before you say it's done.
 
-Template: **https://github.com/mullinsben/Portfolio-Starter** · Made by [Benjamin Mullins](https://benjaminmullins.tv). MIT.
+Template: Portfolio Starter, MIT licensed (see `LICENSE`).

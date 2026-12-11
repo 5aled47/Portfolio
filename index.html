@@ -656,6 +656,67 @@
   .plink{align-self:flex-start;margin-top:auto;display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);border:1px solid color-mix(in srgb,var(--pop) 60%,var(--line));border-radius:11px;padding:10px 16px;transition:border-color .2s ease,color .2s ease,transform .2s ease;}
   .plink:hover{color:var(--pop);border-color:var(--pop);transform:translateY(-2px);}
 
+  /* ---- Criterion snapshot (example output, HTML/CSS restyle of the owner's image) ---- */
+  .pcard .snap{margin:10px 0 4px;}
+  .pcard .snap__cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:#c3c7d0;margin-bottom:12px;}
+  .pcard .snap__k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pop);}
+  .pcard .snap__panel{border:1px solid #2c2f3b;border-radius:16px;background:rgba(9,10,13,.72);overflow:hidden;}
+  .pcard .snap__head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:18px 22px;border-bottom:1px solid var(--line);
+    background:linear-gradient(100deg,color-mix(in srgb,var(--pop) 14%,transparent),transparent 70%);}
+  .pcard .snap__title{font-family:var(--display);font-weight:800;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);text-transform:none;margin:0;}
+  .pcard .snap__role{font-size:14px;color:#c3c7d0;margin-top:3px;}
+  .pcard .snap__meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .pcard .snap__meta li{font-size:12.5px;color:#b4b9c4;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.02);}
+  .pcard .snap__meta b{color:var(--ink);font-weight:600;margin-right:4px;}
+  .pcard .snap__top{display:grid;grid-template-columns:250px 1fr;gap:0;border-bottom:1px solid var(--line);}
+  .pcard .snap__score{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .pcard .snap__ring{position:relative;width:150px;height:150px;}
+  .pcard .snap__ring svg{width:100%;height:100%;}
+  .pcard .snap__track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9;}
+  .pcard .snap__arc{fill:none;stroke:var(--pop);stroke-width:9;stroke-linecap:round;}
+  .pcard .snap__total{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;font-family:var(--display);color:var(--ink);}
+  .pcard .snap__total b{font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1;}
+  .pcard .snap__total span{font-size:16px;font-weight:700;color:#b4b9c4;margin-top:14px;}
+  .pcard .snap__verdict{font-size:13px;font-weight:700;letter-spacing:.06em;color:#07090f;background:var(--pop);border-radius:999px;padding:6px 14px;}
+  .pcard .snap__sub{width:100%;display:flex;flex-direction:column;}
+  .pcard .snap__sub div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;}
+  .pcard .snap__sub dt{color:#b4b9c4;}
+  .pcard .snap__sub dd{font-weight:700;color:var(--ink);white-space:nowrap;}
+  .pcard .snap__hi{color:#28e08c !important;}
+  .pcard .snap__pillars{padding:20px 22px;}
+  .pcard .snap__h{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px;}
+  .pcard .snap__pillars ol{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .pcard .snap__pillars li{display:grid;grid-template-columns:minmax(0,1.25fr) 62px minmax(80px,1fr);align-items:center;gap:14px;font-size:14px;color:#d9dce3;}
+  .pcard .snap__ps{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);text-align:right;white-space:nowrap;}
+  .pcard .snap__ps small{font-size:12px;color:#9498a3;font-weight:600;}
+  .pcard .snap__bar{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;}
+  .pcard .snap__bar span{display:block;height:100%;border-radius:999px;background:var(--pop);}
+  .pcard .snap__sum{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .pcard .snap__sum b{font-family:var(--display);font-size:17px;letter-spacing:-.01em;color:var(--ink);text-transform:none;}
+  .pcard .snap__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);}
+  .pcard .snap__box{padding:20px 22px;}
+  .pcard .snap__box + .snap__box{border-left:1px solid var(--line);}
+  .pcard .snap__box ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .pcard .snap__box li{position:relative;padding-left:24px;font-size:13.5px;line-height:1.45;color:#d0d4dc;}
+  .pcard .snap__box--ok li::before{content:"";position:absolute;left:3px;top:4px;width:8px;height:4px;border-left:2px solid #28e08c;border-bottom:2px solid #28e08c;transform:rotate(-45deg);}
+  .pcard .snap__box--risk li::before{content:"!";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--pop);color:var(--pop);font-size:10px;font-weight:800;line-height:12px;text-align:center;}
+  .pcard .snap__ctx{display:flex;flex-direction:column;margin-bottom:10px;}
+  .pcard .snap__ctx div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);}
+  .pcard .snap__ctx dd{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;}
+  .pcard .snap__ctx dt{font-size:13px;line-height:1.35;color:#b4b9c4;}
+  .pcard .snap__small{font-size:12.5px !important;line-height:1.5 !important;color:#b4b9c4 !important;margin-top:6px;}
+  .pcard .snap__foot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+  .pcard .snap__rec{display:flex;align-items:center;gap:14px;padding:20px 22px;background:color-mix(in srgb,#28e08c 9%,transparent);border-right:1px solid var(--line);
+    font-family:var(--display);font-weight:800;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.015em;line-height:1.2;color:var(--ink) !important;max-width:none !important;}
+  .pcard .snap__rec small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#28e08c;margin-bottom:4px;}
+  .pcard .snap__rec-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#07090f;background:#28e08c;}
+  .pcard .snap__rec-ic svg{width:22px;height:22px;}
+  .pcard .snap__q{padding:20px 22px;}
+  .pcard .snap__q ol{margin-left:18px;display:flex;flex-direction:column;gap:6px;}
+  .pcard .snap__q li{font-size:13.5px;line-height:1.45;color:#d0d4dc;padding-left:4px;}
+  .pcard .snap__q li::marker{color:var(--pop);font-weight:700;}
+  .pcard .snap__note{margin-top:10px;font-size:12.5px !important;color:var(--muted) !important;}
+
   /* ---- how i work: one light line ---- */
   .quip{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;line-height:1.5;font-style:italic;color:#d9dce3;}
 
@@ -717,6 +778,12 @@
     .impact__grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;}
     .stages{grid-template-columns:repeat(2,minmax(0,1fr));}
     .stage:nth-child(2)::after,.stage:nth-child(2)::before{display:none;}
+    .pcard .snap__cols{grid-template-columns:1fr;}
+    .pcard .snap__box + .snap__box{border-left:0;border-top:1px solid var(--line);}
+    .pcard .snap__top{grid-template-columns:1fr;}
+    .pcard .snap__score{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;column-gap:28px;align-items:center;}
+    .pcard .snap__score .snap__verdict{grid-column:1;justify-self:center;}
+    .pcard .snap__score .snap__sub{grid-column:2;grid-row:1 / span 2;}
   }
 
   /* ---- responsive: mobile hamburger ---- */
@@ -804,6 +871,18 @@
     .stage:not(:last-child)::before{top:auto;right:auto;left:29px;bottom:-15px;transform:rotate(135deg);}
     .stage:nth-child(2)::after,.stage:nth-child(2)::before{display:block;}
     .totop{right:16px;bottom:16px;}
+    .pcard .snap__head{padding:16px;}
+    .pcard .snap__top{grid-template-columns:1fr;}
+    .pcard .snap__score{border-right:0;border-bottom:1px solid var(--line);padding:20px 16px;}
+    .pcard .snap__pillars{padding:18px 16px;}
+    .pcard .snap__pillars li{grid-template-columns:minmax(0,1fr) 58px;gap:4px 12px;}
+    .pcard .snap__bar{grid-column:1/-1;}
+    .pcard .snap__cols{grid-template-columns:1fr;}
+    .pcard .snap__box{padding:18px 16px;}
+    .pcard .snap__box + .snap__box{border-left:0;border-top:1px solid var(--line);}
+    .pcard .snap__foot{grid-template-columns:1fr;}
+    .pcard .snap__rec{border-right:0;border-bottom:1px solid var(--line);padding:18px 16px;}
+    .pcard .snap__q{padding:18px 16px;}
     footer .meta{text-align:left;}
   }
 </style>
@@ -1409,6 +1488,105 @@
               <p>An explainable assessment with scores, rationale and actionable conclusions.</p>
             </li>
           </ol>
+          <!-- Criterion 5.0 snapshot: a real output of the framework, restyled for this site from the
+               owner's own image. Keep every figure exactly as supplied; company figures are as gathered
+               during the assessment and are labelled as such. No employer logo. -->
+          <figure class="snap" aria-labelledby="snap-h">
+            <figcaption class="snap__cap">
+              <span class="snap__k">Example output</span>
+              <span>What stage 04 produces: a Criterion 5.0 assessment of a Kinsta Support Engineer posting against my profile.</span>
+            </figcaption>
+            <div class="snap__panel">
+              <header class="snap__head">
+                <div>
+                  <h4 class="snap__title" id="snap-h">Criterion 5.0 Snapshot</h4>
+                  <p class="snap__role">Kinsta &middot; Support Engineer</p>
+                </div>
+                <ul class="snap__meta" aria-label="Role details">
+                  <li><b>Remote</b> Canada</li>
+                  <li><b>4 PM&ndash;12 AM UTC</b> Fri&ndash;Tue or Sat&ndash;Wed</li>
+                  <li><b>Version</b> 5.0</li>
+                </ul>
+              </header>
+
+              <div class="snap__top">
+                <div class="snap__score">
+                  <div class="snap__ring">
+                    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" class="snap__track"/><circle cx="60" cy="60" r="52" class="snap__arc" stroke-dasharray="290.8 326.7" transform="rotate(-90 60 60)"/></svg>
+                    <p class="snap__total"><b>89</b><span>/100</span><span class="sr-only"> overall score</span></p>
+                  </div>
+                  <p class="snap__verdict">Excellent role fit</p>
+                  <dl class="snap__sub">
+                    <div><dt>Profile match</dt><dd>98 / 100</dd></div>
+                    <div><dt>Evidence coverage</dt><dd>95 / 100</dd></div>
+                    <div><dt>Confidence</dt><dd class="snap__hi">High</dd></div>
+                    <div><dt>Strategic career fit</dt><dd>88 / 100</dd></div>
+                  </dl>
+                </div>
+                <div class="snap__pillars">
+                  <h5 class="snap__h">Seven-pillar assessment</h5>
+                  <ol>
+                <li><span class="snap__pn">Role scope &amp; feasibility</span><span class="snap__ps">20<small> / 20</small></span><span class="snap__bar" aria-hidden="true"><span style="width:100.0%"></span></span></li>
+                <li><span class="snap__pn">Operational maturity</span><span class="snap__ps">17<small> / 18</small></span><span class="snap__bar" aria-hidden="true"><span style="width:94.4%"></span></span></li>
+                <li><span class="snap__pn">Support &#8596; engineering model</span><span class="snap__ps">11<small> / 12</small></span><span class="snap__bar" aria-hidden="true"><span style="width:91.7%"></span></span></li>
+                <li><span class="snap__pn">Work environment &amp; management</span><span class="snap__ps">11<small> / 15</small></span><span class="snap__bar" aria-hidden="true"><span style="width:73.3%"></span></span></li>
+                <li><span class="snap__pn">Technical &amp; delivery maturity</span><span class="snap__ps">12<small> / 12</small></span><span class="snap__bar" aria-hidden="true"><span style="width:100.0%"></span></span></li>
+                <li><span class="snap__pn">Stability &amp; total rewards</span><span class="snap__ps">10<small> / 13</small></span><span class="snap__bar" aria-hidden="true"><span style="width:76.9%"></span></span></li>
+                <li><span class="snap__pn">Career value &amp; growth</span><span class="snap__ps">8<small> / 10</small></span><span class="snap__bar" aria-hidden="true"><span style="width:80.0%"></span></span></li>
+                  </ol>
+                  <p class="snap__sum">Total <b>89 / 100</b></p>
+                </div>
+              </div>
+
+              <div class="snap__cols">
+                <div class="snap__box snap__box--ok">
+                  <h5 class="snap__h">Key strengths</h5>
+                  <ul>
+                <li>Direct match to Kinsta&rsquo;s Support Engineer role</li>
+                <li>Deep WordPress &amp; hosting expertise</li>
+                <li>Linux, Nginx, PHP, MySQL/MariaDB</li>
+                <li>DNS, CDN, caching &amp; Cloudflare</li>
+                <li>Git, CI/CD, Dockerfiles &amp; deployment</li>
+                <li>Proven customer support &amp; escalation skills</li>
+                <li>Strong communication (EN/FR)</li>
+                  </ul>
+                </div>
+                <div class="snap__box snap__box--risk">
+                  <h5 class="snap__h">Risks / gaps</h5>
+                  <ul>
+                <li>Salary range not disclosed</li>
+                <li>Weekend schedule: Fri&ndash;Tue or Sat&ndash;Wed</li>
+                <li>UTC time zone (Qu&eacute;bec: 11 AM&ndash;7 PM / 12 PM&ndash;8 PM)</li>
+                <li>Limited details on workload and performance targets</li>
+                <li>Career progression at this level</li>
+                  </ul>
+                </div>
+                <div class="snap__box">
+                  <h5 class="snap__h">Company &amp; role context</h5>
+                  <dl class="snap__ctx">
+                    <div><dt>Businesses</dt><dd>230K+</dd></div>
+                    <div><dt>Data centres</dt><dd>30</dd></div>
+                    <div><dt>Customer satisfaction (company)</dt><dd>97%</dd></div>
+                  </dl>
+                  <p class="snap__small">Glassdoor: 4.4/5 &middot; 75 reviews &middot; 81% recommend</p>
+                  <p class="snap__small">Benefits: remote expense budget, flexible PTO, paid parental leave, professional development and more.</p>
+                </div>
+              </div>
+
+              <div class="snap__foot">
+                <p class="snap__rec"><span class="snap__rec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><small>Recommendation</small>High-priority application</span></p>
+                <div class="snap__q">
+                  <h5 class="snap__h">Key validation questions</h5>
+                  <ol>
+                <li>Does the schedule and remote work policy suit your needs?</li>
+                <li>What is the expected salary range in CAD?</li>
+                <li>What are the team&rsquo;s expectations for chat volume and response times?</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <p class="snap__note">Company figures, ratings and benefits are as gathered during the assessment, not independently verified. Scores reflect the framework&rsquo;s criteria, not an employer&rsquo;s view.</p>
+          </figure>
           <h4>What it demonstrates</h4>
           <ul class="pchips">
             <li>Structured analytical thinking</li><li>AI-assisted research and evaluation</li><li>Multi-criteria assessment</li><li>Evidence-based decision-making</li><li>Reusable evaluation workflows</li>

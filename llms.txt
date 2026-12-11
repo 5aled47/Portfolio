@@ -32,6 +32,7 @@ This file is a plain-language guide for AI agents and crawlers.
 - Technical Expertise (interactive explorer): https://portfolio-ifxkv.sevalla.page/#expertise
 - Projects & Experiments (personal, self-initiated work; not employer products): https://portfolio-ifxkv.sevalla.page/#projects
   - Criterion: AI-Assisted Assessment Framework (personal framework and prototype)
+    Includes an example output: a Criterion 5.0 snapshot of a Kinsta Support Engineer posting (89/100).
   - Job Search Buddy: An Interactive Job Research Prototype (self-initiated prototype):
     https://jobsearchbuddy-a6etp.sevalla.page/#/jobs
   - Personal Research Frameworks (private working models)

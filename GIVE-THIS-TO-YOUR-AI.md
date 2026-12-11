@@ -151,6 +151,12 @@ contrast before introducing a darker accent.
 - `.proj` grid of `.pcard` cards. Every card carries a `.ptag` ("Self-initiated framework",
   "Self-initiated prototype", "Personal research") and dashed borders, so personal work never looks like
   employment. `.pcard--wide` spans both columns (Criterion, with its four-stage `.stages` flow).
+- Inside the Criterion card, `figure.snap` is the **Criterion 5.0 Snapshot**: an HTML/CSS restyle of the
+  owner's own output image (an assessment of a Kinsta Support Engineer posting). Keep every figure exactly as
+  supplied (89/100 overall; seven pillars 20/20, 17/18, 11/12, 11/15, 12/12, 10/13, 8/10; profile match 98,
+  evidence coverage 95, strategic career fit 88, confidence High). The company figures (230K+ businesses,
+  30 data centres, 97% company customer satisfaction, Glassdoor 4.4/5, 75 reviews, 81% recommend) belong to
+  the company, not the owner, and keep their "not independently verified" note. No employer logo.
 - External links (the Job Search Buddy demo) open in a new tab. Only link a demo or repository after
   checking it responds; never link one that doesn't exist.
 - The Beyond Work card on AI links to `#criterion`.

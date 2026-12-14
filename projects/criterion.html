@@ -1,0 +1,684 @@
+<!doctype html>
+<!-- Personal project page (Khaled Barbar portfolio): Criterion. Built from the public case-study
+     layout (cover, one .page per beat, dot rail from .page[data-label]). Amber accent = personal work.
+     The sample output is FICTIONAL and anonymized on purpose: never put a real employer, posting,
+     schedule, ratings or benefits here. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criterion: an AI-assisted assessment framework · Khaled Barbar</title>
+<meta name="description" content="Criterion is a self-initiated, AI-assisted assessment framework by Khaled Barbar that turns complex decisions into weighted criteria, explicit evidence and explainable scores. The problem, method, evolution and an anonymized sample output.">
+<meta property="og:title" content="Criterion: from subjective decisions to structured evaluation · Khaled Barbar">
+<meta property="og:description" content="A self-initiated framework that turns complex decisions into weighted criteria, explicit evidence and explainable scores.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaled Barbar">
+<link rel="canonical" href="https://portfolio-ifxkv.sevalla.page/projects/criterion.html">
+<meta property="og:url" content="https://portfolio-ifxkv.sevalla.page/projects/criterion.html">
+<meta property="og:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/criterion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Criterion, a personal project by Khaled Barbar, from subjective decisions to structured evaluation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://portfolio-ifxkv.sevalla.page/assets/og/criterion.jpg">
+
+<!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Criterion: from subjective decisions to structured evaluation",
+  "description": "Criterion is a self-initiated, AI-assisted assessment framework by Khaled Barbar that turns complex decisions into weighted criteria, explicit evidence and explainable scores. The problem, method, evolution and an anonymized sample output.",
+  "inLanguage": "en",
+  "url": "https://portfolio-ifxkv.sevalla.page/projects/criterion.html",
+  "mainEntityOfPage": "https://portfolio-ifxkv.sevalla.page/projects/criterion.html",
+  "image": "https://portfolio-ifxkv.sevalla.page/assets/og/criterion.jpg",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person",
+    "name": "Khaled Barbar",
+    "url": "https://portfolio-ifxkv.sevalla.page/",
+    "sameAs": [
+      "https://www.linkedin.com/in/kh-barbar/"
+    ]
+  },
+  "publisher": {
+    "@id": "https://portfolio-ifxkv.sevalla.page/#person"
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "name": "Criterion",
+    "description": "A personal, AI-assisted multi-criteria assessment framework (version 5.0)."
+  },
+  "isPartOf": {
+    "@id": "https://portfolio-ifxkv.sevalla.page/#website"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+
+<style>
+  :root{
+    --bg:#0e0d0a;--panel:#13161c;--ink:#f3f4f7;--muted:#9498a3;--line:#262833;
+    --accent:#f2b13c;--pop:#f2b13c;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;}
+  a{color:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--accent);color:#140e02;font-weight:600;padding:11px 18px;border-radius:8px;text-decoration:none;transition:top .18s ease;}
+  .skip:focus{top:12px;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:3px;}
+
+  /* ---- topbar ---- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;pointer-events:none;}
+  .topbar a,.topbar span{pointer-events:auto;}
+  .home{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:border-color .2s ease,color .2s ease;}
+  .home .ar{display:inline-block;transition:transform .2s ease;}
+  .home:hover{border-color:var(--pop);color:var(--pop);}
+  .home:hover .ar{transform:translateX(-4px);}
+  .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
+
+  /* ---- right-side dot rail (auto-built from .page[data-label]) ---- */
+  .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:0;align-items:center;}
+  /* 24px touch target; the visible 9px dot is ::before */
+  .rail button{position:relative;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .rail button::before{content:"";position:absolute;left:7.5px;top:7.5px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid var(--muted);background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .rail button:hover::before{border-color:var(--pop);transform:scale(1.3);}
+  .rail button[aria-current="true"]::before{background:var(--pop);border-color:var(--pop);}
+  .rail button::after{
+    content:attr(data-label);position:absolute;right:26px;top:50%;transform:translateY(-50%);
+    white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    color:var(--ink);background:rgba(10,13,16,.86);border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;opacity:0;pointer-events:none;transition:opacity .18s ease;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .rail button:hover::after,.rail button:focus-visible::after,.rail button[aria-current="true"]::after{opacity:1;}
+
+  /* ---- slides: natural scrolling, a full screen for the cover, content-sized after it.
+         Nothing is clipped: a long beat simply grows taller. ---- */
+  .page{
+    position:relative;min-height:74vh;overflow:clip;
+    display:flex;align-items:center;
+    padding:110px clamp(28px,7vw,120px) 96px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .page.cover{min-height:100vh;min-height:100svh;overflow:hidden;}
+  .page__inner{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;}
+  .page__glow{position:absolute;z-index:0;pointer-events:none;width:64vw;height:64vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,var(--pop) 0%,transparent 66%);opacity:.12;filter:blur(54px);right:-13vw;top:-15vw;}
+  .page:not(.cover) .page__glow{top:auto;bottom:-30vw;right:-20vw;opacity:.07;}
+  /* decorative cover motif: a faint technical grid (CSS only, no image) */
+  .cover__bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 70% at 75% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(70% 70% at 75% 30%,#000 0%,transparent 75%);}
+
+  .idx{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pop);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+  .idx .bar{width:34px;height:1px;background:color-mix(in srgb,var(--pop) 60%,transparent);}
+
+  .eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--pop);font-weight:600;margin-bottom:24px;}
+  .cover h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-.035em;max-width:17ch;}
+  .cover .lead{margin-top:26px;font-size:clamp(18px,2vw,23px);color:#cfd5dd;max-width:52ch;line-height:1.5;}
+  .cover .meta-row{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--muted);}
+  .cover .meta-row .sep{width:4px;height:4px;border-radius:50%;background:var(--muted);align-self:center;}
+  .cover .meta-row b{color:var(--ink);font-weight:600;}
+  .stats{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;}
+  .stat{flex:0 1 auto;min-width:170px;border:1px solid color-mix(in srgb,var(--pop) 35%,var(--line));border-radius:14px;padding:16px 20px;background:color-mix(in srgb,var(--pop) 7%,rgba(10,13,16,.6));}
+  .stat--muted{border-color:var(--line);background:rgba(255,255,255,.02);}
+  .stat b{display:block;font-family:var(--display);font-weight:800;color:var(--pop);font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.05;}
+  .stat--muted b{color:#dfe2e8;}
+  .stat span{display:block;margin-top:6px;color:#b4b9c4;font-size:13.5px;line-height:1.4;max-width:24ch;}
+  .cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);}
+  .cue .ar{font-size:16px;color:var(--pop);}
+
+  h2.slide-h{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.08;margin-bottom:20px;max-width:24ch;}
+  h3.slide-sub{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:-.01em;margin:0 0 12px;color:#e3e5ea;}
+  .body{font-size:clamp(17px,1.6vw,19px);line-height:1.65;color:#cfd5dd;max-width:62ch;}
+  .body + .body{margin-top:1em;}
+  .body b{color:var(--ink);font-weight:600;}
+  .pts{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:12px;}
+  .pts li{position:relative;padding-left:22px;font-size:clamp(15px,1.45vw,17px);line-height:1.55;color:#c3c7d0;max-width:66ch;}
+  .pts li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--pop);}
+  .pts b{color:var(--ink);font-weight:600;}
+  .pullquote{margin-top:28px;padding:6px 0 6px 26px;border-left:3px solid var(--pop);font-family:var(--display);font-weight:600;font-size:clamp(20px,2.3vw,27px);line-height:1.34;letter-spacing:-.01em;color:var(--ink);max-width:34ch;}
+  .note{margin-top:22px;font-size:14px;color:var(--muted);max-width:66ch;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;}
+
+  /* my contribution vs the wider team */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+  .split__col{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel);}
+  .split__col--me{border-color:color-mix(in srgb,var(--pop) 45%,var(--line));background:color-mix(in srgb,var(--pop) 6%,var(--panel));}
+  .split__k{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+  .split__col--me .split__k{color:var(--pop);}
+  .split .pts{margin-top:14px;}
+  .split .pts li{font-size:15.5px;}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;width:100%;}
+
+  /* approach visuals */
+  .layers{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .layers li{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(255,255,255,.02);}
+  .layers li b{font-family:var(--display);font-weight:700;font-size:15px;}
+  .layers li span{font-size:12.5px;color:var(--muted);text-align:right;}
+  .layers li:first-child{border-color:color-mix(in srgb,var(--pop) 55%,var(--line));background:color-mix(in srgb,var(--pop) 9%,transparent);}
+  .layers li:first-child b{color:var(--pop);}
+  .layers__cap{margin-top:10px;font-size:12.5px;color:var(--muted);}
+  .stats + .body{margin-top:26px;}
+  .bars{display:flex;flex-direction:column;gap:22px;}
+  .bar__h{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d9dce3;font-weight:600;}
+  .bar__row{display:grid;grid-template-columns:64px 1fr 78px;align-items:center;gap:12px;margin-top:9px;font-size:12.5px;color:var(--muted);}
+  .bar__track{height:12px;border-radius:999px;background:rgba(255,255,255,.05);overflow:hidden;}
+  .bar__fill{display:block;height:100%;border-radius:999px;background:#5b6070;}
+  .bar__fill--after{background:var(--pop);}
+  .bar__v{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);text-align:right;}
+  .conv{width:100%;height:auto;color:var(--pop);}
+  .conv .src{fill:#151922;stroke:#5b6070;stroke-width:1.2;}
+  .conv .ln{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1.3;}
+  .conv .hub{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .conv text{font-family:var(--body);}
+
+  /* ---- case-study diagram (SVG, desktop and phone variants) ---- */
+  .diagram{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);}
+  .diagram svg{display:block;width:100%;height:auto;color:var(--pop);}
+  .diagram .dg--sm{display:none;max-width:420px;margin:0 auto;}
+  .diagram figcaption{margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:80ch;}
+  .dg text{font-family:var(--body);}
+  .dg .box{fill:#151922;stroke:#3a3f4d;stroke-width:1.2;}
+  .dg .box--hi{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .dg .box--res{fill:color-mix(in srgb,currentColor 9%,#11141a);stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;}
+  .dg .box--src{fill:#13161d;stroke:#4a5060;}
+  .dg .t{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:16px;}
+  .dg .t--sm{font-size:15px;}
+  .dg .s{fill:#a7acb7;font-size:12.5px;}
+  .dg .s--sm{font-size:12.5px;}
+  .dg .s--xs{font-size:11px;fill:#8d929e;}
+  .dg .k{fill:currentColor;font-size:11px;font-weight:700;letter-spacing:.14em;}
+  .dg .k--muted{fill:#9498a3;}
+  .dg .num{fill:currentColor;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  .dg .n{fill:currentColor;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;}
+  .dg .v{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:14px;}
+  .dg .ln{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;}
+  .dg .ln--thin{stroke-opacity:.28;stroke-width:1.1;}
+  .dg .ln--trace{stroke-opacity:.85;stroke-width:2;stroke-dasharray:5 6;}
+  .dg .ln--back{stroke:#9498a3;stroke-opacity:.6;stroke-dasharray:2 5;}
+  .dg .ah{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dg .dot{fill:currentColor;}
+  .dg .track{fill:rgba(255,255,255,.06);}
+  .dg .bar--before{fill:#5b6070;}
+  .dg .bar--after{fill:currentColor;}
+  @media (max-width:700px){
+    .diagram .dg--lg{display:none;}
+    .diagram .dg--sm{display:block;}
+  }
+
+  /* close slide */
+  .page.close{min-height:64vh;}
+  .close .page__inner{text-align:center;}
+  .close h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:-.03em;margin-bottom:14px;}
+  .close .lead2{color:#b4b9c4;max-width:56ch;margin:0 auto;}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px auto 0;max-width:820px;text-align:left;}
+  .more a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.025);transition:border-color .2s ease,transform .2s ease;}
+  .more a:hover{border-color:var(--pop);transform:translateY(-3px);}
+  .more .co{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pop);}
+  .more .t{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.015em;}
+  .more .go{margin-top:auto;font-size:13.5px;font-weight:600;color:#d4d7df;}
+  .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .backall{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 18px;transition:border-color .2s ease,color .2s ease,transform .2s ease;}
+  .backall:hover{border-color:var(--pop);color:var(--pop);transform:translateY(-2px);}
+  .close .sig{margin-top:26px;font-size:13px;color:var(--muted);}
+
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+    .reveal.in{opacity:1;transform:none;}
+    .cue .ar{animation:bob 1.8s ease-in-out infinite;}
+  }
+
+  @media (max-width:900px){
+    html{scroll-behavior:auto;}
+    html,body{overscroll-behavior:none;}
+    *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+    .rail{display:none !important;}
+    .home,.tag{background:rgba(19,22,28,.92);}
+    .tag{display:none;}
+    .topbar{padding:14px 15px;}
+    .page,.page.cover{min-height:0;padding:84px 22px 60px;align-items:flex-start;}
+    .page.cover{padding-top:96px;}
+    .page__glow{display:none;}
+    .cue{display:none !important;}
+    .twocol,.split,.more{grid-template-columns:1fr;}
+    .stat{flex:1 1 100%;}
+    .bar__row{grid-template-columns:52px 1fr 64px;}
+    .cover .meta-row{flex-direction:column;gap:6px;}
+    .cover .meta-row .sep{display:none;}
+  }
+
+  /* ---- Criterion page ---- */
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;}
+  .flow li{position:relative;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:var(--panel);}
+  .flow li:not(:last-child)::after{content:"";position:absolute;top:30px;right:-17px;width:16px;height:2px;background:var(--pop);opacity:.7;}
+  .flow__n{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--pop);}
+  .flow b{font-family:var(--display);font-size:18px;}
+  .flow li > span:last-child{font-size:14px;line-height:1.5;color:#b4b9c4;}
+  .flow__out{border-color:color-mix(in srgb,var(--pop) 50%,var(--line)) !important;background:color-mix(in srgb,var(--pop) 7%,var(--panel)) !important;}
+  .sig6{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 44px;}
+  .sig6 li{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel);}
+  .sig6 b{font-family:var(--display);font-size:17px;color:var(--pop);}
+  .sig6 span{font-size:14px;line-height:1.5;color:#c3c7d0;}
+  .weights{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:760px;}
+  .weights li{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(90px,1.1fr);align-items:center;gap:14px;font-size:15px;color:#d9dce3;}
+  .weights b{font-family:var(--display);font-size:17px;text-align:right;color:var(--ink);}
+  .weights i{display:block;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--pop) var(--w),rgba(255,255,255,.06) var(--w));}
+  .wnote{margin-top:12px;font-size:13px;color:var(--muted);}
+  .learn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;}
+  .learn article{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel);transition:border-color .2s ease;}
+  .learn article:hover{border-color:color-mix(in srgb,var(--pop) 45%,var(--line));}
+  .learn__n{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--pop);}
+  .learn h3{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;margin:6px 0 8px;}
+  .learn p{font-size:15px;line-height:1.6;color:#c3c7d0;}
+  .more--3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;}
+
+  /* ---- sample output panel (same visual language as the homepage card) ---- */
+  .snap{margin-top:26px;}
+  .snap{margin:10px 0 4px;}
+  .snap__cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:14px;color:#c3c7d0;margin-bottom:12px;}
+  .snap__k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pop);}
+  .snap__panel{border:1px solid #2c2f3b;border-radius:16px;background:rgba(9,10,13,.72);overflow:hidden;}
+  .snap__head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:18px 22px;border-bottom:1px solid var(--line); background:linear-gradient(100deg,color-mix(in srgb,var(--pop) 14%,transparent),transparent 70%);}
+  .snap__title{font-family:var(--display);font-weight:800;font-size:clamp(19px,1.9vw,24px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);text-transform:none;margin:0;}
+  .snap__role{font-size:14px;color:#c3c7d0;margin-top:3px;}
+  .snap__meta{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .snap__meta li{font-size:12.5px;color:#b4b9c4;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.02);}
+  .snap__meta b{color:var(--ink);font-weight:600;margin-right:4px;}
+  .snap__top{display:grid;grid-template-columns:250px 1fr;gap:0;border-bottom:1px solid var(--line);}
+  .snap__score{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .snap__ring{position:relative;width:150px;height:150px;}
+  .snap__ring svg{width:100%;height:100%;}
+  .snap__track{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9;}
+  .snap__arc{fill:none;stroke:var(--pop);stroke-width:9;stroke-linecap:round;}
+  .snap__total{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2px;font-family:var(--display);color:var(--ink);}
+  .snap__total b{font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1;}
+  .snap__total span{font-size:16px;font-weight:700;color:#b4b9c4;margin-top:14px;}
+  .snap__verdict{font-size:13px;font-weight:700;letter-spacing:.06em;color:#07090f;background:var(--pop);border-radius:999px;padding:6px 14px;}
+  .snap__sub{width:100%;display:flex;flex-direction:column;}
+  .snap__sub div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;}
+  .snap__sub dt{color:#b4b9c4;}
+  .snap__sub dd{font-weight:700;color:var(--ink);white-space:nowrap;}
+  .snap__hi{color:#28e08c !important;}
+  .snap__pillars{padding:20px 22px;}
+  .snap__h{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 12px;}
+  .snap__pillars ol{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .snap__pillars li{display:grid;grid-template-columns:minmax(0,1.25fr) 62px minmax(80px,1fr);align-items:center;gap:14px;font-size:14px;color:#d9dce3;}
+  .snap__ps{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);text-align:right;white-space:nowrap;}
+  .snap__ps small{font-size:12px;color:#9498a3;font-weight:600;}
+  .snap__bar{display:block;height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;}
+  .snap__bar span{display:block;height:100%;border-radius:999px;background:var(--pop);}
+  .snap__sum{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .snap__sum b{font-family:var(--display);font-size:17px;letter-spacing:-.01em;color:var(--ink);text-transform:none;}
+  .snap__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);}
+  .snap__box{padding:20px 22px;}
+  .snap__box + .snap__box{border-left:1px solid var(--line);}
+  .snap__box ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .snap__box li{position:relative;padding-left:24px;font-size:13.5px;line-height:1.45;color:#d0d4dc;}
+  .snap__box--ok li::before{content:"";position:absolute;left:3px;top:4px;width:8px;height:4px;border-left:2px solid #28e08c;border-bottom:2px solid #28e08c;transform:rotate(-45deg);}
+  .snap__box--risk li::before{content:"!";position:absolute;left:0;top:1px;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--pop);color:var(--pop);font-size:10px;font-weight:800;line-height:12px;text-align:center;}
+  .snap__ctx{display:flex;flex-direction:column;margin-bottom:10px;}
+  .snap__ctx div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);}
+  .snap__ctx dd{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;}
+  .snap__ctx dt{font-size:13px;line-height:1.35;color:#b4b9c4;}
+  .snap__small{font-size:12.5px !important;line-height:1.5 !important;color:#b4b9c4 !important;margin-top:6px;}
+  .snap__foot{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);}
+  .snap__rec{display:flex;align-items:center;gap:14px;padding:20px 22px;background:color-mix(in srgb,#28e08c 9%,transparent);border-right:1px solid var(--line); font-family:var(--display);font-weight:800;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.015em;line-height:1.2;color:var(--ink) !important;max-width:none !important;}
+  .snap__rec small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#28e08c;margin-bottom:4px;}
+  .snap__rec-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#07090f;background:#28e08c;}
+  .snap__rec-ic svg{width:22px;height:22px;}
+  .snap__q{padding:20px 22px;}
+  .snap__q ol{margin-left:18px;display:flex;flex-direction:column;gap:6px;}
+  .snap__q li{font-size:13.5px;line-height:1.45;color:#d0d4dc;padding-left:4px;}
+  .snap__q li::marker{color:var(--pop);font-weight:700;}
+  .snap__note{margin-top:10px;font-size:12.5px !important;color:var(--muted) !important;}
+  .snap__panel h4{margin:0;}
+  .snap__pillars li{grid-template-columns:minmax(0,1.25fr) 62px minmax(80px,1fr);row-gap:4px;}
+  .snap__why{grid-column:1/-1;font-size:13px;line-height:1.5;color:#a9aeb9;padding-bottom:8px;border-bottom:1px dashed var(--line);}
+  .snap__why em{font-style:normal;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;border-radius:999px;padding:1px 7px;margin:0 4px 0 0;border:1px solid;}
+  .snap__why em + *{margin-left:0;}
+  .snap__why .ok{color:#28e08c;border-color:#28e08c66;}
+  .snap__why .as{color:var(--pop);border-color:color-mix(in srgb,var(--pop) 45%,transparent);}
+  .snap__why .gap{color:#ff8a7a;border-color:#ff8a7a66;}
+  .snap__mid{color:var(--pop) !important;}
+  .snap__note{margin-top:12px;font-size:13px;color:var(--muted);}
+  .snap__rec{background:color-mix(in srgb,var(--pop) 9%,transparent) !important;}
+  .snap__rec small{color:var(--pop) !important;}
+  .snap__rec-ic{background:var(--pop) !important;}
+  @media (max-width:1100px){
+    .snap__top{grid-template-columns:1fr;}
+    .snap__score{border-right:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;column-gap:28px;align-items:center;}
+    .snap__score .snap__verdict{grid-column:1;justify-self:center;}
+    .snap__score .snap__sub{grid-column:2;grid-row:1 / span 2;}
+    .snap__cols{grid-template-columns:1fr;}
+    .snap__box + .snap__box{border-left:0;border-top:1px solid var(--line);}
+    .flow{grid-template-columns:1fr 1fr;}
+    .flow li::after{display:none;}
+  }
+  @media (max-width:900px){
+    .sig6,.learn,.more--3{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .flow{grid-template-columns:1fr;}
+    .snap__head{padding:16px;}
+    .snap__score{display:flex;padding:20px 16px;}
+    .snap__pillars{padding:18px 16px;}
+    .snap__pillars li{grid-template-columns:minmax(0,1fr) 58px;gap:4px 12px;}
+    .snap__bar{grid-column:1/-1;}
+    .snap__box{padding:18px 16px;}
+    .snap__foot{grid-template-columns:1fr;}
+    .snap__rec{border-right:0;border-bottom:1px solid var(--line);padding:18px 16px;}
+    .snap__q{padding:18px 16px;}
+    .weights li{grid-template-columns:minmax(0,1fr) 32px;}
+    .weights i{grid-column:1/-1;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <a class="home" href="../index.html#projects"><span class="ar" aria-hidden="true">&#8592;</span> Khaled Barbar</a>
+  <span class="tag">Personal project &middot; Criterion</span>
+</div>
+
+<!-- right-side dot rail, built by JS from every .page[data-label] -->
+<nav class="rail" aria-label="Project sections"></nav>
+
+<main id="main">
+
+<!-- ===================== COVER ===================== -->
+<section class="page cover" id="cover" data-label="Cover" aria-labelledby="cover-h">
+  <div class="cover__bg" aria-hidden="true"></div>
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="eyebrow">Personal project &middot; Criterion</p>
+    <h1 id="cover-h">Criterion: from subjective decisions to structured evaluation</h1>
+    <p class="lead">A self-initiated, AI-assisted framework I built to turn complex evaluation decisions into a structured, repeatable assessment, with explicit criteria, weights and evidence behind every score.</p>
+    <div class="meta-row">
+      <span>Type: <b>Self-initiated framework and prototype</b></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Current version: <b>5.0</b></span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Focus: <b>Multi-criteria assessment, AI-assisted research</b></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>Stages, from input to an explainable output</span></div>
+      <div class="stat"><b>7</b><span>Weighted pillars in the job-assessment model</span></div>
+      <div class="stat"><b>100</b><span>Points, with every one traceable to a rationale</span></div>
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><span>Scroll</span><span class="ar">&#8595;</span></div>
+</section>
+
+<!-- ===================== 1. PROBLEM ===================== -->
+<section class="page" id="problem" data-label="The problem" aria-labelledby="problem-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 01 &middot; The problem</p>
+    <h2 class="slide-h reveal" id="problem-h">Complex decisions rarely come with a clear answer</h2>
+    <p class="body reveal">Most important decisions involve many requirements, information that conflicts or is incomplete, and judgments that are hard to put into words. Two people can read the same facts and reach different conclusions, and often neither can fully explain why.</p>
+    <p class="body reveal">An AI assistant can make this worse as easily as better: it produces a confident answer quickly, but a confident answer is not the same as a well-reasoned one.</p>
+    <p class="pullquote reveal">I wanted conclusions I could explain, check and repeat.</p>
+  </div>
+</section>
+
+<!-- ===================== 2. IDEA ===================== -->
+<section class="page" id="idea" data-label="The idea" aria-labelledby="idea-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 02 &middot; The idea</p>
+    <h2 class="slide-h reveal" id="idea-h">Define the criteria before looking for the answer</h2>
+    <p class="body reveal">Criterion converts a decision into a set of <b>defined criteria</b>, each with an <b>explicit weight</b> and the <b>evidence</b> that supports its score. The judgment is still there; it is just made visible, one criterion at a time.</p>
+    <ol class="flow reveal" aria-label="The four stages of a Criterion assessment">
+      <li><span class="flow__n">01</span><b>Input</b><span>Define the opportunity, its requirements and the evaluation criteria.</span></li>
+      <li><span class="flow__n">02</span><b>Analysis</b><span>Map evidence and information against each criterion.</span></li>
+      <li><span class="flow__n">03</span><b>Evaluation</b><span>Assess strengths, gaps, risks and overall alignment.</span></li>
+      <li class="flow__out"><span class="flow__n">04</span><b>Output</b><span>An explainable assessment with scores, rationale and actionable conclusions.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 3. METHODOLOGY ===================== -->
+<section class="page" id="method" data-label="Methodology" aria-labelledby="method-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 03 &middot; The methodology</p>
+    <h2 class="slide-h reveal" id="method-h">Six questions, kept separate on purpose</h2>
+    <p class="body reveal">A single score hides too much. Criterion keeps six signals apart, so a strong match can&rsquo;t mask weak evidence and an attractive opportunity can&rsquo;t hide its risks.</p>
+    <ul class="sig6 reveal">
+      <li><b>Evidence</b><span>How much of the assessment rests on verified information rather than assumption?</span></li>
+      <li><b>Alignment</b><span>How closely do the requirements match the profile being assessed?</span></li>
+      <li><b>Gaps</b><span>Which requirements are missing or only partly met?</span></li>
+      <li><b>Confidence</b><span>Given the evidence available, how much should the score be trusted?</span></li>
+      <li><b>Risk</b><span>What could make this a poor decision, even if the score is high?</span></li>
+      <li><b>Strategic value</b><span>Does it move things in the right long-term direction?</span></li>
+    </ul>
+    <h3 class="slide-sub reveal" id="weights-h">How the weights work in a job assessment</h3>
+    <p class="body reveal">For evaluating a role, version 5.0 scores seven pillars. The weights add up to 100, so each pillar&rsquo;s share of the decision is stated up front instead of decided afterwards.</p>
+    <ol class="weights reveal" aria-labelledby="weights-h">
+      <li><span>Role scope &amp; feasibility</span><b>20</b><i style="--w:100%"></i></li>
+      <li><span>Operational maturity</span><b>18</b><i style="--w:90%"></i></li>
+      <li><span>Work environment &amp; management</span><b>15</b><i style="--w:75%"></i></li>
+      <li><span>Stability &amp; total rewards</span><b>13</b><i style="--w:65%"></i></li>
+      <li><span>Support &#8596; engineering model</span><b>12</b><i style="--w:60%"></i></li>
+      <li><span>Technical &amp; delivery maturity</span><b>12</b><i style="--w:60%"></i></li>
+      <li><span>Career value &amp; growth</span><b>10</b><i style="--w:50%"></i></li>
+    </ol>
+    <p class="wnote reveal">Maximum points per pillar. Total: 100.</p>
+  </div>
+</section>
+
+<!-- ===================== 4. EVOLUTION ===================== -->
+<section class="page" id="evolution" data-label="Evolution" aria-labelledby="evolution-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 04 &middot; The evolution</p>
+    <h2 class="slide-h reveal" id="evolution-h">Version 5.0, not version 1</h2>
+    <p class="body reveal">Criterion didn&rsquo;t arrive fully formed. It has gone through several versions, each one refined after using the previous version on real decisions and noticing where its reasoning was thin, unclear or too easy to over-trust.</p>
+    <p class="body reveal">The current version brings those refinements together:</p>
+    <ul class="pts reveal">
+      <li><b>Weighted pillars that add up to 100</b>, so the importance of each criterion is fixed before scoring.</li>
+      <li><b>Evidence coverage and confidence reported next to the score</b>, not folded into it.</li>
+      <li><b>Strengths and risks side by side</b>, so a high score still shows what could go wrong.</li>
+      <li><b>A recommendation followed by validation questions</b>: what to confirm before acting on the result.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 5. SAMPLE OUTPUT ===================== -->
+<section class="page" id="sample" data-label="Sample output" aria-labelledby="sample-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 05 &middot; A sample output</p>
+    <h2 class="slide-h reveal" id="sample-h">What an assessment looks like</h2>
+    <p class="body reveal">A shortened, anonymized example. The role and company are <b>fictional</b>, created to show the method and the reasoning behind each score.</p>
+
+    <figure class="snap reveal" aria-labelledby="snap-h">
+      <div class="snap__panel">
+        <header class="snap__head">
+          <div>
+            <h3 class="snap__title" id="snap-h">Criterion 5.0 &middot; Sample assessment</h3>
+            <p class="snap__role">Senior Technical Support Specialist &middot; &ldquo;Company A&rdquo;, a fictional B2B SaaS company</p>
+          </div>
+          <ul class="snap__meta" aria-label="Sample details">
+            <li><b>Remote</b> Canada</li>
+            <li><b>Example</b> fictional</li>
+          </ul>
+        </header>
+
+        <div class="snap__top">
+          <div class="snap__score">
+            <div class="snap__ring">
+              <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" class="snap__track"/><circle cx="60" cy="60" r="52" class="snap__arc" stroke-dasharray="245 326.7" transform="rotate(-90 60 60)"/></svg>
+              <p class="snap__total"><b>75</b><span>/100</span><span class="sr-only"> overall score</span></p>
+            </div>
+            <p class="snap__verdict">Good fit, validate first</p>
+            <dl class="snap__sub">
+              <div><dt>Profile match</dt><dd>84 / 100</dd></div>
+              <div><dt>Evidence coverage</dt><dd>70 / 100</dd></div>
+              <div><dt>Confidence</dt><dd class="snap__mid">Medium</dd></div>
+              <div><dt>Strategic fit</dt><dd>78 / 100</dd></div>
+            </dl>
+          </div>
+          <div class="snap__pillars">
+            <h4 class="snap__h">Scores and rationale</h4>
+            <ol>
+              <li><span class="snap__pn">Role scope &amp; feasibility</span><span class="snap__ps">17<small>/20</small></span><span class="snap__bar" aria-hidden="true"><span style="width:85%"></span></span><span class="snap__why"><em class="ok">Verified</em> Escalation-level troubleshooting, APIs and SQL match the profile. <em class="as">Assumed</em> On-call load, not stated.</span></li>
+              <li><span class="snap__pn">Operational maturity</span><span class="snap__ps">14<small>/18</small></span><span class="snap__bar" aria-hidden="true"><span style="width:78%"></span></span><span class="snap__why"><em class="ok">Verified</em> Defined escalation path and response targets. <em class="as">Assumed</em> Knowledge base is still being built.</span></li>
+              <li><span class="snap__pn">Work environment &amp; management</span><span class="snap__ps">10<small>/15</small></span><span class="snap__bar" aria-hidden="true"><span style="width:67%"></span></span><span class="snap__why"><em class="ok">Verified</em> Remote-first. <em class="gap">No evidence</em> Management style: scored cautiously.</span></li>
+              <li><span class="snap__pn">Stability &amp; total rewards</span><span class="snap__ps">8<small>/13</small></span><span class="snap__bar" aria-hidden="true"><span style="width:62%"></span></span><span class="snap__why"><em class="ok">Verified</em> Salary range published. <em class="gap">No evidence</em> Funding stage and runway.</span></li>
+              <li><span class="snap__pn">Support &#8596; engineering model</span><span class="snap__ps">10<small>/12</small></span><span class="snap__bar" aria-hidden="true"><span style="width:83%"></span></span><span class="snap__why"><em class="ok">Verified</em> Clear hand-off to engineering through a shared ticketing workflow.</span></li>
+              <li><span class="snap__pn">Technical &amp; delivery maturity</span><span class="snap__ps">9<small>/12</small></span><span class="snap__bar" aria-hidden="true"><span style="width:75%"></span></span><span class="snap__why"><em class="ok">Verified</em> Modern cloud stack. <em class="as">Assumed</em> Release cadence, not published.</span></li>
+              <li><span class="snap__pn">Career value &amp; growth</span><span class="snap__ps">7<small>/10</small></span><span class="snap__bar" aria-hidden="true"><span style="width:70%"></span></span><span class="snap__why"><em class="ok">Verified</em> A path toward team leadership is mentioned.</span></li>
+            </ol>
+            <p class="snap__sum">Total <b>75 / 100</b></p>
+          </div>
+        </div>
+
+        <div class="snap__cols">
+          <div class="snap__box snap__box--ok">
+            <h4 class="snap__h">Strengths</h4>
+            <ul><li>Strong overlap with hands-on technical troubleshooting experience.</li><li>Clear collaboration model between support and engineering.</li><li>Published salary range.</li></ul>
+          </div>
+          <div class="snap__box snap__box--risk">
+            <h4 class="snap__h">Risks &amp; gaps</h4>
+            <ul><li>Management style is unknown.</li><li>On-call expectations are not stated.</li><li>Company stability can&rsquo;t be assessed from public information.</li></ul>
+          </div>
+          <div class="snap__box">
+            <h4 class="snap__h">Why confidence is medium</h4>
+            <p class="snap__small">Three pillars rest partly on assumptions, and two have a question with no evidence at all. The score could move several points either way once those are confirmed, so the output says so instead of presenting 75 as settled.</p>
+          </div>
+        </div>
+
+        <div class="snap__foot">
+          <p class="snap__rec"><span class="snap__rec-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><span><small>Recommendation</small>Apply, after validating the open questions</span></p>
+          <div class="snap__q">
+            <h4 class="snap__h">Validation questions</h4>
+            <ol><li>What does on-call look like in practice, and how often?</li><li>How does the team lead measure success in the first 90 days?</li><li>How is the support team expected to grow over the next year?</li></ol>
+          </div>
+        </div>
+      </div>
+      <figcaption class="snap__note">Fictional example for illustration. No real employer, posting or person is assessed here, and the scores reflect the framework&rsquo;s criteria, not anyone&rsquo;s actual view.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== WHAT I LEARNED ===================== -->
+<section class="page" id="learned" data-label="What I learned" aria-labelledby="learned-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> Reflection</p>
+    <h2 class="slide-h reveal" id="learned-h">What I learned building Criterion</h2>
+    <div class="learn reveal">
+      <article>
+        <span class="learn__n">01</span>
+        <h3>Make the judgment explicit</h3>
+        <p>Turning a qualitative judgment into criteria means writing down what &ldquo;good&rdquo; looks like before scoring. Most of the value comes from that step.</p>
+      </article>
+      <article>
+        <span class="learn__n">02</span>
+        <h3>Separate facts from assumptions</h3>
+        <p>Every rationale says whether it rests on verified information or on an assumption. The same habit I use in troubleshooting: know which parts of the story you have actually checked.</p>
+      </article>
+      <article>
+        <span class="learn__n">03</span>
+        <h3>Scores have to be explainable</h3>
+        <p>A number is only useful if someone can see why it is that number. Fixed weights and a written rationale per pillar keep the score from becoming arbitrary.</p>
+      </article>
+      <article>
+        <span class="learn__n">04</span>
+        <h3>Show the uncertainty</h3>
+        <p>An AI-generated conclusion can sound certain when the evidence isn&rsquo;t. Reporting confidence and validation questions keeps the output honest about what is still unknown.</p>
+      </article>
+    </div>
+    <p class="note reveal">Criterion is a personal framework and working prototype, built on my own time. It is not a commercial product, a deployed AI platform or the work of any employer.</p>
+  </div>
+</section>
+
+<!-- ===================== MORE / CLOSE ===================== -->
+<section class="page close" id="more" data-label="More" aria-labelledby="more-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <h2 class="reveal" id="more-h">Keep exploring</h2>
+    <p class="lead2 reveal">See how the same structured thinking shows up in my professional work, or head back to the full portfolio.</p>
+    <div class="more more--3 reveal">
+      <a href="../work/kinsta-customer-experience.html">
+        <span class="co">Kinsta &middot; Case study</span>
+        <span class="t">Where infrastructure meets customer experience</span>
+        <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a href="../work/whc-support-operations.html">
+        <span class="co">Web Hosting Canada (WHC) &middot; Case study</span>
+        <span class="t">Leading a support organization through growth</span>
+        <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a href="../work/oxabox-whmcs-centralization.html">
+        <span class="co">Oxabox &middot; Case study</span>
+        <span class="t">Eleven sources, one WHMCS operation</span>
+        <span class="go">Read the case study <span aria-hidden="true">&#8594;</span></span>
+      </a>
+    </div>
+    <div class="actions reveal">
+      <a class="backall" href="../index.html#projects"><span aria-hidden="true">&#8592;</span> Back to Projects &amp; Experiments</a>
+      <a class="backall" href="https://www.linkedin.com/in/kh-barbar/" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  /* reveal-on-scroll */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* build the right-side dot rail from every .page[data-label] */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rail = document.querySelector('.rail');
+  var slides = [].slice.call(document.querySelectorAll('.page[data-label]'));
+  var dots = [];
+  slides.forEach(function(sec, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-label', sec.getAttribute('data-label'));
+    b.setAttribute('aria-label', 'Go to ' + sec.getAttribute('data-label'));
+    if(i === 0) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', function(){ sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+    rail.appendChild(b);
+    dots.push(b);
+  });
+  /* active slide = the one crossing the middle of the viewport (works for any slide height) */
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var idx = slides.indexOf(e.target);
+        dots.forEach(function(d){ d.removeAttribute('aria-current'); });
+        if(dots[idx]) dots[idx].setAttribute('aria-current', 'true');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  slides.forEach(function(s){ spy.observe(s); });
+</script>
+
+
+</body>
+</html>

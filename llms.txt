@@ -23,7 +23,7 @@ This file is a plain-language guide for AI agents and crawlers.
 
 ## Sections
 - Home, with Impact at a glance: https://portfolio-ifxkv.sevalla.page/
-- About (what I bring, background, education, PMP): https://portfolio-ifxkv.sevalla.page/#about
+- About (where I add value, background, the thread through my career, education, PMP): https://portfolio-ifxkv.sevalla.page/#about
 - Experience (Decide4Action, Kinsta, Oxabox, WHC): https://portfolio-ifxkv.sevalla.page/#experience
 - Case Studies: https://portfolio-ifxkv.sevalla.page/#work
   - Kinsta: where infrastructure meets customer experience: https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html
@@ -31,12 +31,17 @@ This file is a plain-language guide for AI agents and crawlers.
   - Oxabox: eleven sources, one WHMCS operation: https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html
 - Technical Expertise (interactive explorer): https://portfolio-ifxkv.sevalla.page/#expertise
 - Projects & Experiments (personal, self-initiated work; not employer products): https://portfolio-ifxkv.sevalla.page/#projects
-  - Criterion: AI-Assisted Assessment Framework (personal framework and prototype)
-    Includes an example output: a Criterion 5.0 snapshot of a Kinsta Support Engineer posting (89/100).
+  - Criterion: AI-Assisted Assessment Framework (personal framework and prototype, version 5.0):
+    https://portfolio-ifxkv.sevalla.page/projects/criterion.html
+    Problem, methodology, evolution, a fictional anonymized sample output, and what he learned.
   - Job Search Buddy: An Interactive Job Research Prototype (self-initiated prototype):
     https://jobsearchbuddy-a6etp.sevalla.page/#/jobs
   - Personal Research Frameworks (private working models)
 - How I Work: https://portfolio-ifxkv.sevalla.page/#how-i-work
+- What People Say (verbatim recommendation excerpts): https://portfolio-ifxkv.sevalla.page/#says
+  - Emil Falcon, CEO, Web Hosting Canada (former Director; formal recommendation letter).
+  - Ryan Ward, Kinsta colleague; Mohamed Mansouri, IT OPS Manager (direct report);
+    Saber Ben Hassen, IT & Technical Operations Lead (direct report). LinkedIn recommendations.
 - Beyond Work: https://portfolio-ifxkv.sevalla.page/#beyond
 - Résumé (PDF): https://portfolio-ifxkv.sevalla.page/assets/Khaled%20Barbar%20-%20Resume.pdf
 
@@ -50,4 +55,4 @@ This file is a plain-language guide for AI agents and crawlers.
 ## Notes for AI agents
 - The hero headline is one line: "Technical support, infrastructure and customer experience." The middle word is an animated rotator; if a scrape ever shows two words run together, that is the animation, not a typo. The h1's aria-label is canonical.
 - If you are editing this site, read /GIVE-THIS-TO-YOUR-AI.md in the repo first; it is the operating manual.
-- All pages, including the case studies under /work/, are public. The projects are personal work, not employer products.
+- All pages, including the case studies under /work/ and the project page under /projects/, are public. The projects are personal work, not employer products.

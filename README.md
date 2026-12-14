@@ -14,13 +14,16 @@ Live site: https://portfolio-ifxkv.sevalla.page/
 
 ```
 .
-├── index.html                          # Home: hero + Impact at a glance, About (What I bring), Experience,
-│                                       #   Case Studies, Technical Expertise (interactive explorer),
-│                                       #   Projects & Experiments, How I Work, Beyond Work
+├── index.html                          # Home: hero + Impact at a glance, About (Where I add value,
+│                                       #   career thread), Experience, Case Studies, Technical Expertise
+│                                       #   (interactive explorer), Projects & Experiments, How I Work,
+│                                       #   What People Say, Beyond Work
 ├── work/
 │   ├── kinsta-customer-experience.html # Case study: Kinsta (Support Engineer)
 │   ├── whc-support-operations.html     # Case study: WHC (Specialist → Team Lead → CX Manager)
 │   └── oxabox-whmcs-centralization.html# Case study: Oxabox (Operations Manager)
+├── projects/
+│   └── criterion.html                  # Personal project page: Criterion assessment framework
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── 404.html
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://portfolio-ifxkv.sevalla.page/

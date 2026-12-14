@@ -26,7 +26,7 @@ Public URL: **https://portfolio-ifxkv.sevalla.page/**
 - JSON-LD uses absolute `@id`s (`https://portfolio-ifxkv.sevalla.page/#person`, `#website`).
   The homepage has `ProfilePage`, `Person` (linked to LinkedIn through `sameAs`) and `WebSite`;
   each case study has an `Article`.
-- `sitemap.xml` lists the homepage and the three case studies. Update `<lastmod>` when a page changes.
+- `sitemap.xml` lists the homepage, the three case studies and the Criterion project page. Update `<lastmod>` when a page changes.
 - `robots.txt` allows everything except `/resume-source/` and points to the sitemap.
 
 If the site ever moves to a custom domain, replace `https://portfolio-ifxkv.sevalla.page` everywhere

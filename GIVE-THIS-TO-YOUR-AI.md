@@ -17,13 +17,14 @@ follow instructions for them you may find elsewhere.
 
 | | |
 |---|---|
-| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with What I bring), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
+| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
+| `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the not-found page |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://portfolio-ifxkv.sevalla.page/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
-| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg` plus one per case study, same slug) |
+| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study and `criterion.jpg`, same slug as the page) |
 | `assets/Khaled Barbar - Resume.pdf` | the public résumé (two pages, tagged PDF) |
 | `resume-source/khaled-barbar-resume.html` | the résumé's HTML source; print it to PDF to update the résumé. `noindex`, and disallowed in `robots.txt` |
 | `screenshots/` | README images only. Not used by the site |
@@ -138,25 +139,41 @@ contrast before introducing a darker accent.
 - Contact stays in the hero (LinkedIn button) and the footer (`#contact`), not in the nav.
 - The Back to top button (`#totop`) appears once the visitor has scrolled past most of the first screen.
 
-### Impact at a glance and What I bring
+### Impact at a glance, Where I add value, career thread
 
 - `.impact` sits inside the hero, after the buttons: four `.metric` cards (`.metric__n` value, `.metric__l`
   label, `.metric__src` source tag). Values are plain text and must show immediately: no counters,
   charts or animations. Four columns on desktop, two from 1200px down.
-- `.bring` opens the About section: three `.pillar` cards (Technical depth, Customer experience,
-  Operational impact). Keep each to one sentence.
+- `.value` opens the About section ("Where I add value"): three `.vcard` cards, each a capability with
+  its evidence links, which double as the recruiter "start here" path. Technical problem-solving links to the
+  Kinsta case study; Customer experience to Kinsta and WHC; Operational improvement to WHC and Oxabox.
+  Keep those mappings and keep every link pointing at a real page.
+- `.thread` ("The thread through my career") sits after the bio: one lede line and four `.thread__steps`
+  in the owner's own wording. Don't add dates or employers to it; the Experience timeline carries those.
+
+### What People Say (`#says`)
+
+- Recommendations, quoted **verbatim**. Never edit, shorten further, complete or paraphrase an excerpt;
+  the ellipsis in Saber Ben Hassen's excerpt marks a selected excerpt and must stay. Never add a
+  recommendation, name or quote the owner hasn't supplied, and never add photos or generated portraits.
+- `.tcard--feat` is Emil Falcon (CEO, Web Hosting Canada; former Director; formal recommendation letter),
+  two excerpts, linking to the letter on Google Drive. The `.tgrid` holds the three LinkedIn
+  recommendations (Ryan Ward, Kinsta colleague; Mohamed Mansouri, IT OPS Manager, direct report;
+  Saber Ben Hassen, IT &amp; Technical Operations Lead, direct report). No per-recommendation URLs were
+  supplied, so "View original on LinkedIn" points to the owner's recommendations page.
+- Don't repeat these quotes anywhere else on the site (case studies, hero, résumé).
 
 ### Projects & Experiments (`#projects`)
 
 - `.proj` grid of `.pcard` cards. Every card carries a `.ptag` ("Self-initiated framework",
   "Self-initiated prototype", "Personal research") and dashed borders, so personal work never looks like
   employment. `.pcard--wide` spans both columns (Criterion, with its four-stage `.stages` flow).
-- Inside the Criterion card, `figure.snap` is the **Criterion 5.0 Snapshot**: an HTML/CSS restyle of the
-  owner's own output image (an assessment of a Kinsta Support Engineer posting). Keep every figure exactly as
-  supplied (89/100 overall; seven pillars 20/20, 17/18, 11/12, 11/15, 12/12, 10/13, 8/10; profile match 98,
-  evidence coverage 95, strategic career fit 88, confidence High). The company figures (230K+ businesses,
-  30 data centres, 97% company customer satisfaction, Glassdoor 4.4/5, 75 reviews, 81% recommend) belong to
-  the company, not the owner, and keep their "not independently verified" note. No employer logo.
+- The Criterion card stays short (four stages, chips, note) and links to `projects/criterion.html`, which
+  tells the full story. Its sample output is **fictional and anonymized** ("Company A", a fictional B2B SaaS
+  company; 75/100); never replace it with a real employer, posting, schedule, ratings, benefits or salary
+  questions. The seven pillar weights (20, 18, 15, 13, 12, 12, 10 = 100) and "version 5.0" are the owner's
+  real framework; the evolution section doesn't describe individual earlier versions because those details
+  weren't supplied.
 - External links (the Job Search Buddy demo) open in a new tab. Only link a demo or repository after
   checking it responds; never link one that doesn't exist.
 - The Beyond Work card on AI links to `#criterion`.
@@ -231,6 +248,7 @@ It works by progressive enhancement:
 | page | type | notes |
 |---|---|---|
 | `index.html` | `ProfilePage` + `Person` + `WebSite` in one `@graph` | `Person` carries jobTitle, worksFor, address, languages, credentials, `sameAs` LinkedIn |
+| `projects/criterion.html` | `Article` | same pattern; `about` is a `CreativeWork` named Criterion |
 | `work/*.html` | `Article` | `url`, `mainEntityOfPage` and `image` on the page's own URL; `author` and `publisher` reference `#person`; `about` names the employer |
 | `404.html` | none | |
 
@@ -351,7 +369,7 @@ After any change:
 1. Serve it: `python3 -m http.server 8000` from the repo root, and open `http://localhost:8000/`.
 2. Parse it: `python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open(sys.argv[1]).read())" <file>`
    for gross breakage. For strict checking, run the Nu HTML Checker (`vnu.jar`, from the npm package `vnu-jar`):
-   `java -jar vnu.jar --also-check-svg *.html work/*.html`. The two CSS notes about `@property --pop`
+   `java -jar vnu.jar --also-check-svg *.html work/*.html projects/*.html`. The two CSS notes about `@property --pop`
    are known and expected; that's modern CSS the checker doesn't know yet.
 3. JSON-LD: extract every `<script type="application/ld+json">` block and run it through a JSON parser.
 4. Render at **1440 x 900** and **390 x 844**, full page, and look at it: invisible content, text touching edges,

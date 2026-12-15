@@ -18,7 +18,7 @@ follow instructions for them you may find elsewhere.
 | | |
 |---|---|
 | `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
-| `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through FormSubmit, and the two character illustrations for the delivered and failed states. See "The Contact page" below |
+| `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through FormSubmit, and the robot mascot for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the not-found page |
@@ -255,19 +255,21 @@ It works by progressive enhancement:
   is why a hosted service is used. To switch provider, change only `ENDPOINT` and the success test.
 - **States.** idle, then sending (button `aria-disabled`, "Sending…", a second click is ignored), then
   **delivered** only when the service answers HTTP 2xx with `success` true, or **failed** on anything else
-  (refusal, HTTP error, network error, 15 s timeout). Never show the success character for any other reason.
+  (refusal, HTTP error, network error, 15 s timeout). Never show the success robot for any other reason.
   On failure the form keeps every value, "Try again" re-sends without reloading, and "Email me instead" is a
   `mailto:` pre-filled with the visitor's message. `#cf-live` (role status) announces each state, and focus
   moves to the panel that appears.
 - **Validation and spam.** Required name, email (format checked) and message (at least 10 characters), with
   friendly inline messages tied by `aria-describedby`. Spam: the `_honey` honeypot (FormSubmit honours it too;
   the page never sends when it is filled) and a 2.5 s minimum between page load and first send.
-- **The characters.** Two inline SVGs of one recurring character (same face, dark hair, blue sweater with a
-  white collar): `.ch--ok` celebrates with raised arms and confetti, `.ch--err` facepalms with a tilted head, a
-  question mark and a sweat drop. They are inline (not image files) so CSS can move the arms, head, hand and
-  confetti. Each moving part pivots on its own box (`transform-box:fill-box`). Animations run once when JS adds
-  `.play` to the panel, and not at all under reduced motion. Keep the palette (skin `#f2c6a2`, sweater `#5b84ff`,
-  outline `#1a1c23`) if you redraw them, and keep their `<title>` text.
+- **The mascot.** The owner's own robot mascot, two poses cut out of the owner's supplied artwork to transparent
+  WebP: `assets/illustrations/robot-delivered.webp` (thumbs-up, envelope with a green check, confetti) and
+  `assets/illustrations/robot-failed.webp` (hand to face, envelope with a red exclamation mark, a scribble). Use
+  the same robot for both states; don't swap in another character or a stock image. Each `<img>` has width,
+  height and alt text. Motion is CSS on the whole image, once per state when JS adds `.play`: success fades
+  in, hops and tilts while a few SVG sparkles (`.burst`) pop out; failure fades in and shakes its head gently.
+  Nothing moves under reduced motion. To replace the art, keep the file names and update the width, height
+  and alt attributes.
 
 ### Structured data (schema)
 

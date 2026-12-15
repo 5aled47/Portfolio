@@ -18,13 +18,14 @@ follow instructions for them you may find elsewhere.
 | | |
 |---|---|
 | `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
+| `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through FormSubmit, and the two character illustrations for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the not-found page |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://portfolio-ifxkv.sevalla.page/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
-| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study and `criterion.jpg`, same slug as the page) |
+| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg` and `contact.jpg`, same slug as the page) |
 | `assets/Khaled Barbar - Resume.pdf` | the public résumé (two pages, tagged PDF) |
 | `resume-source/khaled-barbar-resume.html` | the résumé's HTML source; print it to PDF to update the résumé. `noindex`, and disallowed in `robots.txt` |
 | `screenshots/` | README images only. Not used by the site |
@@ -81,7 +82,7 @@ The content describes a real person's career. Accuracy matters more than polish.
   - Languages: English and French fluent, Arabic native, Italian advanced.
   - Positioning: 10+ years. Don't emphasize total career length beyond "10+ years".
     He is **not** a software developer or DevOps specialist.
-  - LinkedIn: `https://www.linkedin.com/in/kh-barbar/`. There is **no public email address**; don't add one.
+  - LinkedIn: `https://www.linkedin.com/in/kh-barbar/`. Public email: `Barbar.Kh@outlook.com` (owner-supplied for the Contact page). Don't add any other address or a phone number.
   - Personal projects (Projects & Experiments) are **self-initiated, not employer products**:
     Criterion (an AI-assisted assessment framework, a personal framework and prototype with no public repo or
     demo), Job Search Buddy (a self-initiated prototype, live demo `https://jobsearchbuddy-a6etp.sevalla.page/#/jobs`),
@@ -136,7 +137,7 @@ contrast before introducing a darker accent.
 - Case studies: the right-hand dot rail is generated from every `<section class="page" data-label="...">`.
   A slide without `data-label` gets no dot.
 
-- Contact stays in the hero (LinkedIn button) and the footer (`#contact`), not in the nav.
+- Contact stays out of the section nav. It is reached from the sidebar foot ("Contact me"), the footer ("Send me a message", plus the email) and the Beyond Work closing link, all pointing to `contact.html`; LinkedIn stays in the hero.
 - The Back to top button (`#totop`) appears once the visitor has scrolled past most of the first screen.
 
 ### Impact at a glance, Where I add value, career thread
@@ -243,6 +244,31 @@ It works by progressive enhancement:
   timeline, the "More case studies" block on the other studies, `llms.txt`, the `sitemap.xml` entry,
   the canonical, `og:url` and `og:image` in its head, and a share image in `assets/og/`.
 
+### The Contact page (`contact.html`)
+
+- **Delivery.** The form posts with `fetch()` to `https://formsubmit.co/ajax/Barbar.Kh@outlook.com` (the
+  `ENDPOINT` constant in the page script). FormSubmit is a free forwarding service: no account, no API key,
+  nothing secret in the repo. The very first message triggers a one-time **activation email** to the inbox;
+  until the owner clicks it, every send fails (and correctly shows the failure state). After activation
+  FormSubmit offers a random alias; swapping it into `ENDPOINT` keeps the address out of the code (the address
+  is public on the page anyway, by the owner's choice). Sevalla static hosting has no server functions, which
+  is why a hosted service is used. To switch provider, change only `ENDPOINT` and the success test.
+- **States.** idle, then sending (button `aria-disabled`, "Sending…", a second click is ignored), then
+  **delivered** only when the service answers HTTP 2xx with `success` true, or **failed** on anything else
+  (refusal, HTTP error, network error, 15 s timeout). Never show the success character for any other reason.
+  On failure the form keeps every value, "Try again" re-sends without reloading, and "Email me instead" is a
+  `mailto:` pre-filled with the visitor's message. `#cf-live` (role status) announces each state, and focus
+  moves to the panel that appears.
+- **Validation and spam.** Required name, email (format checked) and message (at least 10 characters), with
+  friendly inline messages tied by `aria-describedby`. Spam: the `_honey` honeypot (FormSubmit honours it too;
+  the page never sends when it is filled) and a 2.5 s minimum between page load and first send.
+- **The characters.** Two inline SVGs of one recurring character (same face, dark hair, blue sweater with a
+  white collar): `.ch--ok` celebrates with raised arms and confetti, `.ch--err` facepalms with a tilted head, a
+  question mark and a sweat drop. They are inline (not image files) so CSS can move the arms, head, hand and
+  confetti. Each moving part pivots on its own box (`transform-box:fill-box`). Animations run once when JS adds
+  `.play` to the panel, and not at all under reduced motion. Keep the palette (skin `#f2c6a2`, sweater `#5b84ff`,
+  outline `#1a1c23`) if you redraw them, and keep their `<title>` text.
+
 ### Structured data (schema)
 
 | page | type | notes |
@@ -250,6 +276,7 @@ It works by progressive enhancement:
 | `index.html` | `ProfilePage` + `Person` + `WebSite` in one `@graph` | `Person` carries jobTitle, worksFor, address, languages, credentials, `sameAs` LinkedIn |
 | `projects/criterion.html` | `Article` | same pattern; `about` is a `CreativeWork` named Criterion |
 | `work/*.html` | `Article` | `url`, `mainEntityOfPage` and `image` on the page's own URL; `author` and `publisher` reference `#person`; `about` names the employer |
+| `contact.html` | `ContactPage` | `about` is `#person` with the email and LinkedIn |
 | `404.html` | none | |
 
 `@id`s are absolute on the public URL (`https://portfolio-ifxkv.sevalla.page/#person`). Case-study URLs keep
@@ -369,7 +396,7 @@ After any change:
 1. Serve it: `python3 -m http.server 8000` from the repo root, and open `http://localhost:8000/`.
 2. Parse it: `python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open(sys.argv[1]).read())" <file>`
    for gross breakage. For strict checking, run the Nu HTML Checker (`vnu.jar`, from the npm package `vnu-jar`):
-   `java -jar vnu.jar --also-check-svg *.html work/*.html projects/*.html`. The two CSS notes about `@property --pop`
+   `java -jar vnu.jar --also-check-svg *.html work/*.html projects/*.html` (this includes `contact.html`). The two CSS notes about `@property --pop`
    are known and expected; that's modern CSS the checker doesn't know yet.
 3. JSON-LD: extract every `<script type="application/ld+json">` block and run it through a JSON parser.
 4. Render at **1440 x 900** and **390 x 844**, full page, and look at it: invisible content, text touching edges,

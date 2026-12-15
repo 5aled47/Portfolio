@@ -26,7 +26,7 @@ Public URL: **https://portfolio-ifxkv.sevalla.page/**
 - JSON-LD uses absolute `@id`s (`https://portfolio-ifxkv.sevalla.page/#person`, `#website`).
   The homepage has `ProfilePage`, `Person` (linked to LinkedIn through `sameAs`) and `WebSite`;
   each case study has an `Article`.
-- `sitemap.xml` lists the homepage, the three case studies and the Criterion project page. Update `<lastmod>` when a page changes.
+- `sitemap.xml` lists the homepage, the three case studies, the Criterion project page and the Contact page. Update `<lastmod>` when a page changes.
 - `robots.txt` allows everything except `/resume-source/` and points to the sitemap.
 
 If the site ever moves to a custom domain, replace `https://portfolio-ifxkv.sevalla.page` everywhere
@@ -57,3 +57,15 @@ If the site ever moves to a custom domain, replace `https://portfolio-ifxkv.seva
 
 No analytics snippet is installed. To add one, paste it at the `<!-- ===== Analytics` marker
 in the `<head>` of every page (`index.html`, the three case studies, `404.html`).
+
+## Contact form: one-time activation (manual step)
+
+The Contact page (`/contact.html`) sends messages through FormSubmit (formsubmit.co), because Sevalla static
+hosting has no server code. Before it can deliver anything, FormSubmit must be activated once:
+
+1. Open https://portfolio-ifxkv.sevalla.page/contact.html and send yourself a test message.
+   The page will show the "Oops" state: that is expected before activation.
+2. FormSubmit emails an activation link to Barbar.Kh@outlook.com (check junk mail). Click it.
+3. Send a second test message. It should now show "Message delivered!" and arrive in the inbox.
+4. Optional: FormSubmit's confirmation email offers a random alias string. Replace the email address in the
+   `ENDPOINT` line of `contact.html` with it, so the address isn't part of the form's code.

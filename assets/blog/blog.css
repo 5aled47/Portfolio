@@ -25,10 +25,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
 .home .ar{display:inline-block;transition:transform .2s ease;}
 .home:hover{border-color:var(--pop);color:var(--pop);}
 .home:hover .ar{transform:translateX(-4px);}
-.topnav{display:flex;gap:4px;}
-.topnav a{font-size:14px;font-weight:600;text-decoration:none;color:#aab0bd;padding:8px 13px;border-radius:999px;border:1px solid transparent;transition:color .2s ease,border-color .2s ease;}
-.topnav a:hover{color:var(--ink);}
-.topnav a[aria-current]{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.03);}
 
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);}
 .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pop);font-weight:600;}
@@ -184,7 +180,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
 
 .post__layout{margin-top:36px;}
 .post__layout.has-toc{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:start;}
-.post__layout.has-toc .toc{order:2;position:sticky;top:24px;}
+.post__layout.has-toc .toc{order:2;position:sticky;top:92px;} /* clears the fixed site menu */
 .toc__d{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px 16px;}
 .toc__d summary{cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;list-style-position:inside;}
 .toc__d ol{list-style:none;margin-top:10px;display:grid;gap:2px;counter-reset:toc;}
@@ -260,7 +256,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
   .progress span{transition:transform .08s linear;}
 }
 @media (prefers-reduced-motion: reduce){
-  .skip,.home,.home .ar,.btn,.card,.cats a,.tags a,.prevnext__a,.topnav a,.combo{transition:none;}
+  .skip,.home,.home .ar,.btn,.card,.cats a,.tags a,.prevnext__a,.combo{transition:none;}
   .card:hover{transform:none;}
   .home:hover .ar{transform:none;}
 }
@@ -274,8 +270,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
 @media (max-width:760px){
   .cards,.cards--related{grid-template-columns:1fr;}
   .topbar{padding:16px 18px;}
-  .topnav a{padding:7px 9px;font-size:13.5px;}
-  .topnav a:first-child{display:none;}
   .combo{padding-left:38px;}
   .combo__icon{left:13px;}
   .combo__go{padding:10px 12px;}

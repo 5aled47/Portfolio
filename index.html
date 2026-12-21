@@ -901,10 +901,16 @@
     footer .meta{text-align:left;}
   }
 </style>
+<link rel="stylesheet" href="/assets/sitenav.css">
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
+<nav class="sitenav" aria-label="Site">
+  <span aria-current="page"><span class="led" aria-hidden="true"></span>About</span>
+  <a href="/blog/">Blog</a>
+  <a href="/contact.html">Contact</a>
+</nav>
 
 <button class="navtoggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
   <span class="bars" aria-hidden="true"></span>
@@ -931,7 +937,6 @@
     <a href="#work"><span class="led" aria-hidden="true"></span><span>Case Studies</span></a>
     <a href="#expertise"><span class="led" aria-hidden="true"></span><span>Technical Expertise</span></a>
     <a href="#projects"><span class="led" aria-hidden="true"></span><span>Projects &amp; Experiments</span></a>
-    <a href="/blog/"><span class="led" aria-hidden="true"></span><span>Blog</span></a>
     <a href="#how-i-work"><span class="led" aria-hidden="true"></span><span>How I Work</span></a>
     <a href="#says"><span class="led" aria-hidden="true"></span><span>What People Say</span></a>
     <a href="#beyond"><span class="led" aria-hidden="true"></span><span>Beyond Work</span></a>
@@ -1783,7 +1788,7 @@
 
 
   var sections = [].slice.call(document.querySelectorAll('main > section[id]'));
-  function navLinkFor(id){ return document.querySelector(id === 'latest' ? '.nav a[href="/blog/"]' : '.nav a[href="#' + id + '"]'); }
+  function navLinkFor(id){ return document.querySelector('.nav a[href="#' + id + '"]'); }
 
   /* nav-item scroll-progress fill + subtle hero parallax */
   var ticking = false;

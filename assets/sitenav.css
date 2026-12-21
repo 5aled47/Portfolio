@@ -1,0 +1,40 @@
+/* Site menu: About, Blog, Contact. Fixed in the top-right corner of every page, styled like the
+   homepage sidebar items (glass panel, accent-tinted fill, a dot on the current page).
+   The current page is a <span aria-current="page">, not a link, so it can't be clicked.
+   Each page sets --pop (its accent); this file only reads it. */
+.sitenav{
+  position:fixed;top:20px;right:30px;z-index:130;
+  display:flex;align-items:center;gap:2px;padding:5px;
+  background:rgba(18,19,25,.62);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  border-radius:16px;box-shadow:0 18px 44px -22px rgba(0,0,0,.8);
+}
+.sitenav a,.sitenav span[aria-current]{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 13px;border-radius:11px;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14.5px;font-weight:500;line-height:1.2;
+  color:#aab0bd;text-decoration:none;white-space:nowrap;
+  transition:color .18s ease,background-color .18s ease;
+}
+.sitenav a:hover{color:#f3f4f7;background-color:color-mix(in srgb,var(--pop,#5b84ff) 24%,transparent);}
+.sitenav a:focus-visible{outline:3px solid var(--pop,#5b84ff);outline-offset:2px;}
+.sitenav [aria-current]{color:#f3f4f7;background-color:color-mix(in srgb,var(--pop,#5b84ff) 24%,transparent);}
+.sitenav span[aria-current]{cursor:default;}
+.sitenav .led{width:7px;height:7px;border-radius:50%;flex:none;background:var(--pop,#5b84ff);}
+
+/* Tablets and phones: no blur (it freezes scrolling on some Android devices), a little smaller. */
+@media (max-width:900px){
+  .sitenav{top:16px;right:16px;padding:4px;background:rgba(18,19,25,.94);-webkit-backdrop-filter:none;backdrop-filter:none;}
+  .sitenav a,.sitenav span[aria-current]{padding:8px 11px;font-size:14px;}
+}
+@media (max-width:400px){
+  .sitenav a,.sitenav span[aria-current]{padding:8px 9px;font-size:13.5px;gap:6px;}
+  /* Narrow phones: the "back to Khaled Barbar" pill on the left keeps only its arrow, so it never
+     runs into this menu. The name stays in the accessibility tree (font-size 0, not display:none). */
+  .topbar .home{font-size:0;gap:0;padding:9px 14px;}
+  .topbar .home .ar{font-size:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .sitenav a{transition:none;}
+}
+@media print{ .sitenav{display:none;} }

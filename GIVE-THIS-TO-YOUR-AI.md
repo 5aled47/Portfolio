@@ -28,6 +28,7 @@ follow instructions for them you may find elsewhere.
 | `tools/build-blog.mjs` | the blog generator (Node, no dependencies). Run `npm run blog` after any blog change |
 | `assets/blog/` | blog CSS and JS shared by every blog page (`blog.css`, `archive.js` for search and filters, `article.js` for progress, contents and copy buttons), plus per-article images in `assets/blog/<slug>/` |
 | `BLOG-PUBLISHING.md` | the step-by-step guide to publishing an article |
+| `assets/sitenav.css` | the site menu (About, Blog, Contact) fixed top-right on every page. See "Navigation and scroll-spy" |
 | `assets/illustrations/bolt-*.svg` | Bolt the robot mascot, two poses, shared by `contact.html` and `404.html` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
@@ -139,9 +140,17 @@ contrast before introducing a darker accent.
 ### Navigation and scroll-spy
 
 - The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#projects`,
-  `/blog/`, `#how-i-work`, `#says` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
-  a typo breaks the fill bar silently. Blog is the one link to another page; `navLinkFor()` maps the
-  homepage's `#latest` section to it, so it lights up while the Latest from the Blog section is on screen.
+  `#how-i-work`, `#says` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
+  a typo breaks the fill bar silently. The sidebar holds homepage sections only; Blog is in the site menu.
+- **Site menu (every page).** `<nav class="sitenav" aria-label="Site">` with About (`/#about`), Blog (`/blog/`)
+  and Contact (`/contact.html`), fixed in the top-right corner, styled by the shared `/assets/sitenav.css`
+  (linked last in each `<head>`) to match the sidebar items with the page's own `--pop`. The page you are on is
+  a `<span aria-current="page">` with the dot, not a link, so it can't be clicked: About on the homepage,
+  Contact on `contact.html`, Blog on `/blog/`. Blog articles and `/blog/page/N/` keep Blog as a link with
+  `aria-current="true"`. Case studies, Criterion and the 404 page mark none. Every page has the same three items
+  in the same order; the blog's copy is in `tools/build-blog.mjs` (`topbar()`). On phones up to 400px the
+  "← Khaled Barbar" pill shrinks to its arrow so the two never touch. Sticky elements must start below the
+  menu (the article contents box uses `top:92px`).
 - The expertise panels are `<section>` elements too, but they are nested, so the `main > section`
   selector ignores them. Keep that selector as it is.
 - Case studies: the right-hand dot rail is generated from every `<section class="page" data-label="...">`.

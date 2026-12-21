@@ -78,7 +78,8 @@ The content describes a real person's career. Accuracy matters more than polish.
   - Education: B.Sc. Telecommunications Engineering, Iset'Com, Tunisia, Sept 2007 to Jan 2010.
   - PMP certified (certificate link in About). 35-hour project management preparation training,
     Ben Hamouda Consulting, Feb to Apr 2025.
-  - Lévis, Québec, Canada. Remote or hybrid across Canada. Authorized to work in Canada without sponsorship.
+  - Remote or hybrid across Canada. Authorized to work in Canada without sponsorship.
+  - Don't state his city or province anywhere on the site (the résumé PDF may keep it).
   - Languages: English and French fluent, Arabic native, Italian advanced.
   - Positioning: 10+ years. Don't emphasize total career length beyond "10+ years".
     He is **not** a software developer or DevOps specialist.

@@ -1,0 +1,4 @@
+# Sevalla reads this file at each deployment (Netlify _redirects format).
+# Any URL with no file gets the branded 404 page, with HTTP status 404.
+# Not forced, so it never hides a page or asset that exists.
+/*    /404.html    404

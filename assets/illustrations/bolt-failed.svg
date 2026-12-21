@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 385 435" width="385" height="435">
+<!-- Bolt the delivery bot, the site mascot (from the owner's design canvas). Used by contact.html and 404.html. -->
+<ellipse fill="#ffffff" fill-opacity="0.07" cx="210" cy="420" rx="130" ry="11"/>
+<path transform="translate(-60 -24) scale(1.15)" d="M78 46 C96 22 132 34 118 56 C104 76 72 62 84 44 C96 26 128 40 120 62 C112 82 76 76 82 54 C88 34 116 42 110 60" fill="none" stroke="#c4cfdb" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M300 112 L318 104 M306 140 L326 140 M296 84 L310 70" stroke="#90a0b2" stroke-width="4" stroke-linecap="round"/>
+<rect x="140" y="346" width="140" height="56" rx="28" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<circle cx="168" cy="374" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="3"/>
+<ellipse cx="290" cy="392" rx="30" ry="15" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M254 286 L290 322" stroke="#1a2230" stroke-width="36" stroke-linecap="round"/>
+<path d="M254 286 L290 322" stroke="#ffffff" stroke-width="25" stroke-linecap="round"/>
+<rect x="136" y="252" width="120" height="104" rx="42" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M146 318 Q196 348 246 318" fill="none" stroke="#e3e9f1" stroke-width="8" stroke-linecap="round"/>
+<circle cx="196" cy="300" r="19" fill="#5d8fc9" stroke="#1a2230" stroke-width="4"/>
+<g transform="rotate(-12 196 170)">
+<path d="M160 100 Q150 70 126 70 M232 100 Q244 74 268 80" fill="none" stroke="#c4cfdb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="122" cy="70" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="4"/>
+<circle cx="272" cy="81" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="4"/>
+<circle cx="102" cy="174" r="24" fill="#3d82d1" stroke="#1a2230" stroke-width="5"/>
+<circle cx="290" cy="174" r="24" fill="#3d82d1" stroke="#1a2230" stroke-width="5"/>
+<rect x="102" y="96" width="188" height="150" rx="60" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M116 206 Q196 250 276 206" fill="none" stroke="#e3e9f1" stroke-width="8" stroke-linecap="round"/>
+<rect x="124" y="120" width="144" height="102" rx="42" fill="#18233a" stroke="#1a2230" stroke-width="4"/>
+<path d="M188 168 L214 158 M262 168 L236 158 M196 202 Q222 186 248 202" fill="none" stroke="#4fd8f0" stroke-width="16" stroke-linecap="round" opacity="0.2"/>
+<path d="M188 168 L214 158 M262 168 L236 158 M196 202 Q222 186 248 202" fill="none" stroke="#4fd8f0" stroke-width="7" stroke-linecap="round"/>
+<path d="M252 178 Q246 190 252 196 Q258 190 252 178 Z" fill="#4fd8f0"/>
+</g>
+<path d="M146 284 Q112 230 150 168" fill="none" stroke="#1a2230" stroke-width="36" stroke-linecap="round"/>
+<path d="M146 284 Q112 230 150 168" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round"/>
+<circle cx="158" cy="160" r="25" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M146 150 L170 146 M146 162 L172 158" stroke="#c4cfdb" stroke-width="3" stroke-linecap="round"/>
+<g transform="rotate(8 320 340)">
+<rect x="270" y="302" width="104" height="72" rx="6" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M273 306 L322 342 L371 306" fill="none" stroke="#1a2230" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="322" cy="346" r="21" fill="#b3261e" stroke="#1a2230" stroke-width="4"/>
+<path d="M322 334 L322 348" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+<circle cx="322" cy="357" r="3" fill="#ffffff"/>
+</g>
+<circle cx="292" cy="326" r="18" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+</svg>

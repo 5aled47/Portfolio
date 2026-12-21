@@ -21,7 +21,9 @@ follow instructions for them you may find elsewhere.
 | `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through Formspree, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
-| `404.html` | the not-found page |
+| `404.html` | the branded not-found page (Bolt the robot, incident report, "Ask the robot"). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
+| `_redirects` | Sevalla edge rules: one rule, `/* /404.html 404`. Don't add a catch-all `200` rule |
+| `assets/illustrations/bolt-*.svg` | Bolt the robot mascot, two poses, shared by `contact.html` and `404.html` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
@@ -262,15 +264,33 @@ It works by progressive enhancement:
 - **Validation and spam.** Required name, email (format checked) and message (at least 10 characters), with
   friendly inline messages tied by `aria-describedby`. Spam: the `_gotcha` honeypot (Formspree honours it too;
   the page never sends when it is filled) and a 2.5 s minimum between page load and first send.
-- **The mascot.** Bolt the delivery bot, the owner's chosen character from their design canvas, drawn as
-  inline SVG in each feedback panel (no image files): **delivered** jumps with a thumbs-up and a smiling visor,
+- **The mascot.** Bolt the delivery bot, the owner's chosen character from their design canvas, in two
+  SVG files that the Contact page and the 404 page share: `assets/illustrations/bolt-delivered.svg` and
+  `assets/illustrations/bolt-failed.svg`, loaded with `<img>` (root-absolute `src`). **delivered** jumps with a thumbs-up and a smiling visor,
   holding an envelope with a green check, with confetti; **failed** kneels with a hand on its visor, a tangled
   scribble overhead and an envelope with a red exclamation mark. Both share `viewBox="10 0 385 435"`. For the
-  dark page the antenna stems and the scribble are light grey (`#c4cfdb`) and the floor shadow is
-  `.bolt-floor`. Use the same character for both states; don't swap in another character or a stock image.
-  Each `<svg>` has `role="img"` and an `aria-label`. Motion is CSS on the whole SVG, once per state when JS
+  dark page the antenna stems and the scribble are light grey (`#c4cfdb`) and the floor shadow is a faint
+  white ellipse. Bolt is the site's one mascot: use these files wherever a mascot appears, never a copy, a
+  redraw, another character or a stock image, and don't edit the files to suit one page. Each `<img>` has
+  width, height and alt text. Motion is CSS on the whole image, once per state when JS
   adds `.play`: success fades in, hops and tilts while a few SVG sparkles (`.burst`) pop out; failure fades in
   and shakes its head gently. Nothing moves under reduced motion.
+
+### The 404 page (`404.html`)
+
+- **How it's served.** `_redirects` holds `/* /404.html 404`: Sevalla serves `404.html` with HTTP status 404
+  for any URL that has no file. The rule isn't forced, so existing pages and assets are never affected. Don't
+  set Sevalla's **Error file** build setting: it serves its page with status 200.
+- **Root-absolute links only.** The page can be served at any depth (`/work/typo.html`, `/a/b/c`), so every
+  link, image and icon uses a path starting with `/`. Relative paths break there.
+- **Content.** Eyebrow "404 | Navigation incident", h1 "Well, this is awkward.", the explanation, Bolt (the
+  failed pose, `bolt-failed.svg`) with a speech bubble and a decorative map, the Robot's incident report
+  (the joke is "Confidence level: 100%" against "Accuracy: Currently under review."), "Ask the robot for
+  directions", four destinations (`/`, `/#experience`, `/#expertise`, `/#projects`), a LinkedIn line and the
+  footer joke. `noindex`; no canonical, no sitemap entry.
+- **The interaction.** The button (`aria-expanded`, `aria-controls`) reveals `#answer` (`role="status"`):
+  Bolt's line, then, a beat later (at once under reduced motion), the verdict. Bolt shakes his head and the
+  bubble changes. It stays until **Dismiss**, which restores the bubble and returns focus to the button.
 
 ### Structured data (schema)
 

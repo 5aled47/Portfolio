@@ -18,6 +18,10 @@ Public URL: **https://khaledbarbar.me/**
 - The host does **not** serve pages without their extension: `/work/kinsta-customer-experience`
   returns 404, `/work/kinsta-customer-experience.html` works. Every canonical URL, sitemap entry,
   `og:url` and internal link therefore uses the `.html` form.
+- **404 page.** `_redirects` (one rule, `/* /404.html 404`) makes Sevalla serve the branded `404.html` with
+  status 404 for any missing URL. Sevalla reads the file at each deployment; the deployment log should say
+  `Redirects processed successfully!`. Leave the **Error file** build setting empty: it would serve the page
+  with status 200, which search engines treat as a real page.
 
 ## SEO set-up (done in the repository)
 

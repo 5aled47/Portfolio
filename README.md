@@ -25,7 +25,8 @@ Live site: https://khaledbarbar.me/
 ├── projects/
 │   └── criterion.html                  # Personal project page: Criterion assessment framework
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
-├── 404.html
+├── 404.html                            # branded not-found page (Bolt the robot), served by _redirects
+├── _redirects                          # Sevalla rule: missing URLs get 404.html with status 404
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/
 ├── package.json                        # for Sevalla's static-site build only; no dependencies
 ├── assets/

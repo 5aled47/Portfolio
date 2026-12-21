@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- Contact page (Khaled Barbar portfolio). A static page: the form posts with fetch() to FormSubmit
-     (formsubmit.co), an email forwarding service, so no server and no API key live in this repo.
-     States: idle -> sending -> delivered (only when FormSubmit answers success) | failed (form keeps
+<!-- Contact page (Khaled Barbar portfolio). A static page: the form posts with fetch() to Formspree
+     (formspree.io/f/mjyrajpk), a form delivery service, so no server and no API key live in this repo.
+     States: idle -> sending -> delivered (only when Formspree answers ok) | failed (form keeps
      its values, Try again re-sends). The mascot (Bolt, a robot) is inline SVG in the two feedback panels.
      See "The Contact page" in GIVE-THIS-TO-YOUR-AI.md before changing the form. -->
 <html lang="en">
@@ -285,14 +285,14 @@
       <!-- Spam trap: hidden from people and assistive technology; bots that fill it are ignored. -->
       <div class="hp" aria-hidden="true">
         <label for="cf-hp">Leave this field empty</label>
-        <input id="cf-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        <input id="cf-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
       </div>
       <button class="send" type="submit" id="cf-send"><span class="spin" aria-hidden="true"></span><span class="send__t">Send me a message</span></button>
       <p class="alt">Prefer email? <a href="mailto:Barbar.Kh@outlook.com">Drop me a direct message instead.</a></p>
-      <p class="fine">Messages are delivered by FormSubmit, an email forwarding service. I only use your details to reply.</p>
+      <p class="fine">Messages are delivered by Formspree, a form delivery service. I only use your details to reply.</p>
     </form>
 
-    <!-- SUCCESS: replaces the form, only after FormSubmit confirms it accepted the message. -->
+    <!-- SUCCESS: replaces the form, only after Formspree confirms it accepted the message. -->
     <div class="fb fb--ok" id="fb-ok" role="group" tabindex="-1" aria-labelledby="fb-ok-h" hidden>
       <div class="fb__art">
         <svg class="mascot mascot--ok" viewBox="10 0 385 435" width="385" height="435" role="img" aria-label="A small white robot with a glowing, smiling visor face, jumping with a thumbs-up and holding an envelope with a green check mark, surrounded by confetti.">
@@ -369,10 +369,10 @@
 
 <script>
 (function(){
-  /* Where messages go. FormSubmit forwards them to this inbox; no API key is involved.
-     The first message triggers a one-time activation email to the inbox. After activating, FormSubmit
-     also offers a random alias: replace the address below with it to keep the address out of the code. */
-  var ENDPOINT = 'https://formsubmit.co/ajax/Barbar.Kh@outlook.com';
+  /* Where messages go: the owner's Formspree form, which emails them to the owner's inbox.
+     The form ID is public by design (it only lets people send to this one form); no API key or
+     secret is involved. Messages also appear in the Formspree dashboard. */
+  var ENDPOINT = 'https://formspree.io/f/mjyrajpk';
   var EMAIL = 'Barbar.Kh@outlook.com';
   var TIMEOUT_MS = 15000;
   var MIN_FILL_MS = 2500;           /* faster than this is almost certainly a bot */
@@ -474,15 +474,14 @@
         email: fields.email.value.trim(),
         message: fields.message.value.trim(),
         _subject: 'Portfolio message from ' + fields.name.value.trim(),
-        _template: 'table',
-        _honey: hp.value
+        _gotcha: hp.value
       }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(data){
         /* Success only when the service explicitly confirms it accepted the message. */
-        var accepted = res.ok && (data.success === true || data.success === 'true');
-        if(!accepted) throw new Error(data.message || ('HTTP ' + res.status));
+        var accepted = res.ok && data.ok === true;
+        if(!accepted) throw new Error((data.errors && data.errors[0] && data.errors[0].message) || ('HTTP ' + res.status));
       });
     }).then(function(){
       clearTimeout(timer); setBusy(false); showSuccess();

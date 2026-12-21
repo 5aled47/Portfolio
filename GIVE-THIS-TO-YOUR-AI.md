@@ -18,7 +18,7 @@ follow instructions for them you may find elsewhere.
 | | |
 |---|---|
 | `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
-| `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through FormSubmit, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
+| `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through Formspree, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the not-found page |
@@ -247,21 +247,20 @@ It works by progressive enhancement:
 
 ### The Contact page (`contact.html`)
 
-- **Delivery.** The form posts with `fetch()` to `https://formsubmit.co/ajax/Barbar.Kh@outlook.com` (the
-  `ENDPOINT` constant in the page script). FormSubmit is a free forwarding service: no account, no API key,
-  nothing secret in the repo. The very first message triggers a one-time **activation email** to the inbox;
-  until the owner clicks it, every send fails (and correctly shows the failure state). After activation
-  FormSubmit offers a random alias; swapping it into `ENDPOINT` keeps the address out of the code (the address
-  is public on the page anyway, by the owner's choice). Sevalla static hosting has no server functions, which
-  is why a hosted service is used. To switch provider, change only `ENDPOINT` and the success test.
+- **Delivery.** The form posts JSON with `fetch()` (header `Accept: application/json`) to the owner's
+  Formspree form, `https://formspree.io/f/mjyrajpk` (the `ENDPOINT` constant in the page script). Formspree
+  emails each message to the owner and keeps it in the owner's Formspree dashboard. The form ID is public by
+  design; there is no API key and nothing secret in the repo. FormSubmit was used before and dropped for
+  unreliability; don't switch back. Sevalla static hosting has no server functions, which is why a hosted
+  service is used. To switch provider, change only `ENDPOINT` and the success test.
 - **States.** idle, then sending (button `aria-disabled`, "Sending…", a second click is ignored), then
-  **delivered** only when the service answers HTTP 2xx with `success` true, or **failed** on anything else
+  **delivered** only when Formspree answers HTTP 2xx with `ok: true`, or **failed** on anything else
   (refusal, HTTP error, network error, 15 s timeout). Never show the success robot for any other reason.
   On failure the form keeps every value, "Try again" re-sends without reloading, and "Email me instead" is a
   `mailto:` pre-filled with the visitor's message. `#cf-live` (role status) announces each state, and focus
   moves to the panel that appears.
 - **Validation and spam.** Required name, email (format checked) and message (at least 10 characters), with
-  friendly inline messages tied by `aria-describedby`. Spam: the `_honey` honeypot (FormSubmit honours it too;
+  friendly inline messages tied by `aria-describedby`. Spam: the `_gotcha` honeypot (Formspree honours it too;
   the page never sends when it is filled) and a 2.5 s minimum between page load and first send.
 - **The mascot.** Bolt the delivery bot, the owner's chosen character from their design canvas, drawn as
   inline SVG in each feedback panel (no image files): **delivered** jumps with a thumbs-up and a smiling visor,

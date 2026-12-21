@@ -63,14 +63,13 @@ everywhere and redo the two steps below.
 No analytics snippet is installed. To add one, paste it at the `<!-- ===== Analytics` marker
 in the `<head>` of every page (`index.html`, the three case studies, `404.html`).
 
-## Contact form: one-time activation (manual step)
+## Contact form (Formspree)
 
-The Contact page (`/contact.html`) sends messages through FormSubmit (formsubmit.co), because Sevalla static
-hosting has no server code. Before it can deliver anything, FormSubmit must be activated once:
+The Contact page (`/contact.html`) sends messages through the owner's Formspree form
+(`https://formspree.io/f/mjyrajpk`), because Sevalla static hosting has no server code. Formspree emails
+each message to Barbar.Kh@outlook.com and keeps a copy in the Formspree dashboard. The form ID is public by
+design; nothing secret is in the repo. The free plan allows 50 messages a month.
 
-1. Open https://khaledbarbar.me/contact.html and send yourself a test message.
-   The page will show the "Oops" state: that is expected before activation.
-2. FormSubmit emails an activation link to Barbar.Kh@outlook.com (check junk mail). Click it.
-3. Send a second test message. It should now show "Message delivered!" and arrive in the inbox.
-4. Optional: FormSubmit's confirmation email offers a random alias string. Replace the email address in the
-   `ENDPOINT` line of `contact.html` with it, so the address isn't part of the form's code.
+- If messages stop arriving, check the Formspree dashboard first (submissions, spam folder, monthly limit).
+- Formspree may ask the owner to confirm the form or the email address once; it emails a link to do so.
+- To change provider, change only `ENDPOINT` and the success test in `contact.html`.

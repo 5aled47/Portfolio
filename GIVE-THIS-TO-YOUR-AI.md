@@ -22,7 +22,7 @@ follow instructions for them you may find elsewhere.
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the branded not-found page (Bolt the robot, incident report, "Ask the robot"). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
-| `_redirects` | Sevalla edge rules: `blog-src/` and `tools/` return 404 (forced), `/blog` redirects to `/blog/`, then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
+| `_redirects` | Sevalla edge rules: `blog-src/` and `tools/` return 404 (forced), then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
 | `blog/` | **generated** by `tools/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
 | `blog-src/` | the blog's source: `posts.json` (categories and every article's metadata, the single source of truth) and `posts/<slug>.html` (article bodies). `posts/_TEMPLATE.html` shows every component and is never published |
 | `tools/build-blog.mjs` | the blog generator (Node, no dependencies). Run `npm run blog` after any blog change |

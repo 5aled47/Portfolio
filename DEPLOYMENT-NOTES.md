@@ -26,7 +26,7 @@ Public URL: **https://khaledbarbar.me/**
   (`tools/build-blog.mjs`) **before** pushing. Sevalla does not run it, so the build settings stay as they are.
   Blog URLs are folders (`/blog/`, `/blog/page/2/`, `/blog/<slug>/`), served from their `index.html`.
   `_redirects` also returns 404 for `/blog-src/*` and `/tools/*` (draft sources and the generator; forced with `!`)
-  and sends `/blog` to `/blog/` with a 301. The full publishing steps are in `BLOG-PUBLISHING.md`.
+  `/blog` without the slash is served the same page by Sevalla; its canonical tag points to `/blog/`. The full publishing steps are in `BLOG-PUBLISHING.md`.
 
 ## SEO set-up (done in the repository)
 

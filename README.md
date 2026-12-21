@@ -30,7 +30,7 @@ Live site: https://khaledbarbar.me/
 ├── tools/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
 ├── BLOG-PUBLISHING.md                  # how to publish an article
 ├── 404.html                            # branded not-found page (Bolt the robot), served by _redirects
-├── _redirects                          # Sevalla rules: 404 for missing URLs and blog sources, /blog → /blog/
+├── _redirects                          # Sevalla rules: 404 for missing URLs and the blog sources
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/
 ├── package.json                        # for Sevalla's static-site build only; no dependencies
 ├── assets/

@@ -433,6 +433,8 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 - **Generated.** `scripts/build-tools.mjs` (`npm run tools`) deletes and rewrites the whole `tools/` folder from
   `tools-src/`, and rewrites the `tools:start`/`tools:end` blocks in `sitemap.xml` and `llms.txt`. Run it, then commit
   `tools/` with the sources. Sevalla does not run it. `_redirects` hides `/tools-src/*`.
+- **Caching.** Sevalla caches assets for 30 days, so the builder adds `?v=<content hash>` to every toolkit
+  CSS/JS URL. Always rebuild after editing anything in `assets/tools/`, or visitors keep the old file.
 - **Pages.** `/tools/` (dashboard with a filter), `/tools/<section>/` (one per section in `sections.json`),
   `/tools/<id>/` per tool, and `/tools/guides/<id>/` for the troubleshooting guides. The builder adds the page
   chrome: menu, breadcrumb, h1, lead, section nav, the privacy and documentation boxes, related tools, footer,

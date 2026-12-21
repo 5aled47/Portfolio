@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 
 const ROOT = path.resolve(process.argv.includes('--root') ? process.argv[process.argv.indexOf('--root') + 1] : path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const SRC = path.join(ROOT, 'tools-src');
@@ -24,7 +25,11 @@ const SITE = 'https://khaledbarbar.me';
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s.replace(/^[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n')); };
+/* Sevalla serves assets with a 30-day cache, so every toolkit asset URL carries ?v=<content hash>:
+   a changed file gets a new URL and visitors fetch it at once. */
+const ver = u => { const f = path.join(ROOT, u.split('?')[0]); return fs.existsSync(f) ? `${u}?v=${crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 10)}` : u; };
+const versioned = html => html.replace(/(href|src)="(\/assets\/(?:tools|blog)\/[^"?]+\.(?:css|js)|\/assets\/sitenav\.css)"/g, (m, a, u) => `${a}="${ver(u)}"`);
+const write = (f, s) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, versioned(s).replace(/^[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n')); };
 const errors = [], warnings = [];
 
 const sections = JSON.parse(fs.readFileSync(path.join(SRC, 'sections.json'), 'utf8'));

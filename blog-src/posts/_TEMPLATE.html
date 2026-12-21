@@ -1,0 +1,89 @@
+<!-- ============================================================================================
+  ARTICLE BODY TEMPLATE. Copy this file to blog-src/posts/<your-slug>.html, then replace everything.
+  This file is never published: only articles listed in blog-src/posts.json with
+  "status": "published" are built. See BLOG-PUBLISHING.md.
+
+  The template around the body (title, subtitle, author, dates, reading time, cover, breadcrumb,
+  table of contents, tags, sharing, author card, related and previous/next articles) is added
+  by tools/build-blog.mjs. Write only the body:
+    - no <h1> (the title is the page's only h1); start sections at <h2>, sub-sections at <h3>
+    - ids on headings are added automatically (or set your own: <h2 id="short-id">)
+    - the table of contents appears by itself when the article has 3+ H2 and 600+ words
+    - external links get target="_blank", rel="noopener" and an "opens in a new tab" note
+    - tables are wrapped so they scroll sideways on phones; images get loading="lazy"
+    - code blocks get a Copy button; add class="language-bash" etc. for a label
+    - HTML comments like this one are removed from the output
+============================================================================================ -->
+
+<!-- 1. Introduction: the subject, why it matters, what prompted it, what the reader will learn. -->
+<p>Open with the observation, problem, question or real experience that started this article.</p>
+<p>Say why it matters and what the reader can expect to take away. Keep it short.</p>
+
+<!-- 2. Optional key takeaways, for long or complex articles only. -->
+<aside class="takeaways">
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>The first thing a reader should remember.</li>
+    <li>The second.</li>
+  </ul>
+</aside>
+
+<!-- 3. The main discussion, under descriptive headings. -->
+<h2>A descriptive heading for the first idea</h2>
+<p>Body text. <strong>Bold</strong> for emphasis, <code>inline code</code> for commands and file names.</p>
+
+<h3>A sub-section</h3>
+<ul>
+  <li>Bulleted list item.</li>
+  <li>Another item.</li>
+</ul>
+<ol>
+  <li>Numbered step one.</li>
+  <li>Numbered step two.</li>
+</ol>
+
+<blockquote>
+  <p>A quotation, quoted exactly, from a source you can name.</p>
+  <cite>Name of the person or document</cite>
+</blockquote>
+
+<!-- Callouts: callout--info (information), callout--tip (practical tip), callout--warn (warning). -->
+<div class="callout callout--info"><span class="callout__t">Note</span><p>Highlighted information.</p></div>
+<div class="callout callout--tip"><span class="callout__t">Practical tip</span><p>Something the reader can apply.</p></div>
+<div class="callout callout--warn"><span class="callout__t">Warning</span><p>A risk or a common mistake.</p></div>
+
+<h2>A heading for the evidence</h2>
+<table>
+  <thead><tr><th scope="col">Column</th><th scope="col">Column</th></tr></thead>
+  <tbody><tr><td>Cell</td><td>Cell</td></tr></tbody>
+</table>
+
+<pre><code class="language-bash">dig +short example.net A
+curl -sI https://example.net | head -n 5</code></pre>
+
+<!-- Images: put files in assets/blog/<slug>/, give width, height and real alt text. -->
+<figure>
+  <img src="/assets/blog/your-slug/figure.webp" alt="What the image shows, in one sentence." width="1200" height="675">
+  <figcaption>What the reader should notice.</figcaption>
+</figure>
+
+<!-- Diagrams: inline SVG with role="img" and an aria-label, or a figure with a caption. -->
+<figure class="diagram">
+  <svg viewBox="0 0 400 80" role="img" aria-label="Short description of the diagram"><rect x="10" y="20" width="120" height="40" rx="8" fill="#171a22" stroke="#5b84ff"/></svg>
+  <figcaption>What the diagram explains.</figcaption>
+</figure>
+
+<h2>Limitations and trade-offs</h2>
+<p>Where this does not apply, what is uncertain, and the alternatives.</p>
+
+<!-- 4. Conclusion: the main insight or practical lesson. Not a generic promotional paragraph. -->
+<h2>What I take away from this</h2>
+<p>The conclusion.</p>
+
+<!-- 5. Optional references. Only real sources you have read. -->
+<section class="references">
+  <h2>References and further reading</h2>
+  <ul>
+    <li><a href="https://developer.example.org/docs">Title of the official documentation</a>, publisher.</li>
+  </ul>
+</section>

@@ -1,0 +1,13 @@
+{
+  "site": "https://khaledbarbar.me",
+  "author": { "name": "Khaled Barbar", "url": "https://khaledbarbar.me/" },
+  "categories": [
+    { "id": "technology-infrastructure", "name": "Technology & Infrastructure" },
+    { "id": "support-customer-experience", "name": "Technical Support & Customer Experience" },
+    { "id": "leadership-operations", "name": "Leadership & Operations" },
+    { "id": "ai-automation", "name": "AI & Automation" },
+    { "id": "projects-experiments", "name": "Projects & Experiments" },
+    { "id": "perspectives-research", "name": "Personal Perspectives & Research" }
+  ],
+  "posts": []
+}

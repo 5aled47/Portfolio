@@ -25,13 +25,18 @@ Live site: https://khaledbarbar.me/
 ├── projects/
 │   └── criterion.html                  # Personal project page: Criterion assessment framework
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
+├── blog/                               # GENERATED blog: archive, page/N/, one folder per article, search index, RSS
+├── blog-src/                           # blog source: posts.json (metadata) + posts/<slug>.html (bodies)
+├── tools/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
+├── BLOG-PUBLISHING.md                  # how to publish an article
 ├── 404.html                            # branded not-found page (Bolt the robot), served by _redirects
-├── _redirects                          # Sevalla rule: missing URLs get 404.html with status 404
+├── _redirects                          # Sevalla rules: 404 for missing URLs and blog sources, /blog → /blog/
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/
 ├── package.json                        # for Sevalla's static-site build only; no dependencies
 ├── assets/
 │   ├── favicon.svg                     # KB monogram
 │   ├── Khaled Barbar - Resume.pdf      # résumé, generated from resume-source/
+│   ├── blog/                           # blog CSS/JS, and per-article images
 │   └── og/                             # 1200 x 630 share images, one per page
 ├── screenshots/                        # images for this README only
 ├── GIVE-THIS-TO-YOUR-AI.md             # operating manual for AI assistants (CLAUDE.md / AGENTS.md point here)

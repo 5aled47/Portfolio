@@ -22,6 +22,11 @@ Public URL: **https://khaledbarbar.me/**
   status 404 for any missing URL. Sevalla reads the file at each deployment; the deployment log should say
   `Redirects processed successfully!`. Leave the **Error file** build setting empty: it would serve the page
   with status 200, which search engines treat as a real page.
+- **Blog.** The blog is plain HTML in `blog/`, generated in the repository by `npm run blog`
+  (`tools/build-blog.mjs`) **before** pushing. Sevalla does not run it, so the build settings stay as they are.
+  Blog URLs are folders (`/blog/`, `/blog/page/2/`, `/blog/<slug>/`), served from their `index.html`.
+  `_redirects` also returns 404 for `/blog-src/*` and `/tools/*` (draft sources and the generator; forced with `!`)
+  and sends `/blog` to `/blog/` with a 301. The full publishing steps are in `BLOG-PUBLISHING.md`.
 
 ## SEO set-up (done in the repository)
 
@@ -31,6 +36,10 @@ Public URL: **https://khaledbarbar.me/**
   The homepage has `ProfilePage`, `Person` (linked to LinkedIn through `sameAs`) and `WebSite`;
   each case study has an `Article`.
 - `sitemap.xml` lists the homepage, the three case studies, the Criterion project page and the Contact page. Update `<lastmod>` when a page changes.
+  Blog URLs (archive pages and published articles) are added between `<!-- blog:start -->` and `<!-- blog:end -->` by `npm run blog`;
+  there are none while no article is published. Filtered and search views (`/blog/?...`) are `noindex` and never listed.
+- Each blog article has its own canonical URL, Open Graph and Twitter tags, and `BlogPosting` JSON-LD. The blog has an RSS 2.0 feed at
+  `https://khaledbarbar.me/blog/feed.xml`.
 - `robots.txt` allows everything except `/resume-source/` and points to the sitemap.
 
 The site uses the custom domain `khaledbarbar.me` (pointed to Sevalla). Every canonical URL, `og:url`,
@@ -48,7 +57,7 @@ everywhere and redo the two steps below.
    method works on a static site: paste the `<meta name="google-site-verification" ...>` tag into the
    `<head>` of `index.html` and push), then submit `https://khaledbarbar.me/sitemap.xml`
    under **Sitemaps**. Indexing is up to Google and can take days to weeks; nothing here guarantees it.
-2. **Share cards.** Paste the homepage URL and one case-study URL into LinkedIn Post Inspector to
+2. **Share cards.** Paste the homepage URL (its share image changed) and one case-study URL into LinkedIn Post Inspector to
    refresh LinkedIn's cached preview.
 
 ## Résumé PDF

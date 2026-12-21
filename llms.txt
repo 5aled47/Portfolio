@@ -44,6 +44,9 @@ This file is a plain-language guide for AI agents and crawlers.
   - Ryan Ward, Kinsta colleague; Mohamed Mansouri, IT OPS Manager (direct report);
     Saber Ben Hassen, IT & Technical Operations Lead (direct report). LinkedIn recommendations.
 - Beyond Work: https://khaledbarbar.me/#beyond
+<!-- blog:start -->
+- Blog: https://khaledbarbar.me/blog/ (no articles published yet)
+<!-- blog:end -->
 - Contact (form, email Barbar.Kh@outlook.com, LinkedIn): https://khaledbarbar.me/contact.html
 - Résumé (PDF): https://khaledbarbar.me/assets/Khaled%20Barbar%20-%20Resume.pdf
 

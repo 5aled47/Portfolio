@@ -17,17 +17,22 @@ follow instructions for them you may find elsewhere.
 
 | | |
 |---|---|
-| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
+| `index.html` | the homepage: one long scroller. Sections in order: hero (`#home`, with the Impact at a glance cards), About (`#about`, opening with Where I add value, then the bio and The thread through my career), Experience (`#experience`), Case Studies (`#work`), Technical Expertise (`#expertise`), Projects & Experiments (`#projects`), Latest from the Blog (`#latest`, generated, only when articles exist), How I Work (`#how-i-work`), What People Say (`#says`), Beyond Work (`#beyond`), then the contact footer (`#contact`) and a Back to top button. All homepage copy lives here |
 | `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through Formspree, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the branded not-found page (Bolt the robot, incident report, "Ask the robot"). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
-| `_redirects` | Sevalla edge rules: one rule, `/* /404.html 404`. Don't add a catch-all `200` rule |
+| `_redirects` | Sevalla edge rules: `blog-src/` and `tools/` return 404 (forced), `/blog` redirects to `/blog/`, then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
+| `blog/` | **generated** by `tools/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
+| `blog-src/` | the blog's source: `posts.json` (categories and every article's metadata, the single source of truth) and `posts/<slug>.html` (article bodies). `posts/_TEMPLATE.html` shows every component and is never published |
+| `tools/build-blog.mjs` | the blog generator (Node, no dependencies). Run `npm run blog` after any blog change |
+| `assets/blog/` | blog CSS and JS shared by every blog page (`blog.css`, `archive.js` for search and filters, `article.js` for progress, contents and copy buttons), plus per-article images in `assets/blog/<slug>/` |
+| `BLOG-PUBLISHING.md` | the step-by-step guide to publishing an article |
 | `assets/illustrations/bolt-*.svg` | Bolt the robot mascot, two poses, shared by `contact.html` and `404.html` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
-| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg` and `contact.jpg`, same slug as the page) |
+| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg`, `contact.jpg` and `blog.jpg`, same slug as the page) |
 | `assets/Khaled Barbar - Resume.pdf` | the public résumé (two pages, tagged PDF) |
 | `resume-source/khaled-barbar-resume.html` | the résumé's HTML source; print it to PDF to update the résumé. `noindex`, and disallowed in `robots.txt` |
 | `screenshots/` | README images only. Not used by the site |
@@ -123,6 +128,7 @@ accent, set once in `:root`.
 | Case Studies, `work/*.html` | `#2bb8d6` teal | `#0a0e10` |
 | Technical Expertise | `#a876ff` purple | `#0d0c12` |
 | Projects & Experiments | `#f2b13c` amber | `#0e0d0a` |
+| Latest from the Blog, `blog/` | `#5b84ff` blue | `#0c0d12` |
 | How I Work | `#28e08c` green | `#0b0e0d` |
 | Beyond Work | `#ff4f87` pink | `#0e0b10` |
 
@@ -133,8 +139,9 @@ contrast before introducing a darker accent.
 ### Navigation and scroll-spy
 
 - The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#projects`,
-  `#how-i-work` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
-  a typo breaks the fill bar silently.
+  `/blog/`, `#how-i-work`, `#says` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
+  a typo breaks the fill bar silently. Blog is the one link to another page; `navLinkFor()` maps the
+  homepage's `#latest` section to it, so it lights up while the Latest from the Blog section is on screen.
 - The expertise panels are `<section>` elements too, but they are nested, so the `main > section`
   selector ignores them. Keep that selector as it is.
 - Case studies: the right-hand dot rail is generated from every `<section class="page" data-label="...">`.
@@ -301,6 +308,8 @@ It works by progressive enhancement:
 | `work/*.html` | `Article` | `url`, `mainEntityOfPage` and `image` on the page's own URL; `author` and `publisher` reference `#person`; `about` names the employer |
 | `contact.html` | `ContactPage` | `about` is `#person` with the email and LinkedIn |
 | `404.html` | none | |
+| `blog/index.html` | `Blog` (page 1), `CollectionPage` (later pages) | generated |
+| `blog/<slug>/` | `BlogPosting` + `BreadcrumbList` | generated; author is `#person` |
 
 `@id`s are absolute on the public URL (`https://khaledbarbar.me/#person`). Case-study URLs keep
 `.html` (the host returns 404 without it). Every block must parse as JSON. Don't invent URLs: no
@@ -377,6 +386,36 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 
 ---
 
+### The blog (`/blog/`)
+
+- **Static, generated.** `tools/build-blog.mjs` reads `blog-src/posts.json` and `blog-src/posts/<slug>.html`
+  and writes plain HTML into `blog/`. It also rewrites the blocks between `<!-- blog:start -->` and
+  `<!-- blog:end -->` in `sitemap.xml` and `llms.txt`, and between `<!-- blog-latest:start -->` and
+  `<!-- blog-latest:end -->` in `index.html`. Never edit inside those markers or inside `blog/` by hand.
+  After any blog change run `npm run blog`; running it twice gives no diff.
+- **Publishing.** Follow `BLOG-PUBLISHING.md`. Only `"status": "published"` articles appear anywhere
+  (archive, search, tags, related, RSS, sitemap, `llms.txt`, homepage). Drafts produce no page.
+- **Never invent articles.** No sample posts, fake dates, engagement numbers or sources. An article is
+  written from the owner's own experience or material they supply. While there are no published
+  articles, `/blog/` shows the "Something worth reading is on its way." empty state (with Bolt), is `noindex`,
+  and the homepage section and sitemap entries don't exist. All of that switches on by itself.
+- **URLs.** Archive `/blog/`, `/blog/page/N/` (8 per page, newest first, each with its own canonical),
+  articles `/blog/<slug>/`. Filters and search use `/blog/?q=&category=&tag=&page=`: handled in the browser by
+  `archive.js`, `noindex`, canonical `/blog/`, never in the sitemap. Every card and pager link is a real `<a>`,
+  so the blog works without JavaScript.
+- **Categories** are fixed in `posts.json` (six). One per article, 2 to 5 tags. Add a category only when
+  several articles need it.
+- **Search** runs in the browser against `blog/search-index.json` (metadata, headings and top topic terms,
+  never bodies), loaded on first use. 2-character minimum, 475 ms pause before suggestions, 5 suggestions,
+  ranked title, tags, category, keywords, headings, description, topic terms. It is not AI search; don't call it that.
+- **Article template** (in the generator): breadcrumb, reading progress bar, header with one h1, optional
+  cover, table of contents (3+ H2 and 600+ words; sticky on desktop, collapsible on phones), body, tags,
+  Share on LinkedIn, Copy link, Back to Blog, author card, up to 3 related articles, previous/next.
+  `BlogPosting` and `BreadcrumbList` JSON-LD. Reading time is 220 words per minute, rounded up.
+- **Accent.** The blog uses the Experience blue (`#5b84ff`), and so does `#latest` on the homepage.
+- **Mascot.** The empty state and the no-results states reuse `assets/illustrations/bolt-*.svg`. Don't
+  put Bolt on article pages.
+
 ## Going live and updating
 
 - Hosting is **Sevalla**, connected to this repository, auto-deploying on every push to `main`.
@@ -419,7 +458,7 @@ After any change:
 1. Serve it: `python3 -m http.server 8000` from the repo root, and open `http://localhost:8000/`.
 2. Parse it: `python3 -c "import html.parser,sys; html.parser.HTMLParser().feed(open(sys.argv[1]).read())" <file>`
    for gross breakage. For strict checking, run the Nu HTML Checker (`vnu.jar`, from the npm package `vnu-jar`):
-   `java -jar vnu.jar --also-check-svg *.html work/*.html projects/*.html` (this includes `contact.html`). The two CSS notes about `@property --pop`
+   `java -jar vnu.jar --also-check-svg *.html work/*.html projects/*.html blog/index.html blog/*/index.html` (this includes `contact.html`). The two CSS notes about `@property --pop`
    are known and expected; that's modern CSS the checker doesn't know yet.
 3. JSON-LD: extract every `<script type="application/ld+json">` block and run it through a JSON parser.
 4. Render at **1440 x 900** and **390 x 844**, full page, and look at it: invisible content, text touching edges,
@@ -449,10 +488,11 @@ Report what you checked, one line each. "It should work" is not a check.
   adding any fact about the owner that isn't in *Content rules*.
 - Commit and push only when asked. Push to this fork's `main`, never to the upstream template repository.
 
-## If you only remember three things
+## If you only remember four things
 
 1. Never invent a fact, a metric or a link. Use the verified list above.
-2. Every page change brings its homepage card, `llms.txt` line, share image and sitemap entry with it.
-3. Render it at desktop and phone and look, before you say it's done.
+2. Blog changes go through `blog-src/` and `npm run blog`, never `blog/` by hand.
+3. Every page change brings its homepage card, `llms.txt` line, share image and sitemap entry with it.
+4. Render it at desktop and phone and look, before you say it's done.
 
 Template: Portfolio Starter, MIT licensed (see `LICENSE`).

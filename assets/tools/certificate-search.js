@@ -63,8 +63,8 @@
         status: 'info', title: 'No certificates found for ' + esc(q),
         summary: v.valid ? 'No unexpired certificates are logged for this name.' : 'The CT logs have no certificate for this name.',
         checks: [{ status: 'info', title: 'Nothing logged', detail: 'Either no public CA has issued a certificate for exactly this name, or it is covered by a wildcard on the parent domain' + (v.subs ? '' : ' (try "Include subdomains" on the parent)') + '.' }],
-        explain: '<p>Public CAs must log every certificate they issue. No results usually means the site has no HTTPS certificate yet, uses a wildcard such as <code>*.' + esc(K.apexGuess(host)) + '</code>, or uses a certificate from a private CA.</p>',
-        actions: ['Check the spelling.', 'Search the parent domain with "Include subdomains" to find wildcard certificates.', 'Compare with ' + link + ' directly.'],
+        explain: '<p>Public CAs must log every certificate they issue. No results usually means the site has no HTTPS certificate yet, uses a wildcard such as <code>*.' + esc(K.apexGuess(host)) + '</code>, or uses a certificate from a private CA.</p><p>crt.sh can also be behind or incomplete, especially when it is busy or the certificate is recent. If the site loads over HTTPS without a warning, it does have a valid certificate: an empty result here is then crt.sh\u2019s gap, not a problem with the site.</p>',
+        actions: ['Check the spelling.', 'Open the site over HTTPS: if the padlock shows a valid certificate, crt.sh hasn\u2019t indexed it yet. Try again later.', 'Search the parent domain with "Include subdomains" to find wildcard certificates.', 'Compare with ' + link + ' directly.'],
         docs: DOCS
       });
       return;

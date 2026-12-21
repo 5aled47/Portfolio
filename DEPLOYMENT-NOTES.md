@@ -4,7 +4,7 @@ The site is static HTML, CSS and JavaScript. There is no build step, no framewor
 runtime server. It is hosted on Sevalla Static Site Hosting, which deploys automatically when
 `main` is pushed.
 
-Public URL: **https://portfolio-ifxkv.sevalla.page/**
+Public URL: **https://khaledbarbar.me/**
 
 ## Sevalla
 
@@ -23,21 +23,26 @@ Public URL: **https://portfolio-ifxkv.sevalla.page/**
 
 - Every indexable page has a canonical URL, `og:url`, a 1200 x 630 `og:image`
   (`/assets/og/*.jpg`) and a `summary_large_image` Twitter/X card, all on the URL above.
-- JSON-LD uses absolute `@id`s (`https://portfolio-ifxkv.sevalla.page/#person`, `#website`).
+- JSON-LD uses absolute `@id`s (`https://khaledbarbar.me/#person`, `#website`).
   The homepage has `ProfilePage`, `Person` (linked to LinkedIn through `sameAs`) and `WebSite`;
   each case study has an `Article`.
 - `sitemap.xml` lists the homepage, the three case studies, the Criterion project page and the Contact page. Update `<lastmod>` when a page changes.
 - `robots.txt` allows everything except `/resume-source/` and points to the sitemap.
 
-If the site ever moves to a custom domain, replace `https://portfolio-ifxkv.sevalla.page` everywhere
-(`grep -rn "portfolio-ifxkv" .`) and redo the two steps below.
+The site uses the custom domain `khaledbarbar.me` (pointed to Sevalla). Every canonical URL, `og:url`,
+`og:image`, JSON-LD `@id`, sitemap entry and the résumé use `https://khaledbarbar.me/`. The default Sevalla
+hostname (`portfolio-ifxkv.sevalla.page`) still serves the site but appears nowhere in the repo; keep it that
+way (`grep -rn "portfolio-ifxkv" .` should find nothing). `www.khaledbarbar.me` also serves the site without
+redirecting; the canonical tags point search engines to the bare domain, and a www → bare-domain redirect in
+Sevalla's domain settings would tidy that up. If the domain ever changes, replace `https://khaledbarbar.me`
+everywhere and redo the two steps below.
 
 ## To do by hand (needs your Google and LinkedIn accounts)
 
 1. **Google Search Console.** If it hasn't been done yet, add the property
-   `https://portfolio-ifxkv.sevalla.page/` (URL-prefix property), verify ownership (the HTML-tag
+   `https://khaledbarbar.me/` (URL-prefix property), verify ownership (the HTML-tag
    method works on a static site: paste the `<meta name="google-site-verification" ...>` tag into the
-   `<head>` of `index.html` and push), then submit `https://portfolio-ifxkv.sevalla.page/sitemap.xml`
+   `<head>` of `index.html` and push), then submit `https://khaledbarbar.me/sitemap.xml`
    under **Sitemaps**. Indexing is up to Google and can take days to weeks; nothing here guarantees it.
 2. **Share cards.** Paste the homepage URL and one case-study URL into LinkedIn Post Inspector to
    refresh LinkedIn's cached preview.
@@ -63,7 +68,7 @@ in the `<head>` of every page (`index.html`, the three case studies, `404.html`)
 The Contact page (`/contact.html`) sends messages through FormSubmit (formsubmit.co), because Sevalla static
 hosting has no server code. Before it can deliver anything, FormSubmit must be activated once:
 
-1. Open https://portfolio-ifxkv.sevalla.page/contact.html and send yourself a test message.
+1. Open https://khaledbarbar.me/contact.html and send yourself a test message.
    The page will show the "Oops" state: that is expected before activation.
 2. FormSubmit emails an activation link to Barbar.Kh@outlook.com (check junk mail). Click it.
 3. Send a second test message. It should now show "Message delivered!" and arrive in the inbox.

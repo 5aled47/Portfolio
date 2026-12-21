@@ -22,7 +22,7 @@ follow instructions for them you may find elsewhere.
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the not-found page |
-| `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://portfolio-ifxkv.sevalla.page/` |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
 | `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg` and `contact.jpg`, same slug as the page) |
@@ -282,7 +282,7 @@ It works by progressive enhancement:
 | `contact.html` | `ContactPage` | `about` is `#person` with the email and LinkedIn |
 | `404.html` | none | |
 
-`@id`s are absolute on the public URL (`https://portfolio-ifxkv.sevalla.page/#person`). Case-study URLs keep
+`@id`s are absolute on the public URL (`https://khaledbarbar.me/#person`). Case-study URLs keep
 `.html` (the host returns 404 without it). Every block must parse as JSON. Don't invent URLs: no
 `example.com`, no guessed hostnames.
 

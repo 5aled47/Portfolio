@@ -8,7 +8,7 @@ A personal portfolio site: a single-page homepage plus three public case studies
 hand-written static HTML with its own CSS and JavaScript. There is no build step, no framework
 and no runtime dependency. It started from the MIT-licensed Portfolio Starter template (see [LICENSE](LICENSE)).
 
-Live site: https://portfolio-ifxkv.sevalla.page/
+Live site: https://khaledbarbar.me/
 
 ## What's inside
 
@@ -26,7 +26,7 @@ Live site: https://portfolio-ifxkv.sevalla.page/
 │   └── criterion.html                  # Personal project page: Criterion assessment framework
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── 404.html
-├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://portfolio-ifxkv.sevalla.page/
+├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/
 ├── package.json                        # for Sevalla's static-site build only; no dependencies
 ├── assets/
 │   ├── favicon.svg                     # KB monogram

@@ -2,10 +2,10 @@
 <!-- Indexable pages only. Case-study URLs keep the .html extension: the host does not serve
      extensionless paths. Update <lastmod> when a page changes. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://portfolio-ifxkv.sevalla.page/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://portfolio-ifxkv.sevalla.page/work/kinsta-customer-experience.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://portfolio-ifxkv.sevalla.page/work/whc-support-operations.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://portfolio-ifxkv.sevalla.page/work/oxabox-whmcs-centralization.html</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://portfolio-ifxkv.sevalla.page/projects/criterion.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://portfolio-ifxkv.sevalla.page/contact.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://khaledbarbar.me/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://khaledbarbar.me/work/kinsta-customer-experience.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://khaledbarbar.me/work/whc-support-operations.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://khaledbarbar.me/work/oxabox-whmcs-centralization.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://khaledbarbar.me/projects/criterion.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://khaledbarbar.me/contact.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

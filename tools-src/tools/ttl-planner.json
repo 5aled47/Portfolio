@@ -1,0 +1,39 @@
+{
+  "title": "DNS Change Planner",
+  "short": "When to lower your TTL before moving a site or email, and when the change is safe to finish.",
+  "lead": "Plan a DNS change without downtime: enter the current TTL and the time of the move, and get a timeline for lowering the TTL, switching records and raising it again.",
+  "runs": "browser",
+  "keywords": [
+    "ttl",
+    "time to live",
+    "dns propagation",
+    "dns migration",
+    "change name servers",
+    "move website",
+    "mx change",
+    "negative caching",
+    "soa",
+    "downtime",
+    "dns cache"
+  ],
+  "privacy": "The timeline is worked out in your browser. If you use the lookup button, the domain name is sent to Cloudflare's and Google's public DNS to read the current TTL.",
+  "docs": [
+    {
+      "t": "Cloudflare: What is time-to-live (TTL)?",
+      "u": "https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/"
+    },
+    {
+      "t": "RFC 2308: Negative caching of DNS queries",
+      "u": "https://www.rfc-editor.org/rfc/rfc2308"
+    },
+    {
+      "t": "RFC 1035: Domain names, implementation and specification",
+      "u": "https://www.rfc-editor.org/rfc/rfc1035"
+    }
+  ],
+  "related": [
+    "dns-lookup",
+    "domain-lookup",
+    "imapsync-builder"
+  ]
+}

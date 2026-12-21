@@ -1,0 +1,21 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Read the error code.</strong><span class="d">Name mismatch, date invalid, authority invalid, protocol error, Cloudflare 525/526 or mixed content each have a different cause.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>Name mismatch.</strong><span class="d">The certificate must list every hostname visitors use, including www. A certificate for another domain means it isn&rsquo;t installed, or DNS points elsewhere.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>Date invalid.</strong><span class="d">Renew an expired certificate and fix automatic renewal, or correct the device clock.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>Authority invalid.</strong><span class="d">Replace self-signed certificates and install the full chain (intermediates included).</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>No padlock.</strong><span class="d">Find the http:// resources causing mixed content and switch them to https.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">6</span><div><strong>Investigate.</strong><span class="d">Use the <a href="/tools/certificate-search/">certificate search</a> and <a href="/tools/certificate-decoder/">certificate decoder</a>.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>What the browser checks</h2>
+  <p>Before showing an HTTPS page, the browser checks three things about the certificate the server presents: that it covers the hostname in the address bar, that today's date is within its validity period, and that it chains up to a root certificate the device trusts. Each check has its own error code, which is why the code is the best starting point.</p>
+  <p>Some problems only show on some devices. Desktop browsers often repair an incomplete chain on their own, while phones and command-line tools don't, so "it works for me" is not proof the setup is right.</p>
+  <h3>HSTS</h3>
+  <p>A site that sends <code>Strict-Transport-Security</code> takes away the option to click through a warning. That protects visitors, but it means any certificate problem takes the site offline for them until it is fixed.</p>
+</div>

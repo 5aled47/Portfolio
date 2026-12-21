@@ -1,0 +1,47 @@
+{
+  "title": "Email not delivered",
+  "short": "Work out why messages bounce, land in spam or never arrive.",
+  "lead": "A guided diagnosis for email that bounces, lands in spam or disappears: the bounce message, authentication, reputation and the receiving side.",
+  "runs": "browser",
+  "keywords": [
+    "email",
+    "not delivered",
+    "bounce",
+    "ndr",
+    "spam",
+    "junk",
+    "smtp code",
+    "550",
+    "5.1.1",
+    "5.7.1",
+    "spf",
+    "dkim",
+    "dmarc",
+    "blocklist",
+    "php mail",
+    "wordpress email"
+  ],
+  "privacy": "Runs entirely in your browser; nothing you choose is sent anywhere.",
+  "docs": [
+    {
+      "t": "RFC 3463: Enhanced mail system status codes",
+      "u": "https://www.rfc-editor.org/rfc/rfc3463"
+    },
+    {
+      "t": "Google: Email sender guidelines",
+      "u": "https://support.google.com/mail/answer/81126"
+    },
+    {
+      "t": "Cloudflare: What are DMARC, DKIM and SPF?",
+      "u": "https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/"
+    }
+  ],
+  "related": [
+    "email-auth",
+    "email-headers",
+    "spf-builder"
+  ],
+  "scripts": [
+    "/assets/tools/guide.js"
+  ]
+}

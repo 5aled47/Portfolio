@@ -1,0 +1,19 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Cloudflare SSL mode Flexible?</strong><span class="d">With a server that redirects to HTTPS, that is a loop. Install a certificate on the server and use Full (strict).</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>Behind another proxy?</strong><span class="d">The server may not know the visitor is on HTTPS; honour <code>X-Forwarded-Proto</code>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>Trace the hops.</strong><span class="d">Use <code>curl -sIL</code> or the <a href="/tools/header-analyzer/">header analyzer</a> to see whether it bounces between http and https, or www and non-www.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>WordPress URLs.</strong><span class="d">Make the WordPress Address and Site Address match the scheme and host the server enforces.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>One redirect layer only.</strong><span class="d">Plugins, <code>.htaccess</code>, nginx rules, the host and the CDN should not all force HTTPS.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">6</span><div><strong>Only your browser?</strong><span class="d">Clear cookies and cache for the site, then test in a private window.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>What a redirect loop is</h2>
+  <p>A redirect tells the browser to request another URL. When the chain leads back to a URL it has already visited, browsers stop after a set number of hops (around 20) and show <code>ERR_TOO_MANY_REDIRECTS</code> or "The page isn't redirecting properly".</p>
+  <p>Loops almost always involve two layers that disagree: one says "go to HTTPS", the other believes the request is still HTTP and redirects again; or one prefers www and the other the bare domain. The fix is to find both layers and make them agree, ideally with only one of them redirecting.</p>
+</div>

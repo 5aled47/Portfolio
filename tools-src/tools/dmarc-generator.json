@@ -1,0 +1,14 @@
+{
+  "title": "DMARC Record Generator",
+  "short": "Build a DMARC record step by step, from monitoring to enforcement, with each tag explained.",
+  "lead": "Build a DMARC record step by step: policy, reporting addresses, alignment and rollout percentage, with each tag explained and a suggested path from monitoring to enforcement.",
+  "runs": "browser",
+  "keywords": ["dmarc", "dmarc generator", "dmarc record", "_dmarc", "p=none", "quarantine", "reject", "rua", "ruf", "alignment", "email spoofing", "txt record"],
+  "privacy": "Runs entirely in your browser: nothing you enter is sent anywhere. The choices, including report addresses, are kept in the page address so you can share or bookmark the record.",
+  "docs": [
+    { "t": "RFC 7489: DMARC", "u": "https://www.rfc-editor.org/rfc/rfc7489" },
+    { "t": "Google Workspace: About DMARC", "u": "https://support.google.com/a/answer/2466580" },
+    { "t": "dmarc.org: Overview", "u": "https://dmarc.org/overview/" }
+  ],
+  "related": ["email-auth", "spf-builder", "email-headers"]
+}

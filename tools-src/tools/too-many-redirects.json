@@ -1,0 +1,41 @@
+{
+  "title": "Too many redirects",
+  "short": "Find the loop behind ERR_TOO_MANY_REDIRECTS: CDN SSL mode, plugins, server rules or cookies.",
+  "lead": "A guided diagnosis of ERR_TOO_MANY_REDIRECTS: CDN SSL settings, WordPress URLs, server rules and stale cookies, in the order they usually cause it.",
+  "runs": "browser",
+  "keywords": [
+    "err_too_many_redirects",
+    "redirect loop",
+    "too many redirects",
+    "cloudflare flexible",
+    "https redirect",
+    "www",
+    "siteurl",
+    "htaccess",
+    "nginx",
+    "wordpress"
+  ],
+  "privacy": "Runs entirely in your browser; nothing you choose is sent anywhere.",
+  "docs": [
+    {
+      "t": "Cloudflare: ERR_TOO_MANY_REDIRECTS",
+      "u": "https://developers.cloudflare.com/ssl/troubleshooting/too-many-redirects/"
+    },
+    {
+      "t": "MDN: Redirections in HTTP",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections"
+    },
+    {
+      "t": "WordPress: HTTPS",
+      "u": "https://developer.wordpress.org/advanced-administration/security/https/"
+    }
+  ],
+  "related": [
+    "header-analyzer",
+    "redirect-rules",
+    "wp-htaccess"
+  ],
+  "scripts": [
+    "/assets/tools/guide.js"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Cache-Control Builder",
+  "short": "Build and explain Cache-Control headers for HTML, static assets and APIs.",
+  "lead": "Build a Cache-Control header for HTML, versioned assets or API responses, with the Nginx, Apache or _headers lines to send it, or paste an existing one to see exactly what browsers and CDNs will do with it.",
+  "runs": "browser",
+  "keywords": ["cache-control", "caching", "browser cache", "cdn", "s-maxage", "max-age", "no-cache", "no-store", "immutable", "stale-while-revalidate", "cdn-cache-control", "etag", "expires", "nginx", "apache", "_headers"],
+  "privacy": "Everything runs in your browser. Your choices (or the value you paste) are kept in the page address so a copied link shows the same result; nothing is sent anywhere.",
+  "related": ["header-analyzer", "security-headers", "pagespeed"],
+  "docs": [
+    { "t": "MDN: Cache-Control", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control" },
+    { "t": "MDN: HTTP caching", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching" },
+    { "t": "RFC 9111: HTTP caching", "u": "https://www.rfc-editor.org/rfc/rfc9111" },
+    { "t": "web.dev: Prevent unnecessary network requests with the HTTP Cache", "u": "https://web.dev/articles/http-cache" }
+  ]
+}

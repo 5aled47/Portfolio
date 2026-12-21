@@ -1,0 +1,39 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <fieldset class="field">
+      <legend>Direction</legend>
+      <div class="checks-inline">
+        <label class="opt"><input type="radio" name="dir" value="enc" checked> Encode</label>
+        <label class="opt"><input type="radio" name="dir" value="dec"> Decode</label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="f-mode">Format</label>
+      <select id="f-mode" name="mode">
+        <option value="b64">Base64</option>
+        <option value="b64url">Base64URL (JWT, URL-safe)</option>
+        <option value="url">URL encoding (encodeURIComponent)</option>
+        <option value="form">Form encoding (spaces as +)</option>
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="f-text">Input</label>
+    <textarea id="f-text" name="text" data-noshare spellcheck="false" autocomplete="off" autocapitalize="off" rows="7" placeholder="Type or paste text here" aria-describedby="f-text-hint"></textarea>
+    <span class="hint" id="f-text-hint">Converted as you type. Text is treated as UTF-8. Never put in the page address.</span>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Convert</button>
+    <label class="opt"><input type="checkbox" name="hex" value="1"> Show hex bytes</label>
+    <button class="btn" type="button" id="f-swap">Use output as input</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Which encoding do I need?</h2>
+  <p><strong>Base64</strong> turns any bytes into 64 safe characters (A to Z, a to z, 0 to 9, + and /), padded with = to a multiple of four. It is used in email attachments, data: URLs, HTTP Basic authentication and Kubernetes secrets. It is an encoding, not encryption: anyone can decode it.</p>
+  <p><strong>Base64URL</strong> swaps + and / for - and _ and usually drops the padding, so the result can sit in a URL or a file name. JSON Web Tokens use it.</p>
+  <p><strong>URL encoding</strong> (percent-encoding) writes reserved characters as %XX, using the UTF-8 bytes, so a value can go inside a query string. Form encoding is the same except that spaces become +, as browsers send HTML form data.</p>
+</div>

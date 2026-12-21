@@ -1,0 +1,21 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Find the real error.</strong><span class="d">Check the admin email for "Your Site is Experiencing a Technical Issue", or enable <code>WP_DEBUG_LOG</code> and read <code>wp-content/debug.log</code>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>Memory exhausted?</strong><span class="d">Raise <code>WP_MEMORY_LIMIT</code> and PHP&rsquo;s <code>memory_limit</code>, then find what uses it.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>A plugin?</strong><span class="d">Deactivate it with <code>wp plugin deactivate</code>, or rename its folder in <code>wp-content/plugins</code>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>The theme?</strong><span class="d">Switch to a default theme with <code>wp theme activate</code>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>PHP version?</strong><span class="d">Errors after a PHP upgrade mean outdated code: switch back, update, then upgrade again.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">6</span><div><strong>Core files or permissions?</strong><span class="d">Run <code>wp core verify-checksums</code>; folders 755, files 644.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Why WordPress shows a blank page</h2>
+  <p>When PHP hits a fatal error it stops. If error display is off, as it should be on a live site, nothing is sent and the browser shows an empty page. Since WordPress 5.2 a fatal error handler catches most of these, shows "There has been a critical error on this website" instead, and emails the site admin a recovery mode link.</p>
+  <p>The page itself tells you nothing; the error message does. That's why the first step is always to get the error from the log, which names the file and line, and the file path tells you whether it's a plugin, the theme or core.</p>
+  <h3>Before changing anything</h3>
+  <p>Take a backup of the files and database if you can, and change one thing at a time so you know what fixed it.</p>
+</div>

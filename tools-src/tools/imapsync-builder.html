@@ -1,0 +1,140 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset class="ims-side">
+    <legend>Source (copy from)</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-pre1">Provider</label>
+        <select id="f-pre1" name="pre1" class="ims-preset" data-side="1">
+          <option value="">Other server</option>
+          <option value="gmail">Gmail / Google Workspace</option>
+          <option value="office">Microsoft 365 / Outlook.com</option>
+          <option value="yahoo">Yahoo Mail</option>
+          <option value="icloud">iCloud Mail</option>
+          <option value="fastmail">Fastmail</option>
+          <option value="zoho">Zoho Mail</option>
+        </select>
+      </div>
+      <div class="field field--grow">
+        <label for="f-host1">IMAP server</label>
+        <input id="f-host1" name="host1" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="imap.example.com">
+      </div>
+    </div>
+    <div class="tform__row">
+      <div class="field field--small">
+        <label for="f-port1">Port</label>
+        <input id="f-port1" name="port1" type="number" min="1" max="65535" inputmode="numeric" placeholder="993">
+      </div>
+      <div class="field">
+        <label for="f-enc1">Encryption</label>
+        <select id="f-enc1" name="enc1">
+          <option value="ssl">SSL/TLS (port 993)</option>
+          <option value="tls">STARTTLS (port 143)</option>
+          <option value="none">None (not recommended)</option>
+        </select>
+      </div>
+      <div class="field field--grow">
+        <label for="f-user1">Username</label>
+        <input id="f-user1" name="user1" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="alex@example.com">
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="ims-side">
+    <legend>Destination (copy to)</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-pre2">Provider</label>
+        <select id="f-pre2" name="pre2" class="ims-preset" data-side="2">
+          <option value="">Other server</option>
+          <option value="gmail">Gmail / Google Workspace</option>
+          <option value="office">Microsoft 365 / Outlook.com</option>
+          <option value="yahoo">Yahoo Mail</option>
+          <option value="icloud">iCloud Mail</option>
+          <option value="fastmail">Fastmail</option>
+          <option value="zoho">Zoho Mail</option>
+        </select>
+      </div>
+      <div class="field field--grow">
+        <label for="f-host2">IMAP server</label>
+        <input id="f-host2" name="host2" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="mail.example.net">
+      </div>
+    </div>
+    <div class="tform__row">
+      <div class="field field--small">
+        <label for="f-port2">Port</label>
+        <input id="f-port2" name="port2" type="number" min="1" max="65535" inputmode="numeric" placeholder="993">
+      </div>
+      <div class="field">
+        <label for="f-enc2">Encryption</label>
+        <select id="f-enc2" name="enc2">
+          <option value="ssl">SSL/TLS (port 993)</option>
+          <option value="tls">STARTTLS (port 143)</option>
+          <option value="none">None (not recommended)</option>
+        </select>
+      </div>
+      <div class="field field--grow">
+        <label for="f-user2">Username</label>
+        <input id="f-user2" name="user2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="alex@example.net">
+      </div>
+    </div>
+  </fieldset>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-mode">What to run</label>
+      <select id="f-mode" name="mode">
+        <option value="dry">Dry run: show what would be copied (--dry)</option>
+        <option value="login">Only test the two logins (--justlogin)</option>
+        <option value="real">Copy for real</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-map">Special folders</label>
+      <select id="f-map" name="map">
+        <option value="auto">Map Sent, Trash, Junk... automatically (--automap)</option>
+        <option value="off">Keep folder names as they are</option>
+      </select>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Options</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="justfolders" value="1"> <span>Folders only (<code>--justfolders</code>)</span></label>
+      <label class="opt"><input type="checkbox" name="sid" value="1"> <span>Keep received dates (<code>--syncinternaldates</code>, already the default)</span></label>
+      <label class="opt"><input type="checkbox" name="delete2" value="1"> <span>Delete extra messages on destination (<code>--delete2</code>)</span></label>
+    </div>
+  </fieldset>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-exclude">Skip folders (optional)</label>
+      <input id="f-exclude" name="exclude" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Junk, Trash" aria-describedby="f-exclude-hint">
+      <span class="hint" id="f-exclude-hint">Comma-separated folder names. Each becomes an <code>--exclude</code> rule matching exactly that folder name.</span>
+    </div>
+    <div class="field">
+      <label for="f-run">Run with</label>
+      <select id="f-run" name="run">
+        <option value="native">imapsync installed locally</option>
+        <option value="docker">Docker image</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Build command</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Why this page doesn't run the migration</h2>
+  <p>A web page can't open IMAP connections: browsers only speak HTTP and WebSocket, and this site is static, with no server to run a copy job. So this tool prepares the command and you run it on a computer you control. Your passwords never touch this page: the command reads them from files (or, with Docker, from an environment file) that you create on that computer.</p>
+  <h2>Running it</h2>
+  <ol>
+    <li><strong>Get imapsync.</strong> Follow the install instructions for your system on the <a href="https://imapsync.lamiral.info/" target="_blank" rel="noopener">official imapsync site<span class="sr-only"> (opens in a new tab)</span></a>, or use the Docker image <code>gilleslamiral/imapsync</code>, which needs only Docker.</li>
+    <li><strong>Create the password files</strong> shown with the command, each holding just the password on its first line, readable only by you (<code>chmod 600</code>). Delete them when the migration is finished.</li>
+    <li><strong>Test the logins</strong> with <code>--justlogin</code>, then do a <strong>dry run</strong> (<code>--dry</code>): imapsync reports what it would copy without changing anything.</li>
+    <li><strong>Run it for real</strong> by choosing "Copy for real". imapsync skips messages already copied, so you can run the same command again later (for example after switching MX records) to pick up new mail.</li>
+  </ol>
+  <h3>Gmail and Microsoft 365 logins</h3>
+  <p>Gmail and Google Workspace accounts with 2-Step Verification need an app password rather than the normal password, and IMAP must be enabled; a Workspace admin can turn both off. Microsoft 365 work and school accounts usually no longer accept a password over IMAP and need an OAuth2 access token instead. imapsync supports this (<code>--oauthaccesstoken1</code> / <code>--oauthaccesstoken2</code>), and its Office 365 FAQ explains how to get one. Personal Outlook.com accounts may still work with a password or app password.</p>
+  <h3>Big mailboxes</h3>
+  <p>Large mailboxes take hours, and providers limit how much you can download or upload per day (Gmail especially). The <code>--gmail1</code>/<code>--gmail2</code> and <code>--office1</code>/<code>--office2</code> presets set the server plus the throttling, size and folder options that imapsync's author recommends for those services. If a run stops, start it again: it resumes by skipping what is already there.</p>
+</div>

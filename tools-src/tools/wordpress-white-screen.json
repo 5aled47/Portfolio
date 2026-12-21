@@ -1,0 +1,43 @@
+{
+  "title": "WordPress white screen or critical error",
+  "short": "Find the cause of a blank page or \"There has been a critical error\" in WordPress.",
+  "lead": "A step-by-step guide to the WordPress white screen and \"There has been a critical error on this website\": find the error, then the plugin, theme or limit behind it.",
+  "runs": "browser",
+  "keywords": [
+    "wordpress",
+    "white screen of death",
+    "wsod",
+    "critical error",
+    "fatal error",
+    "blank page",
+    "recovery mode",
+    "wp_debug",
+    "debug.log",
+    "memory exhausted",
+    "plugin conflict",
+    "php version"
+  ],
+  "privacy": "Runs entirely in your browser; nothing you choose is sent anywhere.",
+  "docs": [
+    {
+      "t": "WordPress: Debugging in WordPress",
+      "u": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/"
+    },
+    {
+      "t": "WordPress: Editing wp-config.php",
+      "u": "https://developer.wordpress.org/advanced-administration/wordpress/wp-config/"
+    },
+    {
+      "t": "WP-CLI: wp plugin deactivate",
+      "u": "https://developer.wordpress.org/cli/commands/plugin/deactivate/"
+    }
+  ],
+  "related": [
+    "wp-cli-builder",
+    "wp-config-generator",
+    "chmod-calculator"
+  ],
+  "scripts": [
+    "/assets/tools/guide.js"
+  ]
+}

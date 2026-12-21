@@ -1,0 +1,59 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-type">Site type</label>
+      <select id="f-type" name="type">
+        <option value="single">Single site</option>
+        <option value="ms-dir">Multisite, subdirectories (example.com/site2/)</option>
+        <option value="ms-sub">Multisite, subdomains (site2.example.com)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-base">WordPress folder</label>
+      <input id="f-base" name="base" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="/" aria-describedby="f-base-hint">
+      <span class="hint" id="f-base-hint">/ for the domain root, or /blog/ if WordPress lives in a subfolder.</span>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Redirects (placed before the WordPress block)</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-www">www</label>
+        <select id="f-www" name="www">
+          <option value="">Leave as it is</option>
+          <option value="www">Redirect to www.example.com</option>
+          <option value="non">Redirect to example.com (no www)</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="https" value="1"> Force HTTPS</label>
+      <label class="opt"><input type="checkbox" name="proxy" value="1"> Site is behind a CDN or proxy (Cloudflare, load balancer)</label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Protection and performance</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="cfg" value="1"> Protect wp-config.php</label>
+      <label class="opt"><input type="checkbox" name="idx" value="1"> Disable directory listing</label>
+      <label class="opt"><input type="checkbox" name="xmlrpc" value="1"> Block xmlrpc.php</label>
+      <label class="opt"><input type="checkbox" name="exp" value="1"> Browser caching (mod_expires)</label>
+      <label class="opt"><input type="checkbox" name="gz" value="1"> Compression (mod_deflate)</label>
+    </div>
+  </fieldset>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Generate</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Where the file goes</h2>
+  <p><code>.htaccess</code> lives in the WordPress folder, next to <code>wp-config.php</code>. The leading dot hides it in many file managers and FTP clients, so turn on "show hidden files" before deciding it is missing.</p>
+  <p>WordPress rewrites only the lines between <code># BEGIN WordPress</code> and <code># END WordPress</code> (for example when you save Settings, Permalinks). Anything you add outside those markers stays. That is why the optional rules here sit above the WordPress block: they also need to run first, so a redirect happens before WordPress handles the request.</p>
+  <h2>Nginx does not read .htaccess</h2>
+  <p>On Nginx the same jobs are done in the server block of the site configuration, and a <code>.htaccess</code> file is silently ignored. Use the <a href="/tools/redirect-rules/">Redirect Rule Generator</a> for Nginx redirects. LiteSpeed and OpenLiteSpeed do read <code>.htaccess</code> rewrite rules.</p>
+  <h2>If the site shows a 500 error after the change</h2>
+  <p>A syntax error or a directive the host does not allow in <code>.htaccess</code> (often <code>Options</code>) makes Apache answer every request with 500 Internal Server Error. Restore the previous file, then add the blocks back one at a time. The Apache error log names the line that failed.</p>
+</div>

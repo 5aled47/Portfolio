@@ -1,0 +1,43 @@
+{
+  "title": "What Is My IP Address",
+  "short": "Your public IP address, country and approximate location, read from this site's own CDN.",
+  "lead": "Your public IP address as websites see it, your country and the approximate area you connect from, read from this site's own CDN. Nothing is sent to a third-party lookup service.",
+  "runs": "local",
+  "keywords": [
+    "ip",
+    "my ip",
+    "what is my ip",
+    "ip address",
+    "ipv4",
+    "ipv6",
+    "location",
+    "country",
+    "vpn check",
+    "public ip"
+  ],
+  "privacy": "Your address is read from this site's own CDN (Cloudflare), which already sees it to deliver the page. It is not sent to any lookup service, stored, or put in a link: this report can't be shared, only copied or printed.",
+  "docs": [
+    {
+      "t": "Cloudflare: What is my IP address?",
+      "u": "https://www.cloudflare.com/learning/network-layer/what-is-my-ip-address/"
+    },
+    {
+      "t": "Cloudflare: Global network",
+      "u": "https://www.cloudflare.com/network/"
+    },
+    {
+      "t": "MDN: IP address",
+      "u": "https://developer.mozilla.org/en-US/docs/Glossary/IP_Address"
+    }
+  ],
+  "scripts": [
+    "/assets/tools/my-ip-data.js"
+  ],
+  "related": [
+    "dns-lookup",
+    "subnet-calculator",
+    "is-it-dns"
+  ],
+  "shareNote": "",
+  "reserve": true
+}

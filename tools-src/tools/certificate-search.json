@@ -1,0 +1,15 @@
+{
+  "title": "Certificate Search (CT logs)",
+  "short": "Every certificate publicly issued for a domain: issuer, dates, names, and the ones about to expire.",
+  "lead": "List the certificates issued for a domain from public Certificate Transparency logs: who issued them, for which names, when they expire, and whether an unexpected CA has issued one.",
+  "runs": "api",
+  "runsLabel": "Uses crt.sh (public CT search)",
+  "keywords": ["ssl", "tls", "certificate", "certificate transparency", "ct logs", "crt.sh", "subdomains", "expiry", "let's encrypt", "issuer", "caa", "wildcard"],
+  "privacy": "The domain you enter is sent to crt.sh, a public Certificate Transparency search service run by Sectigo, straight from your browser. Nothing is stored by this site.",
+  "related": ["certificate-decoder", "dns-lookup", "ssl-errors"],
+  "docs": [
+    { "t": "RFC 9162: Certificate Transparency version 2.0", "u": "https://www.rfc-editor.org/rfc/rfc9162" },
+    { "t": "MDN: Certificate Transparency", "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Certificate_Transparency" },
+    { "t": "RFC 8659: DNS CAA records", "u": "https://www.rfc-editor.org/rfc/rfc8659" }
+  ]
+}

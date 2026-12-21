@@ -1,0 +1,2 @@
+/* spacing between a checkbox row and the neighbouring field row */
+.tool--wp-htaccess .checks-inline + .tform__row,.tool--wp-htaccess .tform__row + .checks-inline,.tool--wp-htaccess .tform__row + .hint{margin-top:12px;}

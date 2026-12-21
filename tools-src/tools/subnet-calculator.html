@@ -1,0 +1,40 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-q">IP address with prefix</label>
+      <input id="f-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.10/24" required aria-describedby="f-q-hint">
+      <span class="hint" id="f-q-hint">CIDR notation (192.168.1.10/24), or an address and mask (192.168.1.10 255.255.255.0). IPv6 prefixes (2001:db8::/48) get basic prefix information.</span>
+    </div>
+    <div class="field field--small">
+      <label for="f-mask">Mask (optional)</label>
+      <input id="f-mask" name="mask" type="text" autocomplete="off" spellcheck="false" placeholder="255.255.255.0" aria-describedby="f-mask-hint">
+      <span class="hint" id="f-mask-hint">Or /24, if not in the first box.</span>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-ip">Is this address inside? (optional)</label>
+      <input id="f-ip" name="ip" type="text" autocomplete="off" spellcheck="false" placeholder="192.168.1.200">
+    </div>
+    <div class="field field--small">
+      <label for="f-split">Split into /n (optional)</label>
+      <input id="f-split" name="split" type="number" min="1" max="32" inputmode="numeric" placeholder="26" aria-describedby="f-split-hint">
+      <span class="hint" id="f-split-hint">IPv4 only.</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Calculate</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>How CIDR works</h2>
+  <p>An IPv4 address is 32 bits. The prefix length after the slash says how many of those bits identify the network; the rest number the hosts. A /24 leaves 8 host bits, so 256 addresses. The first (all host bits 0) is the network address and the last (all 1) is the broadcast address, leaving 254 for devices.</p>
+  <p>The netmask is the same prefix written as an address (/24 is 255.255.255.0). The wildcard mask is its inverse (0.0.0.255), used by Cisco ACLs and some firewall rules.</p>
+  <h3>/31 and /32</h3>
+  <p>A /32 is a single address, used for loopbacks, floating IPs and firewall rules. A /31 has two addresses and, under RFC 3021, both are usable on a point-to-point link because no broadcast address is needed.</p>
+  <h3>Private and special ranges</h3>
+  <p>10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private (RFC 1918) and never routed on the internet. 100.64.0.0/10 is carrier-grade NAT space: if your router's WAN address is in it, your ISP shares a public IP between customers, so port forwarding from outside will not work.</p>
+</div>

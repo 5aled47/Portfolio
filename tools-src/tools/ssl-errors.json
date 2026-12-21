@@ -1,0 +1,49 @@
+{
+  "title": "HTTPS and certificate errors",
+  "short": "Fix browser certificate warnings: wrong name, expired, incomplete chain or mixed content.",
+  "lead": "A guided diagnosis for browser certificate warnings and broken padlocks: wrong name, expired certificate, missing intermediate, or mixed content.",
+  "runs": "browser",
+  "keywords": [
+    "ssl",
+    "tls",
+    "https",
+    "certificate",
+    "err_cert_common_name_invalid",
+    "err_cert_date_invalid",
+    "err_cert_authority_invalid",
+    "mixed content",
+    "hsts",
+    "intermediate",
+    "chain",
+    "525",
+    "526",
+    "not secure"
+  ],
+  "privacy": "Runs entirely in your browser; nothing you choose is sent anywhere.",
+  "docs": [
+    {
+      "t": "MDN: Transport Layer Security",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security"
+    },
+    {
+      "t": "MDN: Mixed content",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content"
+    },
+    {
+      "t": "Let’s Encrypt: Chains of trust",
+      "u": "https://letsencrypt.org/certificates/"
+    },
+    {
+      "t": "Cloudflare: Encryption modes",
+      "u": "https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/"
+    }
+  ],
+  "related": [
+    "certificate-search",
+    "certificate-decoder",
+    "header-analyzer"
+  ],
+  "scripts": [
+    "/assets/tools/guide.js"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "SPF Record Builder",
+  "short": "Build a valid SPF record from the services that send your email, and see how many lookups it uses.",
+  "lead": "Pick the services that send email for your domain, add your own servers, and get a valid SPF record with a count of the DNS lookups it will use.",
+  "runs": "browser",
+  "keywords": ["spf", "spf generator", "spf record", "txt record", "include", "google workspace spf", "microsoft 365 spf", "office 365 spf", "sendgrid", "mailgun", "amazon ses", "softfail", "~all", "-all", "10 lookup limit"],
+  "privacy": "Runs entirely in your browser: nothing you enter is sent anywhere. The choices are kept in the page address so you can share or bookmark the record.",
+  "docs": [
+    { "t": "RFC 7208: Sender Policy Framework (SPF)", "u": "https://www.rfc-editor.org/rfc/rfc7208" },
+    { "t": "Google Workspace: Set up SPF", "u": "https://support.google.com/a/answer/33786" },
+    { "t": "Microsoft: Set up SPF for your custom domain", "u": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure" }
+  ],
+  "related": ["email-auth", "dmarc-generator", "email-headers"]
+}

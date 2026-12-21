@@ -1,0 +1,15 @@
+{
+  "title": "PageSpeed and Core Web Vitals",
+  "short": "Lighthouse scores and real-user Core Web Vitals for any page, through Google's PageSpeed Insights.",
+  "lead": "Test a page with Google's PageSpeed Insights: real-user Core Web Vitals where Google has them, Lighthouse scores, and the opportunities that would make the biggest difference.",
+  "runs": "api",
+  "runsLabel": "Uses Google PageSpeed Insights",
+  "keywords": ["pagespeed", "page speed", "pagespeed insights", "lighthouse", "core web vitals", "lcp", "inp", "cls", "ttfb", "fcp", "performance", "site speed", "crux"],
+  "privacy": "The URL you enter is sent from your browser to Google's PageSpeed Insights API, which loads that page to test it. Nothing is stored by this site.",
+  "related": ["cache-control", "header-analyzer"],
+  "docs": [
+    { "t": "Google: About PageSpeed Insights", "u": "https://developers.google.com/speed/docs/insights/v5/about" },
+    { "t": "web.dev: Web Vitals", "u": "https://web.dev/articles/vitals" },
+    { "t": "Chrome for Developers: Lighthouse overview", "u": "https://developer.chrome.com/docs/lighthouse/overview" }
+  ]
+}

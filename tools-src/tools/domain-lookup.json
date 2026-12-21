@@ -1,0 +1,46 @@
+{
+  "title": "Domain Registration Lookup",
+  "short": "Registrar, creation and expiry dates, status codes and name servers, from the registry's RDAP service.",
+  "lead": "See who a domain is registered with, when it was created and when it expires, its status codes and its name servers, straight from the registry's RDAP service (the modern replacement for WHOIS).",
+  "runs": "api",
+  "keywords": [
+    "whois",
+    "rdap",
+    "domain",
+    "registrar",
+    "expiry",
+    "expiration",
+    "renewal",
+    "domain status",
+    "clientTransferProhibited",
+    "serverHold",
+    "redemption period",
+    "name servers",
+    "dnssec",
+    "transfer lock"
+  ],
+  "privacy": "Runs in your browser. The domain name is sent to IANA (for the list of RDAP servers), to the registry's RDAP service and, for some domains, the registrar's, and to Cloudflare's public DNS for the live name servers. Nothing is stored.",
+  "docs": [
+    {
+      "t": "ICANN: Registration Data Access Protocol (RDAP)",
+      "u": "https://www.icann.org/rdap"
+    },
+    {
+      "t": "ICANN: EPP status codes, what they mean",
+      "u": "https://www.icann.org/resources/pages/epp-status-codes-2014-06-16-en"
+    },
+    {
+      "t": "RFC 9083: RDAP JSON responses",
+      "u": "https://www.rfc-editor.org/rfc/rfc9083"
+    },
+    {
+      "t": "ICANN Lookup",
+      "u": "https://lookup.icann.org/en"
+    }
+  ],
+  "related": [
+    "dns-lookup",
+    "ttl-planner",
+    "certificate-search"
+  ]
+}

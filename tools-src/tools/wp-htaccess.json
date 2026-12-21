@@ -1,0 +1,15 @@
+{
+  "title": "WordPress .htaccess Generator",
+  "short": "The default WordPress rules plus HTTPS, www, security and caching options, for Apache and LiteSpeed.",
+  "lead": "Build a WordPress .htaccess file: the default rewrite rules, HTTPS and www redirects, and optional protections and browser caching, for Apache and LiteSpeed servers.",
+  "runs": "browser",
+  "keywords": ["htaccess", ".htaccess", "wordpress", "apache", "litespeed", "mod_rewrite", "permalinks", "multisite", "force https", "www redirect", "xmlrpc", "wp-config", "mod_expires", "gzip", "mod_deflate"],
+  "privacy": "Everything is generated in your browser. Nothing you type is sent anywhere or stored.",
+  "related": ["wp-config-generator", "redirect-rules", "cache-control"],
+  "docs": [
+    { "t": "WordPress: Apache HTTPD / .htaccess", "u": "https://developer.wordpress.org/advanced-administration/server/web-server/httpd/" },
+    { "t": "Apache: mod_rewrite", "u": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html" },
+    { "t": "Apache: .htaccess files", "u": "https://httpd.apache.org/docs/2.4/howto/htaccess.html" },
+    { "t": "Apache: mod_expires", "u": "https://httpd.apache.org/docs/2.4/mod/mod_expires.html" }
+  ]
+}

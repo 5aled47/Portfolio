@@ -1,0 +1,2 @@
+/* Redirect Rule Generator: [hidden] must beat the shared display rules on .field/.tform__row */
+.tool--redirect-rules .tform [hidden]{display:none !important;}

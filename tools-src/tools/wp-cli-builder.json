@@ -1,0 +1,14 @@
+{
+  "title": "WP-CLI Command Builder",
+  "short": "Build WP-CLI commands for search-replace, users, plugins, cache, cron and database jobs.",
+  "lead": "Build the WP-CLI commands support work needs most: safe search-replace for domain changes, password resets, disabling plugins, clearing caches, checking cron and exporting the database.",
+  "runs": "browser",
+  "keywords": ["wp-cli", "wp cli", "wordpress", "search-replace", "search replace", "domain change", "migration", "reset password", "admin user", "deactivate plugins", "cache flush", "transient", "cron", "db export", "verify-checksums", "ssh"],
+  "privacy": "Everything is built in your browser. Nothing you type is sent anywhere. A generated password appears only on screen and is never put in the page address.",
+  "related": ["wp-config-generator", "cron-generator", "wp-htaccess"],
+  "docs": [
+    { "t": "WP-CLI commands reference", "u": "https://developer.wordpress.org/cli/commands/" },
+    { "t": "WP-CLI: wp search-replace", "u": "https://developer.wordpress.org/cli/commands/search-replace/" },
+    { "t": "WP-CLI handbook", "u": "https://make.wordpress.org/cli/handbook/" }
+  ]
+}

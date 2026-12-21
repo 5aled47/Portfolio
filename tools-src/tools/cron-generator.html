@@ -1,0 +1,103 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset>
+    <legend>Start from</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="radio" name="mode" value="build" checked> Build a schedule</label>
+      <label class="opt"><input type="radio" name="mode" value="parse"> Check an expression</label>
+    </div>
+  </fieldset>
+  <div class="tform__row" data-mode="parse">
+    <div class="field field--grow">
+      <label for="f-expr">Cron expression</label>
+      <input id="f-expr" name="expr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="*/15 9-17 * * MON-FRI" aria-describedby="f-expr-hint">
+      <span class="hint" id="f-expr-hint">Five fields: minute, hour, day of month, month, day of week. @hourly, @daily, @weekly, @monthly, @yearly and @reboot work too.</span>
+    </div>
+  </div>
+  <div class="tform__row" data-mode="build">
+    <div class="field">
+      <label for="f-freq">Run</label>
+      <select id="f-freq" name="freq">
+        <option value="minutes">Every few minutes</option>
+        <option value="hourly">Every hour</option>
+        <option value="daily" selected>Every day</option>
+        <option value="weekly">On certain days of the week</option>
+        <option value="monthly">Once a month</option>
+        <option value="custom">Custom (each field)</option>
+      </select>
+    </div>
+    <div class="field field--small" data-freq="minutes">
+      <label for="f-every">Every</label>
+      <select id="f-every" name="every"><option value="1">1 minute</option><option value="2">2 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select>
+    </div>
+    <div class="field field--small" data-freq="monthly">
+      <label for="f-dom">Day of month</label>
+      <input id="f-dom" name="dom" type="number" min="1" max="31" value="1">
+    </div>
+    <div class="field field--small" data-freq="daily weekly monthly">
+      <label for="f-hour">Hour (0-23)</label>
+      <input id="f-hour" name="hour" type="number" min="0" max="23" value="3">
+    </div>
+    <div class="field field--small" data-freq="hourly daily weekly monthly">
+      <label for="f-min">Minute (0-59)</label>
+      <input id="f-min" name="min" type="number" min="0" max="59" value="15">
+    </div>
+  </div>
+  <fieldset data-mode="build" data-freq="weekly">
+    <legend>Days of the week</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="days" value="1" checked> Mon</label>
+      <label class="opt"><input type="checkbox" name="days" value="2"> Tue</label>
+      <label class="opt"><input type="checkbox" name="days" value="3"> Wed</label>
+      <label class="opt"><input type="checkbox" name="days" value="4"> Thu</label>
+      <label class="opt"><input type="checkbox" name="days" value="5"> Fri</label>
+      <label class="opt"><input type="checkbox" name="days" value="6"> Sat</label>
+      <label class="opt"><input type="checkbox" name="days" value="0"> Sun</label>
+    </div>
+  </fieldset>
+  <div class="tform__row" data-mode="build" data-freq="custom">
+    <div class="field field--small"><label for="f-c1">Minute</label><input id="f-c1" name="c1" type="text" autocomplete="off" spellcheck="false" value="0"></div>
+    <div class="field field--small"><label for="f-c2">Hour</label><input id="f-c2" name="c2" type="text" autocomplete="off" spellcheck="false" value="*"></div>
+    <div class="field field--small"><label for="f-c3">Day of month</label><input id="f-c3" name="c3" type="text" autocomplete="off" spellcheck="false" value="*"></div>
+    <div class="field field--small"><label for="f-c4">Month</label><input id="f-c4" name="c4" type="text" autocomplete="off" spellcheck="false" value="*"></div>
+    <div class="field field--small"><label for="f-c5">Day of week</label><input id="f-c5" name="c5" type="text" autocomplete="off" spellcheck="false" value="*"></div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-tz">Server time zone</label>
+      <select id="f-tz" name="tz" aria-describedby="f-tz-hint">
+        <option>UTC</option>
+        <option>America/New_York</option><option>America/Chicago</option><option>America/Denver</option><option>America/Los_Angeles</option><option>America/Toronto</option><option>America/Sao_Paulo</option>
+        <option>Europe/London</option><option>Europe/Paris</option><option>Europe/Berlin</option><option>Europe/Amsterdam</option><option>Europe/Istanbul</option>
+        <option>Africa/Cairo</option><option>Asia/Beirut</option><option>Asia/Dubai</option><option>Asia/Kolkata</option><option>Asia/Singapore</option><option>Asia/Tokyo</option><option>Australia/Sydney</option>
+      </select>
+      <span class="hint" id="f-tz-hint">Cron uses the server's clock. Check it with <code>timedatectl</code> or <code>date</code>.</span>
+    </div>
+    <div class="field field--grow">
+      <label for="f-cmd">Command</label>
+      <input id="f-cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="cd /var/www/site &amp;&amp; /usr/local/bin/wp cron event run --due-now > /dev/null 2>&amp;1" aria-describedby="f-cmd-hint">
+      <span class="hint" id="f-cmd-hint">Used for the example crontab line. Another common one: /usr/bin/php /var/www/site/wp-cron.php > /dev/null 2>&amp;1</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Show schedule</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>The five fields</h2>
+  <p>A crontab line is <code>minute hour day-of-month month day-of-week command</code>. Each field takes a number, <code>*</code> (every value), a list (<code>1,15</code>), a range (<code>9-17</code>) or a step (<code>*/15</code>, <code>0-30/10</code>). Months and weekdays can also be written as names: <code>JAN</code> to <code>DEC</code>, <code>SUN</code> to <code>SAT</code>. Sunday is both 0 and 7.</p>
+  <h2>Mistakes that catch people out</h2>
+  <ul>
+    <li><strong>Day of month and day of week together are OR, not AND.</strong> <code>0 9 1 * MON</code> runs on the 1st of every month and on every Monday. Cron only treats them as AND when one of the two fields starts with <code>*</code>.</li>
+    <li><strong><code>%</code> means "new line" in a crontab.</strong> Everything after an unescaped <code>%</code> is passed to the command as input. Write <code>\%</code>, for example in <code>date +\%F</code>.</li>
+    <li><strong>Cron has a minimal PATH</strong> (often just <code>/usr/bin:/bin</code>) and no login shell settings. Use full paths to <code>php</code>, <code>wp</code> and scripts, or set <code>PATH=</code> at the top of the crontab.</li>
+    <li><strong>The server's time zone decides when jobs run</strong>, not yours. Many servers run on UTC. Some cron implementations (cronie) accept <code>CRON_TZ=</code> in the crontab.</li>
+    <li><strong>Daylight saving time.</strong> In zones with DST, a job set inside the hour the clocks change can be skipped or run twice, depending on the cron implementation. Avoid roughly 01:00 to 03:00 local time for important jobs, or keep the server on UTC.</li>
+    <li><strong>Uneven steps.</strong> <code>*/7</code> in the minute field runs at 0, 7, 14 &hellip; 56 and then again at 0, so the last gap is 4 minutes. Steps restart every hour (or day) rather than running continuously.</li>
+    <li><strong>Silent failures.</strong> Output goes to the user's local mail, or nowhere. While setting a job up, send it to a log file (<code>&gt;&gt; /home/user/cron.log 2&gt;&amp;1</code>) instead of <code>/dev/null</code>.</li>
+  </ul>
+  <h2>Replacing WP-Cron with a real cron job</h2>
+  <p>WordPress runs its scheduled tasks when someone visits the site, so on a quiet site they run late, and on a busy one the check runs on every page load. Add <code>define( 'DISABLE_WP_CRON', true );</code> to wp-config.php and run WP-Cron from the system crontab every 5 or 15 minutes instead, with WP-CLI or PHP as in the example command.</p>
+</div>

@@ -1,0 +1,97 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset>
+    <legend>What do you want to do?</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="radio" name="mode" value="build" checked> Build a header</label>
+      <label class="opt"><input type="radio" name="mode" value="explain"> Explain a header</label>
+    </div>
+  </fieldset>
+
+  <div id="m-build">
+    <div class="tform__row">
+      <div class="field field--grow">
+        <label for="f-type">Content</label>
+        <select id="f-type" name="type">
+          <option value="html">HTML pages</option>
+          <option value="hashed">Versioned assets (hash in the file name: app.3f9a1c.js)</option>
+          <option value="images">Images and other files without a version</option>
+          <option value="api">Public API responses (JSON)</option>
+          <option value="private">Private, per-user pages (account, cart)</option>
+          <option value="nostore">Sensitive data (never stored)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-age">Browser cache time</label>
+        <select id="f-age" name="age">
+          <option value="">Recommended for this content</option>
+          <option value="0">Always check (0)</option>
+          <option value="300">5 minutes</option>
+          <option value="3600">1 hour</option>
+          <option value="86400">1 day</option>
+          <option value="604800">1 week</option>
+          <option value="2592000">30 days</option>
+          <option value="31536000">1 year</option>
+        </select>
+      </div>
+    </div>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-cdn">CDN caching</label>
+        <select id="f-cdn" name="cdn">
+          <option value="same">Same as browsers</option>
+          <option value="smaxage">Separate CDN time (s-maxage)</option>
+          <option value="header">Separate CDN time (CDN-Cache-Control header)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-cdnage">CDN cache time</label>
+        <select id="f-cdnage" name="cdnage">
+          <option value="">Recommended for this content</option>
+          <option value="60">1 minute</option>
+          <option value="300">5 minutes</option>
+          <option value="3600">1 hour</option>
+          <option value="86400">1 day</option>
+          <option value="604800">1 week</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-fmt">Snippet for</label>
+        <select id="f-fmt" name="fmt">
+          <option value="nginx">Nginx</option>
+          <option value="apache">Apache</option>
+          <option value="headers">_headers file</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="swr"> Serve stale while refreshing (stale-while-revalidate)</label>
+    </div>
+  </div>
+
+  <div id="m-explain" hidden>
+    <div class="field">
+      <label for="f-cc">Cache-Control value</label>
+      <input id="f-cc" name="cc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="public, max-age=3600, must-revalidate" aria-describedby="f-cc-hint">
+      <span class="hint" id="f-cc-hint">Paste the value, with or without the "Cache-Control:" name.</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Update</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>Files whose name changes when their content changes</strong> (build tools add a hash: <code>app.3f9a1c.js</code>) can be cached for a year with <code>immutable</code>. A new version gets a new name, so nobody sees stale files.</li>
+    <li><strong>HTML pages</strong> keep the same URL when they change, so browsers should check for a new version every time (<code>no-cache</code>). With an ETag or Last-Modified, the check is a tiny 304 response.</li>
+    <li><strong>Per-user pages</strong> must be <code>private</code>, or a CDN may show one visitor&rsquo;s page to another.</li>
+    <li><strong>Sensitive responses</strong> (banking, tokens, personal data) use <code>no-store</code>.</li>
+  </ul>
+  <h3>no-cache is not "don't cache"</h3>
+  <p><code>no-cache</code> means "store it, but check with the server before every use". <code>no-store</code> means "never keep a copy". Mixing them up is the most common Cache-Control mistake.</p>
+  <h3>Browsers and CDNs</h3>
+  <p><code>max-age</code> applies to every cache. <code>s-maxage</code> overrides it for shared caches (CDNs, proxies) only, so a CDN can keep HTML for a few minutes while browsers always check. The <code>CDN-Cache-Control</code> header does the same job for CDNs that support it, without affecting other proxies. Many CDNs also have their own cache rules that can override these headers, so check the CDN&rsquo;s settings too.</p>
+</div>

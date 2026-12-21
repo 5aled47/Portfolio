@@ -1,0 +1,39 @@
+{
+  "title": "Unix Timestamp Converter",
+  "short": "Convert Unix timestamps to dates and back, in UTC and your time zone.",
+  "lead": "Convert a Unix timestamp (seconds, milliseconds or microseconds, detected automatically) to a date in UTC, your own time zone and any other, or a date and time back to a timestamp.",
+  "runs": "browser",
+  "keywords": [
+    "unix time",
+    "epoch",
+    "timestamp",
+    "epoch converter",
+    "milliseconds",
+    "iso 8601",
+    "rfc 2822",
+    "utc",
+    "time zone",
+    "2038",
+    "posix time"
+  ],
+  "privacy": "Runs entirely in your browser. Nothing you enter is sent anywhere.",
+  "docs": [
+    {
+      "t": "RFC 3339: Date and time on the internet",
+      "u": "https://www.rfc-editor.org/rfc/rfc3339"
+    },
+    {
+      "t": "MDN: Date",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date"
+    },
+    {
+      "t": "MDN: Intl.DateTimeFormat",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat"
+    }
+  ],
+  "related": [
+    "jwt-decoder",
+    "cron-generator",
+    "base64"
+  ]
+}

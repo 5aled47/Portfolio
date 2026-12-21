@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dns",
+    "name": "DNS & Domains",
+    "short": "Look up DNS records, compare resolvers, check a domain's registration and plan DNS changes.",
+    "lead": "Look up any record type, compare what Cloudflare and Google resolve, check DNSSEC and CAA, see who a domain is registered with and when it expires, and plan a DNS move without downtime.",
+    "tools": [
+      "dns-lookup",
+      "domain-lookup",
+      "subnet-calculator",
+      "ttl-planner"
+    ]
+  },
+  {
+    "id": "email",
+    "name": "Email & Deliverability",
+    "short": "Check SPF, DKIM and DMARC, build the records, read email headers and plan a mailbox migration.",
+    "lead": "Most delivery problems come down to authentication. These tools check and build SPF, DKIM and DMARC records, read a message's headers to show where it was delayed or why it failed, and plan a mailbox move.",
+    "tools": [
+      "email-auth",
+      "spf-builder",
+      "dmarc-generator",
+      "email-headers",
+      "imapsync-builder"
+    ]
+  },
+  {
+    "id": "security",
+    "name": "SSL & Security",
+    "short": "Search certificate logs, decode certificates and CSRs, and build or audit security headers.",
+    "lead": "Find every certificate issued for a domain, decode a certificate or CSR before you install it, and build or audit the HTTP security headers a site sends.",
+    "tools": [
+      "certificate-search",
+      "certificate-decoder",
+      "security-headers",
+      "header-analyzer"
+    ]
+  },
+  {
+    "id": "performance",
+    "name": "Performance",
+    "short": "Measure page speed and Core Web Vitals, and get caching rules right.",
+    "lead": "Measure a page with Google's PageSpeed Insights and real-user Core Web Vitals, and build the Cache-Control rules that make repeat visits fast.",
+    "tools": [
+      "pagespeed",
+      "cache-control"
+    ]
+  },
+  {
+    "id": "wordpress",
+    "name": "WordPress",
+    "short": "Generate wp-config.php and .htaccess files and build WP-CLI commands.",
+    "lead": "Generate a wp-config.php with fresh security keys, build the .htaccess rules WordPress needs, and put together WP-CLI commands for the jobs that come up most in support.",
+    "tools": [
+      "wp-config-generator",
+      "wp-htaccess",
+      "wp-cli-builder"
+    ]
+  },
+  {
+    "id": "server",
+    "name": "Server Configuration",
+    "short": "Cron schedules, redirect rules, PHP-FPM sizing, file permissions and HTTP status codes.",
+    "lead": "Write cron schedules and redirect rules without guessing, size PHP-FPM for the memory you have, get file permissions right and look up what an HTTP status code means on a hosting stack.",
+    "tools": [
+      "cron-generator",
+      "redirect-rules",
+      "php-fpm-calculator",
+      "chmod-calculator",
+      "http-status-codes"
+    ]
+  },
+  {
+    "id": "guides",
+    "name": "Troubleshooting Guides",
+    "short": "Step-by-step diagnosis for the problems that come up most.",
+    "lead": "Interactive guides that ask a question at a time and narrow a problem down, the way a support engineer would: start with the evidence, rule out the layers one by one.",
+    "tools": [
+      "is-it-dns",
+      "wordpress-white-screen",
+      "database-connection-error",
+      "too-many-redirects",
+      "ssl-errors",
+      "email-not-delivered"
+    ]
+  },
+  {
+    "id": "utilities",
+    "name": "Utilities",
+    "short": "What is my IP, encoders, decoders and generators for everyday support work.",
+    "lead": "Small utilities that come up every day in support work: your public IP address, Base64 and URL encoding, JWT and timestamp decoding, and strong passwords.",
+    "tools": [
+      "my-ip",
+      "base64",
+      "jwt-decoder",
+      "timestamp-converter",
+      "password-generator"
+    ]
+  }
+]

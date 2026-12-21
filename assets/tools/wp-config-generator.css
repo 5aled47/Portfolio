@@ -1,0 +1,5 @@
+/* wp-config.php Generator: small buttons under the password field */
+.wpc-btns{display:flex;flex-wrap:wrap;gap:6px;}
+.wpc-inline{font-size:12.5px;padding:4px 10px;}
+/* spacing between a checkbox row and the neighbouring field row */
+.tool--wp-config-generator .checks-inline + .tform__row,.tool--wp-config-generator .tform__row + .checks-inline,.tool--wp-config-generator .tform__row + .hint{margin-top:12px;}

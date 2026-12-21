@@ -1,0 +1,7 @@
+/* chmod calculator: the owner/group/others by read/write/execute grid */
+.chm__grid{display:grid;grid-template-columns:minmax(60px,auto) repeat(3,minmax(0,1fr));gap:8px;align-items:center;max-width:460px;}
+.chm__h{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center;}
+.chm__who{font-size:14px;font-weight:600;color:#d6dae3;}
+.chm__grid .opt{justify-content:center;font-family:var(--mono);}
+.chm__sp{margin-top:12px;}
+.tool--chmod-calculator .big{font-family:var(--mono);}

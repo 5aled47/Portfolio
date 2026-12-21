@@ -1,0 +1,70 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset>
+    <legend>What are you redirecting?</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="radio" name="mode" value="list" checked> A list of pages</label>
+      <label class="opt"><input type="radio" name="mode" value="domain"> A whole domain</label>
+    </div>
+  </fieldset>
+  <div class="field" data-mode="list">
+    <label for="f-lines">Old and new addresses, one pair per line</label>
+    <textarea id="f-lines" name="lines" autocomplete="off" autocapitalize="off" spellcheck="false" rows="7" placeholder="/old-page /new-page&#10;/blog/2019/hello /blog/hello&#10;/shop https://store.example.com/" aria-describedby="f-lines-hint"></textarea>
+    <span class="hint" id="f-lines-hint">Old path, a space, then the new path or full URL. Lines starting with # are ignored.</span>
+  </div>
+  <div class="tform__row" data-mode="domain">
+    <div class="field">
+      <label for="f-from">Old domain</label>
+      <input id="f-from" name="from" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="old-domain.com">
+    </div>
+    <div class="field">
+      <label for="f-to">New domain</label>
+      <input id="f-to" name="to" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="new-domain.com" aria-describedby="f-to-hint">
+      <span class="hint" id="f-to-hint">Exactly as visitors should see it, with or without www.</span>
+    </div>
+    <div class="field">
+      <label for="f-paths">Paths</label>
+      <select id="f-paths" name="paths">
+        <option value="keep">Keep them (/about goes to new/about)</option>
+        <option value="home">Send everything to the home page</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field field--small">
+      <label for="f-code">Type</label>
+      <select id="f-code" name="code">
+        <option value="301">301 permanent</option>
+        <option value="302">302 temporary</option>
+      </select>
+    </div>
+    <div class="field" data-mode="list">
+      <label for="f-match">Matching</label>
+      <select id="f-match" name="match">
+        <option value="exact">Exact path only</option>
+        <option value="prefix">Path and everything under it</option>
+      </select>
+    </div>
+    <div class="field" data-mode="domain">
+      <label for="f-scheme">New site uses</label>
+      <select id="f-scheme" name="scheme"><option value="https">https://</option><option value="http">http://</option></select>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Generate rules</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>301 or 302?</h2>
+  <p>Use 301 when the move is permanent: browsers cache it and search engines transfer the old page's standing to the new one. Use 302 while testing or for a genuinely temporary move. A wrong 301 is hard to take back, because browsers that saw it may keep following it from their cache, so test with 302 and switch to 301 when you are sure. (307 and 308 are the equivalents that keep the request method, which matters for forms and APIs, not for page moves.)</p>
+  <h2>Chains and loops</h2>
+  <p>A chain is A to B, then B to C: visitors and crawlers make two trips instead of one, and Google follows only a limited number of hops. Point A straight at C. A loop (A to B to A) never ends and the browser shows "too many redirects". Both are flagged in the result when they appear inside your list.</p>
+  <h2>Where the rules go</h2>
+  <ul>
+    <li><strong>Nginx:</strong> inside the site's <code>server { }</code> block, then test with <code>nginx -t</code> and reload with <code>systemctl reload nginx</code>.</li>
+    <li><strong>Apache and LiteSpeed:</strong> at the top of <code>.htaccess</code>, above the WordPress block, or in the virtual host.</li>
+    <li><strong>_redirects:</strong> a plain text file in the published folder of a static site, on hosts that support the format (Netlify and others).</li>
+  </ul>
+</div>

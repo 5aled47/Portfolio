@@ -1,0 +1,2 @@
+/* Subnet Calculator: keep addresses on one line; the table scrolls inside itself on phones. */
+.tbl td.sn{word-break:normal;white-space:nowrap;}

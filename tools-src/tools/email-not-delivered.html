@@ -1,0 +1,22 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Read the bounce.</strong><span class="d">The SMTP code explains it: 5.1.1 unknown user, 5.2.2 mailbox full, 5.7.x policy or authentication, 4.x.x temporary.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>No bounce?</strong><span class="d">Ask the recipient to check spam, junk and quarantine.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>Check authentication.</strong><span class="d">SPF, DKIM and DMARC must pass for your domain: use the <a href="/tools/email-auth/">email authentication checker</a>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>Blocklisted?</strong><span class="d">If the bounce names a blocklist, look up the IP on that list and ask your host or provider to fix the cause.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>Sent from a website?</strong><span class="d">PHP <code>mail()</code> is usually unauthenticated; send through SMTP or a transactional provider.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">6</span><div><strong>Read the headers.</strong><span class="d">The <a href="/tools/email-headers/">email header analyzer</a> shows each hop and the receiver&rsquo;s verdicts.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Start with the evidence</h2>
+  <p>A bounce message is the most useful thing you can have: it is the receiving server explaining, in a standard code, why it refused the message. Without one, the message was either accepted and filtered (spam, quarantine), or it never left the sending side.</p>
+  <h3>Authentication is now required</h3>
+  <p>Large mailbox providers expect mail to pass SPF or DKIM, aligned with the From domain under DMARC. Mail sent by a website through the web server's own mail function usually passes neither, which is why contact forms and order emails are the most common "missing email" reports.</p>
+  <h3>What this guide can't check</h3>
+  <p>Blocklists and sender reputation can't be read from a browser. The bounce text, the blocklist's own lookup page, and your host or email provider are the sources for those.</p>
+</div>

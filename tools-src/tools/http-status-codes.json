@@ -1,0 +1,51 @@
+{
+  "title": "HTTP Status Code Explainer",
+  "short": "What each HTTP status code means on a hosting stack, the usual causes and where to look.",
+  "lead": "Look up an HTTP status code to see what it means, what usually causes it on a web hosting stack (CDN, web server, PHP, application) and where to look first.",
+  "runs": "browser",
+  "keywords": [
+    "http status",
+    "status code",
+    "500",
+    "502",
+    "503",
+    "504",
+    "403",
+    "404",
+    "301",
+    "520",
+    "521",
+    "522",
+    "524",
+    "525",
+    "526",
+    "cloudflare",
+    "bad gateway",
+    "gateway timeout",
+    "forbidden",
+    "499",
+    "444",
+    "429"
+  ],
+  "privacy": "A reference that runs in your browser. Nothing you type is sent anywhere or stored.",
+  "related": [
+    "redirect-rules",
+    "php-fpm-calculator",
+    "header-analyzer"
+  ],
+  "docs": [
+    {
+      "t": "RFC 9110: HTTP Semantics (status codes)",
+      "u": "https://www.rfc-editor.org/rfc/rfc9110#name-status-codes"
+    },
+    {
+      "t": "MDN: HTTP response status codes",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+    },
+    {
+      "t": "Cloudflare: 5xx errors",
+      "u": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/"
+    }
+  ],
+  "reserve": true
+}

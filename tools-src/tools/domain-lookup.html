@@ -1,0 +1,24 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-q">Domain name</label>
+      <input id="f-q" name="q" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="f-q-hint">
+      <span class="hint" id="f-q-hint">A domain or URL. Subdomains are trimmed to the registered domain (www.example.co.uk becomes example.co.uk).</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Look up</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Where this data comes from</h2>
+  <p>RDAP (Registration Data Access Protocol) is the structured, JSON replacement for WHOIS. IANA publishes a list of which RDAP server answers for each top-level domain. This tool reads that list, asks the right registry, and for registries that only hold basic data (such as .com and .net) also tries the registrar's own RDAP server.</p>
+  <p>Not every registry is on IANA's list yet. Several country-code registries (when this page was written, .me, .io, .de and .eu among them) only offer WHOIS, which a browser can't query directly. For those the tool says so and shows what live DNS can tell you.</p>
+  <h3>Status codes in short</h3>
+  <p>Codes starting with <code>client</code> are set by the registrar (often a lock you can switch off in your account). Codes starting with <code>server</code> are set by the registry. <code>clientHold</code> or <code>serverHold</code> takes the domain out of DNS, so the website and email stop working. <code>redemptionPeriod</code> and <code>pendingDelete</code> mean the domain expired and is on its way to being released.</p>
+  <h3>Personal details</h3>
+  <p>Since 2018 most registries and registrars redact the registrant's name and contact details from public lookups. Seeing "REDACTED" or no registrant at all is normal and not a sign of a problem.</p>
+</div>

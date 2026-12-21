@@ -1,0 +1,42 @@
+{
+  "title": "Is it DNS?",
+  "short": "Work out whether a site or email problem is really DNS, one question at a time.",
+  "lead": "A short guided diagnosis for the most common question in hosting support: is this problem DNS, or something else?",
+  "runs": "browser",
+  "keywords": [
+    "dns",
+    "is it dns",
+    "website down",
+    "nxdomain",
+    "servfail",
+    "propagation",
+    "nameservers",
+    "ttl",
+    "mx",
+    "wrong ip",
+    "troubleshooting"
+  ],
+  "privacy": "Runs entirely in your browser; nothing you choose is sent anywhere.",
+  "docs": [
+    {
+      "t": "Cloudflare: What is DNS?",
+      "u": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    },
+    {
+      "t": "Cloudflare: DNS record types",
+      "u": "https://www.cloudflare.com/learning/dns/dns-records/"
+    },
+    {
+      "t": "RFC 2308: Negative caching of DNS queries",
+      "u": "https://www.rfc-editor.org/rfc/rfc2308"
+    }
+  ],
+  "related": [
+    "dns-lookup",
+    "ttl-planner",
+    "http-status-codes"
+  ],
+  "scripts": [
+    "/assets/tools/guide.js"
+  ]
+}

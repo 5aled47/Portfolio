@@ -1,0 +1,14 @@
+{
+  "title": "File Permissions (chmod) Calculator",
+  "short": "Convert between numeric and symbolic permissions, with safe defaults for web files.",
+  "lead": "Convert file permissions between numbers (755) and letters (rwxr-xr-x), see who can do what, and check the safe defaults for web folders, files and config files.",
+  "runs": "browser",
+  "keywords": ["chmod", "permissions", "file permissions", "755", "644", "777", "rwxr-xr-x", "octal", "symbolic", "setuid", "setgid", "sticky bit", "wp-config.php", "wordpress", "linux"],
+  "privacy": "Everything is calculated in your browser. Nothing you type is sent anywhere or stored.",
+  "related": ["wp-config-generator", "php-fpm-calculator", "wp-cli-builder"],
+  "docs": [
+    { "t": "chmod(1) manual", "u": "https://man7.org/linux/man-pages/man1/chmod.1.html" },
+    { "t": "WordPress: Changing file permissions", "u": "https://developer.wordpress.org/advanced-administration/server/file-permissions/" },
+    { "t": "WordPress: Hardening WordPress", "u": "https://developer.wordpress.org/advanced-administration/security/hardening/" }
+  ]
+}

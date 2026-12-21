@@ -1,0 +1,47 @@
+{
+  "title": "Subnet Calculator",
+  "short": "Network, broadcast, usable range and host count for any IPv4 CIDR block.",
+  "lead": "Work out the network address, broadcast address, usable host range, netmask and wildcard mask for an IPv4 address in CIDR notation, and check whether an address falls inside it.",
+  "runs": "browser",
+  "keywords": [
+    "subnet",
+    "cidr",
+    "netmask",
+    "subnet mask",
+    "wildcard mask",
+    "broadcast",
+    "ip range",
+    "ipv4",
+    "ipv6",
+    "prefix",
+    "rfc 1918",
+    "private ip",
+    "cgnat",
+    "/24",
+    "/31"
+  ],
+  "privacy": "Runs entirely in your browser. Nothing you enter is sent anywhere.",
+  "docs": [
+    {
+      "t": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+      "u": "https://www.rfc-editor.org/rfc/rfc4632"
+    },
+    {
+      "t": "RFC 1918: Address allocation for private internets",
+      "u": "https://www.rfc-editor.org/rfc/rfc1918"
+    },
+    {
+      "t": "RFC 3021: Using 31-bit prefixes on point-to-point links",
+      "u": "https://www.rfc-editor.org/rfc/rfc3021"
+    },
+    {
+      "t": "RFC 6890: Special-purpose IP address registries",
+      "u": "https://www.rfc-editor.org/rfc/rfc6890"
+    }
+  ],
+  "related": [
+    "my-ip",
+    "dns-lookup",
+    "ttl-planner"
+  ]
+}

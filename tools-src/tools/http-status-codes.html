@@ -1,0 +1,38 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-code">Status code or words</label>
+      <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="502, timeout, forbidden..." aria-describedby="f-code-hint">
+      <span class="hint" id="f-code-hint">Type a code for its full explanation, or a word to search the list.</span>
+    </div>
+    <div class="field">
+      <label for="f-cat">Show</label>
+      <select id="f-cat" name="cat">
+        <option value="">All codes</option>
+        <option value="1">1xx Informational</option>
+        <option value="2">2xx Success</option>
+        <option value="3">3xx Redirects</option>
+        <option value="4">4xx Client errors</option>
+        <option value="5">5xx Server errors</option>
+        <option value="cf">Cloudflare 52x</option>
+        <option value="ns">Non-standard (nginx)</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Look up</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Who sent the error?</h2>
+  <p>On a modern hosting stack a request passes through several layers: a CDN or proxy (such as Cloudflare), the web server (Nginx, Apache, LiteSpeed), PHP (usually PHP-FPM) and the application with its database. Each layer can produce an error, and the same number can come from different places. The quickest way to narrow it down is to look at the error page itself (a Cloudflare page, a plain "nginx" page or a themed WordPress page) and at the response headers, such as <code>server</code> and <code>cf-ray</code>.</p>
+  <h2>The first logs to read</h2>
+  <ul>
+    <li>Web server error log: <code>/var/log/nginx/error.log</code> or <code>/var/log/apache2/error.log</code> (<code>/var/log/httpd/</code> on RHEL-style systems), or the host's log viewer.</li>
+    <li>PHP-FPM log, often <code>/var/log/php8.3-fpm.log</code> or under <code>/var/log/php-fpm/</code>.</li>
+    <li>WordPress: <code>wp-content/debug.log</code> once <code>WP_DEBUG_LOG</code> is on.</li>
+  </ul>
+</div>

@@ -1,0 +1,38 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-url">Page URL</label>
+      <input id="f-url" name="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/" required aria-describedby="f-url-hint">
+      <span class="hint" id="f-url-hint">A public page. https:// is added if you leave it out.</span>
+    </div>
+    <div class="field field--small">
+      <label for="f-strategy">Device</label>
+      <select id="f-strategy" name="strategy">
+        <option value="mobile">Mobile</option>
+        <option value="desktop">Desktop</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Run test</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Two kinds of results</h2>
+  <ul>
+    <li><strong>Real-user data (field data)</strong> comes from the Chrome User Experience Report: how the page actually performed for Chrome users over the last 28 days, at the 75th percentile. This is what Google uses for Core Web Vitals. Pages and sites with little traffic have none.</li>
+    <li><strong>Lighthouse (lab data)</strong> is a single test run by Google on a simulated device and network at the moment you click. It is repeatable and lists what to fix, but varies between runs and can differ from what real visitors see.</li>
+  </ul>
+  <h3>Core Web Vitals thresholds (75th percentile)</h3>
+  <ul>
+    <li><strong>Largest Contentful Paint (LCP):</strong> good at 2.5 s or less, poor above 4 s.</li>
+    <li><strong>Interaction to Next Paint (INP):</strong> good at 200 ms or less, poor above 500 ms.</li>
+    <li><strong>Cumulative Layout Shift (CLS):</strong> good at 0.1 or less, poor above 0.25.</li>
+  </ul>
+  <h3>When the hosting is the problem</h3>
+  <p>A slow "server response time" or Time to First Byte (TTFB) points at the server: no page cache, slow PHP or database, or a server far from visitors. Most other opportunities (image sizes, unused JavaScript, render-blocking CSS) are fixed in the site itself, not the hosting.</p>
+  <p>Google limits how many tests can run without an API key. If the tool says the limit is reached, run the same test on <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">pagespeed.web.dev<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+</div>

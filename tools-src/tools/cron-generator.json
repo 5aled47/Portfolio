@@ -1,0 +1,41 @@
+{
+  "title": "Cron Expression Generator",
+  "short": "Build a cron schedule, read it in plain English and see the next run times.",
+  "lead": "Build a cron schedule from plain choices or paste an expression to see what it means in plain English, with the next run times in your time zone and the mistakes that commonly catch people out.",
+  "runs": "browser",
+  "keywords": [
+    "cron",
+    "crontab",
+    "cron expression",
+    "cron job",
+    "schedule",
+    "every 5 minutes",
+    "wp-cron",
+    "scheduled task",
+    "cron syntax",
+    "timezone",
+    "@daily",
+    "@reboot"
+  ],
+  "privacy": "Everything is calculated in your browser, including the run times (with your browser's own time zone data). Nothing you type is sent anywhere.",
+  "related": [
+    "wp-cli-builder",
+    "timestamp-converter",
+    "php-fpm-calculator"
+  ],
+  "docs": [
+    {
+      "t": "crontab(5) manual: the expression format",
+      "u": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+    },
+    {
+      "t": "WordPress: Hooking WP-Cron into the system task scheduler",
+      "u": "https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/"
+    },
+    {
+      "t": "WP-CLI: wp cron event run",
+      "u": "https://developer.wordpress.org/cli/commands/cron/event/run/"
+    }
+  ],
+  "reserve": true
+}

@@ -1,0 +1,30 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="field">
+    <label for="f-h">Response headers</label>
+    <textarea id="f-h" name="h" rows="12" spellcheck="false" autocomplete="off" autocapitalize="off" data-noshare placeholder="HTTP/2 200&#10;content-type: text/html; charset=UTF-8&#10;strict-transport-security: max-age=31536000&#10;..." aria-describedby="f-h-hint"></textarea>
+    <span class="hint" id="f-h-hint">Run <code>curl -sIL --compressed https://example.com/</code> and paste everything it prints. Redirects are shown as a chain. Cookie values are never displayed, and nothing you paste goes into the share link.</span>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Analyse headers</button>
+    <button class="btn" type="button" id="f-sample">Load a sample</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Getting the headers</h2>
+  <ul>
+    <li><strong>Terminal (macOS, Linux, Windows 10 and later):</strong> <code>curl -sIL --compressed https://example.com/</code>. <code>-I</code> asks for headers only, <code>-L</code> follows redirects (each response is printed), <code>--compressed</code> asks for gzip or Brotli as a browser would, so compression shows up.</li>
+    <li><strong>Browser:</strong> open the developer tools (F12), go to Network, reload, click the first request (the page itself), and copy the Response Headers (Chrome and Firefox have a "Raw" toggle).</li>
+  </ul>
+  <p>Some servers answer a <code>HEAD</code> request (what <code>-I</code> sends) differently from a normal page load. If something looks missing, compare with <code>curl -s -D - -o /dev/null https://example.com/</code>, which makes a normal GET request and prints only the headers.</p>
+  <h2>What is checked</h2>
+  <ul>
+    <li><strong>Security:</strong> Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, frame protection (X-Frame-Options or frame-ancestors), Referrer-Policy and Permissions-Policy. The grade counts these six.</li>
+    <li><strong>Cookies:</strong> the Secure, HttpOnly and SameSite flags on each Set-Cookie.</li>
+    <li><strong>Information leaks:</strong> software versions in Server and X-Powered-By.</li>
+    <li><strong>Caching and delivery:</strong> Cache-Control, Expires, ETag, Last-Modified, Age, CDN cache status headers and compression.</li>
+  </ul>
+  <p>To build a fixed set of headers, use the <a href="/tools/security-headers/">Security Headers Generator</a>.</p>
+</div>

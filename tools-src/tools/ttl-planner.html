@@ -1,0 +1,54 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset>
+    <legend>What are you changing?</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="radio" name="kind" value="web" checked> Website (A, AAAA, CNAME)</label>
+      <label class="opt"><input type="radio" name="kind" value="mx"> Email (MX)</label>
+      <label class="opt"><input type="radio" name="kind" value="ns"> Name servers (DNS provider)</label>
+      <label class="opt"><input type="radio" name="kind" value="other"> Other record</label>
+    </div>
+  </fieldset>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-dom">Domain or record name (optional)</label>
+      <input id="f-dom" name="dom" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-describedby="f-dom-hint">
+      <span class="hint" id="f-dom-hint">Needed only for the lookup button, which reads the current TTL and the negative-caching time from public DNS.</span>
+    </div>
+    <div class="field field--small">
+      <label for="f-rtype">Record type</label>
+      <select id="f-rtype" name="rtype">
+        <option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option><option>NS</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field field--small">
+      <label for="f-ttl">Current TTL (seconds)</label>
+      <input id="f-ttl" name="ttl" type="number" min="0" max="2147483647" inputmode="numeric" placeholder="3600" required>
+    </div>
+    <div class="field">
+      <label for="f-when">Planned change (your local time)</label>
+      <input id="f-when" name="when" type="datetime-local">
+    </div>
+    <div class="field">
+      <label for="f-desc">New value (optional)</label>
+      <input id="f-desc" name="desc" type="text" autocomplete="off" placeholder="New server 203.0.113.20">
+    </div>
+  </div>
+  <input type="hidden" name="neg" id="f-neg">
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Plan the change</button>
+    <button class="btn" type="button" id="f-lookup">Look up current TTL</button>
+    <p class="err" role="alert"></p>
+  </div>
+  <p class="hint" id="f-lookup-st" role="status" aria-live="polite"></p>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Why lower the TTL first</h2>
+  <p>Every DNS answer carries a TTL (time to live): how many seconds resolvers may keep it before asking again. If a record has a TTL of 86400 (one day), some visitors will keep reaching the old server for up to a day after you change it. Lowering the TTL to 300 seconds well before the change means that, when you do switch, caches clear within five minutes.</p>
+  <p>The catch: the lower TTL only takes effect once the old, long TTL has run out of every cache. So you lower it at least one old TTL before the change, then wait.</p>
+  <h3>Things a TTL can't fix</h3>
+  <p>Name server changes are also cached at the parent zone (.com, .org, and so on), with a TTL set by the registry that you can't lower. Some resolvers and browsers also impose their own minimum cache times. Plan for the old setup to keep getting some traffic for a day or two whatever you do.</p>
+</div>

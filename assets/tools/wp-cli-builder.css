@@ -1,0 +1,4 @@
+/* WP-CLI Command Builder: fields for other tasks are hidden (the shared .field/.checks-inline display rules would override [hidden]) */
+.tool--wp-cli-builder .tform [hidden]{display:none !important;}
+/* spacing between a checkbox row and the neighbouring field row */
+.tool--wp-cli-builder .checks-inline + .tform__row,.tool--wp-cli-builder .tform__row + .checks-inline,.tool--wp-cli-builder .tform__row + .hint{margin-top:12px;}

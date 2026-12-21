@@ -1,0 +1,41 @@
+<p class="note" id="ts-now-box">Current Unix time: <strong class="mono" id="ts-now">&#8211;</strong> <span id="ts-now-ms" class="mono"></span> <button class="btn" type="button" id="ts-use">Use now</button></p>
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-ts">Unix timestamp</label>
+      <input id="f-ts" name="ts" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="1700000000" aria-describedby="f-ts-hint">
+      <span class="hint" id="f-ts-hint">Seconds, milliseconds, microseconds or nanoseconds, detected by length.</span>
+    </div>
+    <div class="field field--small">
+      <label for="f-unit">Unit</label>
+      <select id="f-unit" name="unit">
+        <option value="auto">Detect</option><option value="s">Seconds</option><option value="ms">Milliseconds</option><option value="us">Microseconds</option><option value="ns">Nanoseconds</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-dt">Or a date and time</label>
+      <input id="f-dt" name="dt" type="datetime-local" step="1">
+    </div>
+    <div class="field">
+      <label for="f-tz">Time zone</label>
+      <select id="f-tz" name="tz"></select>
+    </div>
+  </div>
+  <input type="hidden" name="from" id="f-from" value="ts">
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Convert</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>What a Unix timestamp is</h2>
+  <p>A Unix timestamp counts the seconds since 1 January 1970 at 00:00:00 UTC (the "epoch"), ignoring leap seconds. It is the same number everywhere in the world, which is why logs, databases and APIs use it. JavaScript and many APIs use milliseconds instead (13 digits today rather than 10).</p>
+  <h3>The year 2038 problem</h3>
+  <p>Systems that store the timestamp as a signed 32-bit integer can count only up to 2,147,483,647, which is 19 January 2038 at 03:14:07 UTC. One second later the value wraps to a negative number (December 1901). Modern 64-bit systems are not affected, but old embedded devices, file formats and database columns (MySQL's TIMESTAMP type, for example, stops at that same moment) can be.</p>
+  <h3>Formats shown</h3>
+  <p>ISO 8601 / RFC 3339 (<code>2025-01-31T12:00:00.000Z</code>) is the unambiguous format for APIs and logs. The RFC 7231 HTTP date (<code>Fri, 31 Jan 2025 12:00:00 GMT</code>) is what HTTP headers such as Expires and Last-Modified use.</p>
+</div>

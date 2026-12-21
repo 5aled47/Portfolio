@@ -1,0 +1,48 @@
+{
+  "title": "Email Header Analyzer",
+  "short": "Paste a message's headers to see every hop, the delays between them and the SPF, DKIM and DMARC results.",
+  "lead": "Paste the full headers of an email to see the path it took, how long each hop held it, and how SPF, DKIM and DMARC were evaluated. The headers never leave your browser.",
+  "runs": "browser",
+  "noShare": true,
+  "keywords": [
+    "email headers",
+    "header analyzer",
+    "message headers",
+    "received",
+    "authentication-results",
+    "spf",
+    "dkim",
+    "dmarc",
+    "arc",
+    "email delay",
+    "trace email",
+    "show original",
+    "spam score",
+    "x-spam-status"
+  ],
+  "privacy": "Runs entirely in your browser. The headers you paste are never sent anywhere and are not put in the page address, so a copied link does not include them; use Copy results to share the findings.",
+  "docs": [
+    {
+      "t": "RFC 5322: Internet Message Format",
+      "u": "https://www.rfc-editor.org/rfc/rfc5322"
+    },
+    {
+      "t": "RFC 8601: Authentication-Results header",
+      "u": "https://www.rfc-editor.org/rfc/rfc8601"
+    },
+    {
+      "t": "RFC 8617: Authenticated Received Chain (ARC)",
+      "u": "https://www.rfc-editor.org/rfc/rfc8617"
+    },
+    {
+      "t": "Gmail Help: Trace an email with its full headers",
+      "u": "https://support.google.com/mail/answer/29436"
+    }
+  ],
+  "related": [
+    "email-auth",
+    "spf-builder",
+    "dmarc-generator"
+  ],
+  "shareNote": "The headers are never put in the page address, so a copied link opens an empty analyser. Use Copy results or Print to share what it found."
+}

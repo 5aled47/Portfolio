@@ -1,0 +1,45 @@
+{
+  "title": "Base64 and URL Encoder",
+  "short": "Encode and decode Base64, Base64URL and URL (percent) encoding.",
+  "lead": "Encode and decode Base64, Base64URL and URL percent-encoding, with UTF-8 handled correctly. Nothing leaves your browser.",
+  "runs": "browser",
+  "keywords": [
+    "base64",
+    "base64url",
+    "decode",
+    "encode",
+    "url encode",
+    "percent encoding",
+    "urlencode",
+    "urldecode",
+    "utf-8",
+    "hex",
+    "btoa",
+    "atob"
+  ],
+  "privacy": "Runs entirely in your browser. The text you paste is never sent anywhere and is not put in the page address.",
+  "docs": [
+    {
+      "t": "RFC 4648: Base16, Base32 and Base64 encodings",
+      "u": "https://www.rfc-editor.org/rfc/rfc4648"
+    },
+    {
+      "t": "RFC 3986: URI generic syntax (percent-encoding)",
+      "u": "https://www.rfc-editor.org/rfc/rfc3986"
+    },
+    {
+      "t": "MDN: encodeURIComponent()",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent"
+    },
+    {
+      "t": "MDN: Base64",
+      "u": "https://developer.mozilla.org/en-US/docs/Glossary/Base64"
+    }
+  ],
+  "noShare": true,
+  "related": [
+    "jwt-decoder",
+    "timestamp-converter",
+    "password-generator"
+  ]
+}

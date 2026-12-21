@@ -1,0 +1,84 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-d">Domain</label>
+      <input id="f-d" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-describedby="f-d-hint">
+      <span class="hint" id="f-d-hint">The domain in your From addresses.</span>
+    </div>
+    <div class="field">
+      <label for="f-p">Policy (p)</label>
+      <select id="f-p" name="p">
+        <option value="none">none: monitor only</option>
+        <option value="quarantine">quarantine: send to spam</option>
+        <option value="reject">reject: refuse the message</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-sp">Subdomain policy (sp)</label>
+      <select id="f-sp" name="sp">
+        <option value="">Same as the domain</option>
+        <option value="none">none</option>
+        <option value="quarantine">quarantine</option>
+        <option value="reject">reject</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-pct">Percentage (pct)</label>
+      <input id="f-pct" name="pct" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="100" aria-describedby="f-pct-hint">
+      <span class="hint" id="f-pct-hint">Share of failing mail the policy applies to. Empty means 100.</span>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-rua">Aggregate report addresses (rua)</label>
+      <input id="f-rua" name="rua" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="dmarc-reports@example.com" aria-describedby="f-rua-hint">
+      <span class="hint" id="f-rua-hint">Daily XML summaries. Comma-separated. Strongly recommended.</span>
+    </div>
+    <div class="field">
+      <label for="f-ruf">Failure report addresses (ruf)</label>
+      <input id="f-ruf" name="ruf" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="optional" aria-describedby="f-ruf-hint">
+      <span class="hint" id="f-ruf-hint">Per-message reports. Few providers send them.</span>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-adkim">DKIM alignment (adkim)</label>
+      <select id="f-adkim" name="adkim"><option value="r">relaxed (default)</option><option value="s">strict</option></select>
+    </div>
+    <div class="field">
+      <label for="f-aspf">SPF alignment (aspf)</label>
+      <select id="f-aspf" name="aspf"><option value="r">relaxed (default)</option><option value="s">strict</option></select>
+    </div>
+  </div>
+  <fieldset>
+    <legend>Failure report options (fo), used only with ruf</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="fo" value="0"> <span>0: SPF and DKIM both fail (default)</span></label>
+      <label class="opt"><input type="checkbox" name="fo" value="1"> <span>1: either one fails</span></label>
+      <label class="opt"><input type="checkbox" name="fo" value="d"> <span>d: DKIM fails</span></label>
+      <label class="opt"><input type="checkbox" name="fo" value="s"> <span>s: SPF fails</span></label>
+    </div>
+  </fieldset>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Build record</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Rolling out DMARC safely</h2>
+  <ol>
+    <li><strong>Monitor:</strong> publish <code>p=none</code> with a <code>rua</code> address. Nothing changes for delivery; you start receiving daily reports listing every server that sent mail as your domain.</li>
+    <li><strong>Fix your senders:</strong> for each legitimate service in the reports, make sure DKIM signs with your domain, or that SPF passes for a Return-Path on your domain. Both must "align" with the From domain.</li>
+    <li><strong>Quarantine:</strong> once your real mail passes, move to <code>p=quarantine</code>. You can start with <code>pct=25</code> and raise it, watching the reports.</li>
+    <li><strong>Reject:</strong> when quarantine has run cleanly for a while, set <code>p=reject</code>. Spoofed mail is then refused outright.</li>
+  </ol>
+  <p>How long each step takes depends on how many services send for you. A domain with one mailbox provider can move in weeks; one with many marketing and billing tools often takes months.</p>
+  <h3>Alignment</h3>
+  <p>DMARC passes when SPF or DKIM passes <em>and</em> its domain matches the From domain. Relaxed alignment (the default) accepts a subdomain, so a DKIM signature by <code>mail.example.com</code> aligns with <code>example.com</code>. Strict requires an exact match. Keep relaxed unless you have a reason not to.</p>
+  <h3>Reports sent to another domain</h3>
+  <p>If the <code>rua</code> or <code>ruf</code> address is on a different domain (a reporting service, for example), that domain must publish a TXT record at <code>&lt;your-domain&gt;._report._dmarc.&lt;their-domain&gt;</code> containing <code>v=DMARC1</code>, or receivers won't send the reports. Reporting services usually publish it for you.</p>
+</div>

@@ -1,0 +1,9 @@
+.ipmap svg{aspect-ratio:2/1;}
+.ipmap .sea{fill:#0c0e13;}
+.ipmap .land path{fill:#1f2330;stroke:#0c0e13;}
+.ipmap .land path.on{fill:rgba(91,132,255,.42);}
+.ipmap .dot{fill:var(--pop);stroke:#fff;stroke-width:.4;}
+.ipmap .halo{fill:rgba(91,132,255,.2);stroke:rgba(91,132,255,.6);stroke-width:.3;}
+.ipmap figcaption{padding:10px 14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);}
+.ipv{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px;}
+.ipv .big{font-family:var(--mono);font-size:clamp(24px,4vw,40px);font-weight:700;letter-spacing:-.01em;color:var(--ink);}

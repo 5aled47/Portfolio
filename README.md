@@ -29,7 +29,9 @@ Live site: https://khaledbarbar.me/
 ├── blog-src/                           # blog source: posts.json (metadata) + posts/<slug>.html (bodies)
 ├── scripts/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
 ├── BLOG-PUBLISHING.md                  # how to publish an article
-├── tools/index.html                    # Tools hub (tools coming; noindex until the first one ships)
+├── tools/                              # GENERATED Hosting Toolkit: dashboard, sections, one folder per tool
+├── tools-src/                          # toolkit source: sections.json + tools/<id>.json and <id>.html
+├── scripts/build-tools.mjs             # toolkit generator: `npm run tools`
 ├── 404.html                            # branded not-found page (Bolt the robot), served by _redirects
 ├── _redirects                          # Sevalla rules: 404 for missing URLs and the blog sources
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/

@@ -1,0 +1,59 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--small">
+      <label for="f-mode">Numeric</label>
+      <input id="f-mode" name="mode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="644" maxlength="5" aria-describedby="f-mode-hint">
+    </div>
+    <div class="field">
+      <label for="f-sym">Symbolic</label>
+      <input id="f-sym" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="rw-r--r--" maxlength="10" aria-describedby="f-mode-hint">
+    </div>
+    <div class="field">
+      <label for="f-kind">Applies to</label>
+      <select id="f-kind" name="kind"><option value="file">A file</option><option value="dir">A folder</option></select>
+    </div>
+  </div>
+  <span class="hint" id="f-mode-hint">Type 755, 0644 or 2775, or letters like rwxr-xr-x. The boxes below follow along, and work the other way too.</span>
+  <fieldset class="chm">
+    <legend>Permissions</legend>
+    <div class="chm__grid" role="group" aria-label="Permission bits">
+      <span></span><span class="chm__h" aria-hidden="true">Read</span><span class="chm__h" aria-hidden="true">Write</span><span class="chm__h" aria-hidden="true">Execute</span>
+      <span class="chm__who">Owner</span>
+      <label class="opt"><input type="checkbox" data-bit="256"><span class="sr-only">Owner read</span><span aria-hidden="true">r</span></label>
+      <label class="opt"><input type="checkbox" data-bit="128"><span class="sr-only">Owner write</span><span aria-hidden="true">w</span></label>
+      <label class="opt"><input type="checkbox" data-bit="64"><span class="sr-only">Owner execute</span><span aria-hidden="true">x</span></label>
+      <span class="chm__who">Group</span>
+      <label class="opt"><input type="checkbox" data-bit="32"><span class="sr-only">Group read</span><span aria-hidden="true">r</span></label>
+      <label class="opt"><input type="checkbox" data-bit="16"><span class="sr-only">Group write</span><span aria-hidden="true">w</span></label>
+      <label class="opt"><input type="checkbox" data-bit="8"><span class="sr-only">Group execute</span><span aria-hidden="true">x</span></label>
+      <span class="chm__who">Others</span>
+      <label class="opt"><input type="checkbox" data-bit="4"><span class="sr-only">Others read</span><span aria-hidden="true">r</span></label>
+      <label class="opt"><input type="checkbox" data-bit="2"><span class="sr-only">Others write</span><span aria-hidden="true">w</span></label>
+      <label class="opt"><input type="checkbox" data-bit="1"><span class="sr-only">Others execute</span><span aria-hidden="true">x</span></label>
+    </div>
+    <div class="checks-inline chm__sp">
+      <label class="opt"><input type="checkbox" data-bit="2048"> setuid</label>
+      <label class="opt"><input type="checkbox" data-bit="1024"> setgid</label>
+      <label class="opt"><input type="checkbox" data-bit="512"> sticky</label>
+    </div>
+  </fieldset>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Explain</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>How the numbers work</h2>
+  <p>Each digit is one group of people: the file's owner, its group, then everyone else. Read is 4, write is 2 and execute is 1, added together: 7 is rwx, 6 is rw-, 5 is r-x, 4 is r--. So 755 is rwxr-xr-x and 644 is rw-r--r--. An optional leading digit holds the special bits: setuid (4), setgid (2) and sticky (1), as in 2775.</p>
+  <p>On a folder, "execute" means being allowed to enter it and reach the files inside, which is why folders need x where files usually don't.</p>
+  <h2>Typical permissions for a WordPress site</h2>
+  <p>WordPress's own guidance is folders 755 and files 644, with every file owned by the account the site runs as. The web server should be able to write only where it needs to, mainly <code>wp-content/uploads</code>. For <code>wp-config.php</code>, which holds the database password, WordPress's hardening page suggests 440 or 400 so that other users on the server cannot read it. Which value works depends on how PHP runs:</p>
+  <ul>
+    <li>PHP runs as the file owner (PHP-FPM pool or suEXEC with the site's own user, common on shared and managed hosting): <strong>600</strong> or <strong>400</strong> works.</li>
+    <li>PHP runs as a different user that is in the file's group (for example www-data in the site's group): <strong>640</strong> or <strong>440</strong>.</li>
+    <li>If the site shows "Error establishing a database connection" or a blank page right after a change, PHP can no longer read the file: go back to 640 or 644 and check the ownership.</li>
+  </ul>
+  <p>777 and 666 are never the fix for a permissions error. They let every account and process on the server change the files. Fix the owner instead, with <code>chown</code>.</p>
+</div>

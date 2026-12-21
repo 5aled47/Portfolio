@@ -1,0 +1,10 @@
+/* HTTP Status Code Explainer: compact list of matching codes */
+.hsc-list{list-style:none;display:grid;gap:8px;margin-top:14px;padding:0 !important;}
+.hsc-list li{margin:0 !important;}
+.hsc-list li::marker{content:none;}
+.hsc-list a{display:flex;gap:12px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:#0f1117;text-decoration:none;color:#d0d4dc;}
+.hsc-list a:hover,.hsc-list a:focus-visible{border-color:var(--pop);color:var(--ink);}
+.hsc-list b{font-family:var(--mono);font-size:15px;color:var(--ink);flex:none;min-width:3.2ch;}
+.hsc-list .t{display:block;font-weight:600;color:var(--ink);}
+.hsc-list .s{display:block;font-size:14px;color:#c3c7d0;margin-top:2px;}
+.hsc-list .tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--warn);margin-left:6px;}

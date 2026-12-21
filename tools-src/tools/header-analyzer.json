@@ -1,0 +1,16 @@
+{
+  "title": "HTTP Header Analyzer",
+  "short": "Paste the response headers of a page to check security and caching headers, cookies and redirects.",
+  "lead": "Paste the response headers of a page (from curl -I or your browser's developer tools) to check its security headers, caching rules, cookies and redirects, with fixes for anything missing.",
+  "runs": "browser",
+  "noShare": true,
+  "keywords": ["http headers", "response headers", "security headers", "curl -I", "hsts", "csp", "x-frame-options", "set-cookie", "samesite", "httponly", "cache-control", "cf-cache-status", "x-cache", "redirect chain", "server header"],
+  "privacy": "Analysed entirely in your browser: the headers you paste are not sent anywhere and are never put in the share link. Cookie values are not shown in the report.",
+  "related": ["security-headers", "cache-control", "redirect-rules"],
+  "docs": [
+    { "t": "MDN: HTTP headers reference", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" },
+    { "t": "MDN: Set-Cookie", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" },
+    { "t": "MDN: Content Security Policy (CSP)", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" },
+    { "t": "RFC 9111: HTTP caching", "u": "https://www.rfc-editor.org/rfc/rfc9111" }
+  ]
+}

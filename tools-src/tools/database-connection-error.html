@@ -1,0 +1,20 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Read the exact message.</strong><span class="d">If <code>/wp-admin/</code> says tables are unavailable, the database needs repair: <code>wp db repair</code> or <code>WP_ALLOW_REPAIR</code>.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>Is the database server up?</strong><span class="d">If every site and phpMyAdmin fail, it is the server, not this site.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>Do the credentials work?</strong><span class="d">Compare <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code> and <code>DB_HOST</code> in <code>wp-config.php</code> with the hosting panel, and test them.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>Is DB_HOST right?</strong><span class="d"><code>localhost</code> uses a socket, <code>127.0.0.1</code> uses TCP; managed hosts often use a separate host name.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>Does it come and go?</strong><span class="d">"Too many connections" or intermittent errors point to an overloaded or memory-starved server.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>What the error means</h2>
+  <p>WordPress shows "Error establishing a database connection" whenever its first connection to MySQL or MariaDB fails, whatever the reason. The message hides the real cause, which could be a wrong password, a database server that is down, or one that is too busy to accept another connection.</p>
+  <p>The quickest way to the cause is to connect with the same settings yourself: the database server's own error message ("Access denied", "Unknown database", "Can't connect") tells you which part is wrong.</p>
+  <h3>After a migration</h3>
+  <p>This error is most common right after moving a site. The database user, its password and the database host usually differ on the new server, so <code>wp-config.php</code> needs updating.</p>
+</div>

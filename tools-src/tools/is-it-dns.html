@@ -1,0 +1,21 @@
+<div class="guide" id="guide">
+  <h2 class="guide__q">The checks, in order</h2>
+  <div class="guide__help"><p>With JavaScript on, this guide asks one question at a time. Without it, work through these checks:</p></div>
+  <ol class="ck">
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">1</span><div><strong>Who is affected?</strong><span class="d">If it fails everywhere, check DNS. If only some networks fail, suspect caching after a change, a hosts file or a firewall block.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">2</span><div><strong>Does the name resolve?</strong><span class="d">Use the <a href="/tools/dns-lookup/">DNS lookup</a>. NXDOMAIN or SERVFAIL is a DNS problem: expiry, wrong nameservers or broken DNSSEC.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">3</span><div><strong>Did DNS change recently?</strong><span class="d">Old answers stay cached until their TTL expires; nameserver changes can take two days.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">4</span><div><strong>Is it the right IP?</strong><span class="d">If not, check that you edited the zone at the provider the nameservers point to.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">5</span><div><strong>Right IP but still broken?</strong><span class="d">It is not DNS: look at the HTTP status code, the server, the CDN or the certificate.</span></div></li>
+    <li class="ck--info"><span class="ck__i" aria-hidden="true">6</span><div><strong>Only email?</strong><span class="d">Check the MX records, then SPF, DKIM and DMARC.</span></div></li>
+  </ol>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Why "is it DNS?" comes first</h2>
+  <p>DNS is the first step of every visit and every email: if the name doesn't resolve, or resolves to the wrong place, nothing after it matters. It is also easy to rule out in a minute, which is why support engineers check it before anything else.</p>
+  <p>Equally, a lot of problems that look like DNS are not. Once a name resolves to the right address, an error page, a timeout or a certificate warning comes from the server, the CDN or the network path, and changing DNS records won't help.</p>
+  <h3>Caching is not "propagation"</h3>
+  <p>DNS changes are not pushed out to the world. Each resolver keeps the answer it fetched for as long as its TTL says, then asks again. That's why lowering the TTL a day before a planned change makes the switch fast.</p>
+</div>

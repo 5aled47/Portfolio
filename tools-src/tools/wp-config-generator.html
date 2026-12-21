@@ -1,0 +1,123 @@
+<form class="tform" id="tool-form" novalidate>
+  <fieldset>
+    <legend>Database</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-dbname">Database name</label>
+        <input id="f-dbname" name="dbname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="wordpress">
+      </div>
+      <div class="field">
+        <label for="f-dbuser">Database user</label>
+        <input id="f-dbuser" name="dbuser" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="wp_user">
+      </div>
+    </div>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-dbpass">Database password</label>
+        <input id="f-dbpass" name="dbpass" type="password" autocomplete="new-password" spellcheck="false" data-noshare aria-describedby="f-dbpass-hint">
+        <span class="hint" id="f-dbpass-hint">Never included in shared links. Use the same password you set for the database user.</span>
+        <span class="wpc-btns"><button type="button" class="btn wpc-inline" id="wpc-genpass">Generate a password</button><button type="button" class="btn wpc-inline" id="wpc-showpass" aria-pressed="false">Show</button></span>
+      </div>
+      <div class="field">
+        <label for="f-dbhost">Database host</label>
+        <input id="f-dbhost" name="dbhost" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="localhost" aria-describedby="f-dbhost-hint">
+        <span class="hint" id="f-dbhost-hint">Usually localhost. Can include a port (db.example.com:3307) or a socket (localhost:/run/mysqld/mysqld.sock).</span>
+      </div>
+    </div>
+    <div class="tform__row">
+      <div class="field field--small">
+        <label for="f-charset">Charset</label>
+        <select id="f-charset" name="charset"><option>utf8mb4</option><option>utf8</option></select>
+      </div>
+      <div class="field">
+        <label for="f-prefix">Table prefix</label>
+        <input id="f-prefix" name="prefix" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="f-prefix-hint">
+        <span class="hint" id="f-prefix-hint">Letters, numbers and underscores. For an existing site, use the prefix its tables already have.</span>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Debugging and environment</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-debug">Debug mode</label>
+        <select id="f-debug" name="debug">
+          <option value="off">Off (production)</option>
+          <option value="log">On, log to file only</option>
+          <option value="display">On, show errors on screen</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-env">WP_ENVIRONMENT_TYPE</label>
+        <select id="f-env" name="env">
+          <option value="">Not set (production)</option>
+          <option>production</option><option>staging</option><option>development</option><option>local</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Hardening and limits</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="noedit" value="1" checked> DISALLOW_FILE_EDIT</label>
+      <label class="opt"><input type="checkbox" name="sslad" value="1"> FORCE_SSL_ADMIN</label>
+      <label class="opt"><input type="checkbox" name="proxy" value="1"> Behind a proxy or CDN that handles HTTPS</label>
+      <label class="opt"><input type="checkbox" name="noupd" value="1"> AUTOMATIC_UPDATER_DISABLED</label>
+    </div>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-rev">WP_POST_REVISIONS</label>
+        <select id="f-rev" name="rev">
+          <option value="">Not set (keep all)</option>
+          <option value="false">false (no revisions)</option>
+          <option>3</option><option>5</option><option>10</option><option>20</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-mem">WP_MEMORY_LIMIT</label>
+        <select id="f-mem" name="mem">
+          <option value="">Not set (WordPress default)</option>
+          <option>128M</option><option>256M</option><option>512M</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-core">WP_AUTO_UPDATE_CORE</label>
+        <select id="f-core" name="core">
+          <option value="">Not set (minor updates)</option>
+          <option value="minor">minor</option>
+          <option value="true">true (all versions)</option>
+          <option value="false">false (none)</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Site address (optional)</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-home">WP_HOME</label>
+        <input id="f-home" name="home" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com">
+      </div>
+      <div class="field">
+        <label for="f-siteurl">WP_SITEURL</label>
+        <input id="f-siteurl" name="siteurl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com">
+      </div>
+    </div>
+    <p class="hint">Setting these overrides the Site Address and WordPress Address in Settings, General. Leave them empty unless you need that.</p>
+  </fieldset>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Generate</button>
+    <button class="btn" type="button" id="wpc-newkeys">New keys</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Using the file</h2>
+  <p>Save the output as <code>wp-config.php</code> in the WordPress root folder (the one with <code>wp-settings.php</code>), or one folder above it, which WordPress also checks. Upload it as plain text without a byte-order mark: anything printed before <code>&lt;?php</code> causes "headers already sent" errors.</p>
+  <h2>The security keys</h2>
+  <p>The eight keys and salts sign the login cookies. They are generated here with your browser's cryptographic random number generator, 64 characters each, the same length and character set the WordPress.org secret key service uses (minus the quote and backslash). They are never put in the page address, so a shared link gives the other person their own fresh keys. Changing the keys on a live site logs every user out, which is a useful step after a compromise.</p>
+  <h2>Debug settings</h2>
+  <p>"Log to file only" sets <code>WP_DEBUG_LOG</code>, which writes to <code>wp-content/debug.log</code>. That file can be downloaded by anyone who guesses the address unless the server blocks it, so turn logging off again when you are done, or give <code>WP_DEBUG_LOG</code> a path outside the web root (supported since WordPress 5.1).</p>
+</div>

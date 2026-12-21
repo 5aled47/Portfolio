@@ -9,5 +9,51 @@
   <url><loc>https://khaledbarbar.me/projects/criterion.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://khaledbarbar.me/contact.html</loc><lastmod>2026-12-15</lastmod></url>
   <!-- Blog URLs below are written by scripts/build-blog.mjs (published articles only). -->
+  <!-- Toolkit URLs below are written by scripts/build-tools.mjs. -->
+  <!-- tools:start -->
+  <url><loc>https://khaledbarbar.me/tools/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/dns/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/email/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/security/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/performance/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/wordpress/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/server/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/utilities/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/dns-lookup/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/domain-lookup/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/subnet-calculator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/ttl-planner/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/email-auth/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/spf-builder/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/dmarc-generator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/email-headers/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/imapsync-builder/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/certificate-search/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/certificate-decoder/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/security-headers/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/header-analyzer/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/pagespeed/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/cache-control/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/wp-config-generator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/wp-htaccess/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/wp-cli-builder/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/cron-generator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/redirect-rules/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/php-fpm-calculator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/chmod-calculator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/http-status-codes/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/is-it-dns/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/wordpress-white-screen/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/database-connection-error/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/too-many-redirects/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/ssl-errors/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/guides/email-not-delivered/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/my-ip/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/base64/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/jwt-decoder/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/timestamp-converter/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/password-generator/</loc></url>
+  <!-- tools:end -->
   <!-- blog:start --><!-- blog:end -->
 </urlset>

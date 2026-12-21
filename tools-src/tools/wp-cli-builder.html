@@ -1,0 +1,97 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-task">What do you need to do?</label>
+      <select id="f-task" name="task">
+        <optgroup label="URLs">
+          <option value="domain">Change the domain (search-replace)</option>
+          <option value="https">Switch URLs from http:// to https://</option>
+        </optgroup>
+        <optgroup label="Users">
+          <option value="reset">Reset a user's password</option>
+          <option value="admin">Create an administrator</option>
+        </optgroup>
+        <optgroup label="Recovery">
+          <option value="plugins-all">Deactivate all plugins</option>
+          <option value="plugin-one">Deactivate one plugin</option>
+          <option value="theme">Switch to a default theme</option>
+          <option value="flush">Flush caches, rewrite rules and transients</option>
+          <option value="cron">Check and run cron events</option>
+          <option value="verify">Verify core and plugin files (checksums)</option>
+        </optgroup>
+        <optgroup label="Database and updates">
+          <option value="export">Export the database</option>
+          <option value="import">Import a database file</option>
+          <option value="dbmaint">Check, optimise or repair tables</option>
+          <option value="update">Update core, plugins and themes</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field" data-show="domain https">
+      <label for="f-old">Old URL</label>
+      <input id="f-old" name="old" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://old-domain.com">
+    </div>
+    <div class="field" data-show="domain">
+      <label for="f-new">New URL</label>
+      <input id="f-new" name="new" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://new-domain.com">
+    </div>
+    <div class="field" data-show="reset admin">
+      <label for="f-user">Username, email or user ID</label>
+      <input id="f-user" name="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="admin">
+    </div>
+    <div class="field" data-show="admin">
+      <label for="f-email">Email for the new user</label>
+      <input id="f-email" name="email" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
+    </div>
+    <div class="field" data-show="plugin-one">
+      <label for="f-plugin">Plugin slug (folder name)</label>
+      <input id="f-plugin" name="plugin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="woocommerce">
+    </div>
+    <div class="field" data-show="theme">
+      <label for="f-theme">Default theme</label>
+      <select id="f-theme" name="theme"><option>twentytwentyfive</option><option>twentytwentyfour</option><option>twentytwentythree</option></select>
+    </div>
+    <div class="field" data-show="export import">
+      <label for="f-file">SQL file name</label>
+      <input id="f-file" name="file" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="backup.sql">
+    </div>
+  </div>
+  <div class="checks-inline" data-show="domain https">
+    <label class="opt"><input type="checkbox" name="allprefix" value="1"> Include every table with the prefix (--all-tables-with-prefix)</label>
+    <label class="opt"><input type="checkbox" name="network" value="1"> Multisite: whole network (--network)</label>
+  </div>
+  <fieldset>
+    <legend>Where WP-CLI runs</legend>
+    <div class="tform__row">
+      <div class="field">
+        <label for="f-path">WordPress path (--path)</label>
+        <input id="f-path" name="path" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="/var/www/example.com/public" aria-describedby="f-path-hint">
+        <span class="hint" id="f-path-hint">Leave empty if you run the commands from the WordPress folder.</span>
+      </div>
+      <div class="field">
+        <label for="f-url">Site URL (--url, multisite)</label>
+        <input id="f-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://site2.example.com">
+      </div>
+    </div>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="root" value="1"> Running as root (--allow-root)</label>
+      <label class="opt"><input type="checkbox" name="broken" value="1"> Site has a fatal error (--skip-plugins --skip-themes)</label>
+    </div>
+  </fieldset>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Build commands</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>Before you run anything</h2>
+  <p>WP-CLI changes the live database directly, with no undo. Export the database first (<code>wp db export</code>) for anything that writes. Run the commands as the user that owns the site files, not root: files WP-CLI creates as root (cache files, uploads, updated plugins) end up owned by root, and the web server may not be able to change them later. That is why WP-CLI refuses to run as root unless you add <code>--allow-root</code>.</p>
+  <h2>When the site is broken</h2>
+  <p>WP-CLI loads WordPress, including plugins and the theme, so a fatal error in a plugin also breaks WP-CLI. <code>--skip-plugins</code> and <code>--skip-themes</code> load WordPress without them, which is usually enough to deactivate the plugin or switch the theme that causes the error.</p>
+  <h2>Why search-replace and not SQL</h2>
+  <p>WordPress stores many settings as PHP serialized data, which records the length of every string. Replacing a URL with a plain SQL <code>UPDATE</code> changes the text but not the lengths, and the setting is silently lost. <code>wp search-replace</code> unserializes, replaces and re-serializes, so lengths stay correct.</p>
+</div>

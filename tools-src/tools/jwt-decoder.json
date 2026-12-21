@@ -1,0 +1,41 @@
+{
+  "title": "JWT Decoder",
+  "short": "Read a JSON Web Token's header and claims, with dates and expiry explained.",
+  "lead": "Paste a JSON Web Token to read its header and claims, with the issued, not-before and expiry times converted to dates. Decoded in your browser; the signature is not verified.",
+  "runs": "browser",
+  "keywords": [
+    "jwt",
+    "json web token",
+    "decode jwt",
+    "bearer token",
+    "claims",
+    "exp",
+    "iat",
+    "nbf",
+    "oauth",
+    "openid connect",
+    "id token",
+    "access token"
+  ],
+  "privacy": "Decoded entirely in your browser. The token is never sent anywhere and is not put in the page address.",
+  "docs": [
+    {
+      "t": "RFC 7519: JSON Web Token (JWT)",
+      "u": "https://www.rfc-editor.org/rfc/rfc7519"
+    },
+    {
+      "t": "RFC 7515: JSON Web Signature (JWS)",
+      "u": "https://www.rfc-editor.org/rfc/rfc7515"
+    },
+    {
+      "t": "RFC 8725: JWT best current practices",
+      "u": "https://www.rfc-editor.org/rfc/rfc8725"
+    }
+  ],
+  "noShare": true,
+  "related": [
+    "base64",
+    "timestamp-converter",
+    "header-analyzer"
+  ]
+}

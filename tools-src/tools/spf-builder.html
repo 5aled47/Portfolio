@@ -1,0 +1,58 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="field">
+    <label for="f-d">Domain (optional)</label>
+    <input id="f-d" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" aria-describedby="f-d-hint">
+    <span class="hint" id="f-d-hint">Used to show where the record goes and to link to a live check.</span>
+  </div>
+  <fieldset>
+    <legend>Services that send email as this domain</legend>
+    <div class="checks-inline" id="svc-list"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Your own servers</legend>
+    <div class="checks-inline">
+      <label class="opt"><input type="checkbox" name="mx" value="1"> <span>The domain's MX servers (<code>mx</code>)</span></label>
+      <label class="opt"><input type="checkbox" name="a" value="1"> <span>The domain's own IP (<code>a</code>)</span></label>
+    </div>
+  </fieldset>
+  <div class="tform__row">
+    <div class="field">
+      <label for="f-ip4">IPv4 addresses or ranges</label>
+      <input id="f-ip4" name="ip4" type="text" autocomplete="off" spellcheck="false" placeholder="192.0.2.10, 198.51.100.0/24">
+    </div>
+    <div class="field">
+      <label for="f-ip6">IPv6 addresses or ranges</label>
+      <input id="f-ip6" name="ip6" type="text" autocomplete="off" spellcheck="false" placeholder="2001:db8::/32">
+    </div>
+  </div>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-inc">Other includes</label>
+      <input id="f-inc" name="inc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="spf.example.net" aria-describedby="f-inc-hint">
+      <span class="hint" id="f-inc-hint">Comma-separated, exactly as your email service gives them, without "include:".</span>
+    </div>
+    <div class="field">
+      <label for="f-all">Other servers</label>
+      <select id="f-all" name="all">
+        <option value="~all">~all (soft fail)</option>
+        <option value="-all">-all (fail)</option>
+      </select>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Build record</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+
+<div class="tdoc">
+  <h2>How SPF works</h2>
+  <p>SPF is one TXT record on your domain that starts with <code>v=spf1</code> and lists every server allowed to send email with your domain in the envelope sender (the Return-Path). Receivers compare the sending server's IP address with that list. A domain must have only one SPF record: to add a service, edit the existing record rather than publishing a second one.</p>
+  <h3>The 10-lookup limit</h3>
+  <p>Each <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code> and <code>exists</code> costs a DNS lookup, and so does every one of those inside the records you include. RFC 7208 caps the total at 10; past that, SPF fails with a permanent error. This page can only count the lookups in your own record, because it doesn't fetch the included records. After publishing, check the real total with the <a href="/tools/email-auth/">Email Authentication Checker</a>.</p>
+  <h3>~all or -all?</h3>
+  <p><code>~all</code> (soft fail) tells receivers that unlisted servers are probably not legitimate; <code>-all</code> (fail) says they are definitely not. With DMARC in place, both lead to the same DMARC result, so <code>~all</code> is a common, safe choice. Use <code>-all</code> once you are sure every sender is listed. Never use <code>+all</code>: it authorises the whole internet.</p>
+  <h3>Long records</h3>
+  <p>A single string inside a TXT record can hold at most 255 characters. Longer SPF records are published as several quoted strings in one record, which receivers join without adding spaces. Most DNS control panels split them for you; zone files need the quotes written out.</p>
+</div>

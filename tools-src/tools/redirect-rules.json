@@ -1,0 +1,15 @@
+{
+  "title": "Redirect Rule Generator",
+  "short": "301 and 302 redirect rules for Nginx, Apache and _redirects files, including whole-domain moves.",
+  "lead": "Turn a list of old and new URLs, or a whole domain move, into redirect rules for Nginx, Apache (.htaccess) or a static host's _redirects file. Chains, loops and duplicates are flagged before they go live.",
+  "runs": "browser",
+  "keywords": ["redirect", "301", "302", "nginx", "apache", "htaccess", "_redirects", "netlify", "domain move", "rewrite", "redirect chain", "redirect loop", "migration", "seo"],
+  "privacy": "Everything is generated in your browser. Nothing you type is sent anywhere or stored.",
+  "related": ["wp-htaccess", "http-status-codes", "too-many-redirects"],
+  "docs": [
+    { "t": "nginx: ngx_http_rewrite_module (return, rewrite)", "u": "https://nginx.org/en/docs/http/ngx_http_rewrite_module.html" },
+    { "t": "Apache: mod_alias (Redirect, RedirectMatch)", "u": "https://httpd.apache.org/docs/2.4/mod/mod_alias.html" },
+    { "t": "Apache: mod_rewrite", "u": "https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html" },
+    { "t": "Netlify: Redirects and rewrites", "u": "https://docs.netlify.com/routing/redirects/" }
+  ]
+}

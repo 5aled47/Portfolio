@@ -22,13 +22,14 @@ follow instructions for them you may find elsewhere.
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
 | `404.html` | the branded not-found page (Bolt the robot, incident report, "Ask the robot"). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
-| `_redirects` | Sevalla edge rules: `blog-src/` and `tools/` return 404 (forced), then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
-| `blog/` | **generated** by `tools/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
+| `_redirects` | Sevalla edge rules: `blog-src/` and `scripts/` return 404 (forced), then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
+| `blog/` | **generated** by `scripts/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
 | `blog-src/` | the blog's source: `posts.json` (categories and every article's metadata, the single source of truth) and `posts/<slug>.html` (article bodies). `posts/_TEMPLATE.html` shows every component and is never published |
-| `tools/build-blog.mjs` | the blog generator (Node, no dependencies). Run `npm run blog` after any blog change |
+| `scripts/build-blog.mjs` | the blog generator (Node, no dependencies). Run `npm run blog` after any blog change |
 | `assets/blog/` | blog CSS and JS shared by every blog page (`blog.css`, `archive.js` for search and filters, `article.js` for progress, contents and copy buttons), plus per-article images in `assets/blog/<slug>/` |
 | `BLOG-PUBLISHING.md` | the step-by-step guide to publishing an article |
-| `assets/sitenav.css` | the site menu (About, Blog, Contact) fixed top-right on every page. See "Navigation and scroll-spy" |
+| `tools/index.html` | the **Tools** hub. No tools yet: it shows a "first tools are being built" state with Bolt, is `noindex` and is not in the sitemap. See "The Tools page" below |
+| `assets/sitenav.css` | the site menu (About, Blog, Tools, Contact) fixed top-right on every page. See "Navigation and scroll-spy" |
 | `assets/illustrations/bolt-*.svg` | Bolt the robot mascot, two poses, shared by `contact.html` and `404.html` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
@@ -142,13 +143,13 @@ contrast before introducing a darker accent.
 - The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#projects`,
   `#how-i-work`, `#says` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
   a typo breaks the fill bar silently. The sidebar holds homepage sections only; Blog is in the site menu.
-- **Site menu (every page).** `<nav class="sitenav" aria-label="Site">` with About (`/#about`), Blog (`/blog/`)
-  and Contact (`/contact.html`), fixed in the top-right corner, styled by the shared `/assets/sitenav.css`
+- **Site menu (every page).** `<nav class="sitenav" aria-label="Site">` with About (`/#about`), Blog (`/blog/`),
+  Tools (`/tools/`) and Contact (`/contact.html`), fixed in the top-right corner, styled by the shared `/assets/sitenav.css`
   (linked last in each `<head>`) to match the sidebar items with the page's own `--pop`. The page you are on is
   a `<span aria-current="page">` with the dot, not a link, so it can't be clicked: About on the homepage,
-  Contact on `contact.html`, Blog on `/blog/`. Blog articles and `/blog/page/N/` keep Blog as a link with
-  `aria-current="true"`. Case studies, Criterion and the 404 page mark none. Every page has the same three items
-  in the same order; the blog's copy is in `tools/build-blog.mjs` (`topbar()`). On phones up to 400px the
+  Contact on `contact.html`, Blog on `/blog/`, Tools on `/tools/`. Blog articles and `/blog/page/N/` keep Blog as a link with
+  `aria-current="true"`. Case studies, Criterion and the 404 page mark none. Every page has the same four items
+  in the same order; the blog's copy is in `scripts/build-blog.mjs` (`topbar()`). On phones up to 400px the
   "← Khaled Barbar" pill shrinks to its arrow so the two never touch. Sticky elements must start below the
   menu (the article contents box uses `top:92px`).
 - The expertise panels are `<section>` elements too, but they are nested, so the `main > section`
@@ -397,7 +398,7 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 
 ### The blog (`/blog/`)
 
-- **Static, generated.** `tools/build-blog.mjs` reads `blog-src/posts.json` and `blog-src/posts/<slug>.html`
+- **Static, generated.** `scripts/build-blog.mjs` reads `blog-src/posts.json` and `blog-src/posts/<slug>.html`
   and writes plain HTML into `blog/`. It also rewrites the blocks between `<!-- blog:start -->` and
   `<!-- blog:end -->` in `sitemap.xml` and `llms.txt`, and between `<!-- blog-latest:start -->` and
   `<!-- blog-latest:end -->` in `index.html`. Never edit inside those markers or inside `blog/` by hand.
@@ -424,6 +425,18 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 - **Accent.** The blog uses the Experience blue (`#5b84ff`), and so does `#latest` on the homepage.
 - **Mascot.** The empty state and the no-results states reuse `assets/illustrations/bolt-*.svg`. Don't
   put Bolt on article pages.
+
+### The Tools page (`/tools/`)
+
+- Hand-written (not generated), styled with the blog's stylesheet (`/assets/blog/blog.css`) and the site menu.
+- No tools exist yet. The page says the first ones (a redirect checker and an SSL checker) are being built.
+  Don't list a tool, a feature or a result before it exists.
+- When a tool ships: put it at `/tools/<name>/index.html`, replace the `.empty` section with a card per tool,
+  remove `<meta name="robots" content="noindex">`, and add `/tools/` and the tool to `sitemap.xml` and `llms.txt`.
+- The site is static: a tool can only do what a browser can. Browsers can't read another site's redirect
+  chain or certificate (cross-origin rules), so redirect and SSL checkers need a small server-side function
+  or a third-party API. Agree that with the owner before building one, and never put an API key in the page.
+- The blog generator lives in `scripts/`, not `tools/`; `_redirects` hides `/scripts/*`.
 
 ## Going live and updating
 

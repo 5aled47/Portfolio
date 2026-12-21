@@ -27,8 +27,9 @@ Live site: https://khaledbarbar.me/
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── blog/                               # GENERATED blog: archive, page/N/, one folder per article, search index, RSS
 ├── blog-src/                           # blog source: posts.json (metadata) + posts/<slug>.html (bodies)
-├── tools/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
+├── scripts/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
 ├── BLOG-PUBLISHING.md                  # how to publish an article
+├── tools/index.html                    # Tools hub (tools coming; noindex until the first one ships)
 ├── 404.html                            # branded not-found page (Bolt the robot), served by _redirects
 ├── _redirects                          # Sevalla rules: 404 for missing URLs and the blog sources
 ├── robots.txt · sitemap.xml · llms.txt # discovery files, on https://khaledbarbar.me/

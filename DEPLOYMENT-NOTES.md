@@ -23,9 +23,10 @@ Public URL: **https://khaledbarbar.me/**
   `Redirects processed successfully!`. Leave the **Error file** build setting empty: it would serve the page
   with status 200, which search engines treat as a real page.
 - **Blog.** The blog is plain HTML in `blog/`, generated in the repository by `npm run blog`
-  (`tools/build-blog.mjs`) **before** pushing. Sevalla does not run it, so the build settings stay as they are.
+  (`scripts/build-blog.mjs`) **before** pushing. Sevalla does not run it, so the build settings stay as they are.
   Blog URLs are folders (`/blog/`, `/blog/page/2/`, `/blog/<slug>/`), served from their `index.html`.
-  `_redirects` also returns 404 for `/blog-src/*` and `/tools/*` (draft sources and the generator; forced with `!`)
+  `_redirects` also returns 404 for `/blog-src/*` and `/scripts/*` (draft sources and the generator; forced with `!`)
+  `/tools/` is the Tools hub (noindex and not in the sitemap until the first tool ships).
   `/blog` without the slash is served the same page by Sevalla; its canonical tag points to `/blog/`. The full publishing steps are in `BLOG-PUBLISHING.md`.
 
 ## SEO set-up (done in the repository)

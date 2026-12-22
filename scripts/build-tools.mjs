@@ -155,14 +155,17 @@ ${topbar(true)}
     <p class="lead">Free tools for the things that tend to break first: DNS, email authentication, certificates, WordPress and server settings. Each one explains what it found and what to do next. They run in your browser, and the ones that look things up only talk to public services, named on each page.</p>
   </header>
   ${tkNav('dashboard')}
-  <div class="tk-filter">
+  <form class="tk-filter" id="tk-find" role="search" action="/tools/" method="get">
     <label class="search__label" for="tk-q">Find a tool</label>
     <div class="combo">
       <svg class="combo__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input id="tk-q" type="text" inputmode="search" autocomplete="off" spellcheck="false" placeholder="DNS, SPF, cron, WordPress, certificate..." aria-describedby="tk-count">
+      <input id="tk-q" name="q" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="DNS, SPF, cron, WordPress, certificate..." aria-describedby="tk-count tk-hint">
+      <button class="combo__clear" type="button" id="tk-clear" hidden>Clear</button>
+      <button class="combo__go" type="submit">Open</button>
     </div>
     <p class="search__hint" id="tk-count" role="status" aria-live="polite">${tools.length} tools in ${live.length} sections.</p>
-  </div>
+    <p class="search__hint" id="tk-hint">The list filters as you type. Press Enter to open the best match.</p>
+  </form>
 ${live.map(s => `  <section class="tk-sec" id="${s.id}" aria-labelledby="h-${s.id}">
     <div class="tk-sec__h"><h2 id="h-${s.id}"><a href="/tools/${s.id}/">${esc(s.name)}</a></h2><p>${esc(s.short)}</p></div>
     <ul class="tk-grid">
@@ -173,13 +176,22 @@ ${s.items.map(card).join('\n')}
 </main>
 ${foot}
 <script>
-/* dashboard filter: hides cards (and empty sections) that don't match. Without JavaScript everything stays visible. */
-(function(){var q=document.getElementById('tk-q'),n=document.getElementById('tk-none'),c=document.getElementById('tk-count'),all=${tools.length},t;
+/* dashboard filter: hides cards (and empty sections) that don't match; Enter opens the best match.
+   Without JavaScript the form submits to /tools/ and every tool stays listed. */
+(function(){var form=document.getElementById('tk-find'),q=document.getElementById('tk-q'),x=document.getElementById('tk-clear'),n=document.getElementById('tk-none'),c=document.getElementById('tk-count'),all=${tools.length},t;
 function f(s){return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();}
-function run(){var w=f(q.value).split(/\\s+/).filter(Boolean),shown=0;
+function words(){return f(q.value).split(/[\\s,]+/).filter(Boolean);}
+function run(){clearTimeout(t);var w=words(),shown=0;
 document.querySelectorAll('.tk-sec').forEach(function(sec){var k=0;sec.querySelectorAll('.tk-card').forEach(function(el){var ok=w.every(function(x){return el.getAttribute('data-q').indexOf(x)>-1;});el.hidden=!ok;if(ok)k++;});sec.hidden=!k;shown+=k;});
-n.hidden=!!shown;c.textContent=w.length?(shown+(shown===1?' tool matches.':' tools match.')):(all+' tools in ${live.length} sections.');}
-q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,150);});})();
+n.hidden=!!shown;x.hidden=!q.value;c.textContent=w.length?(shown?shown+(shown===1?' tool matches.':' tools match.'):'No tool matches.'):(all+' tools in ${live.length} sections.');
+history.replaceState(null,'',location.pathname+(q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):'')+location.hash);return w;}
+/* best match: a tool whose title contains every word, else the first visible card */
+function best(w){var cards=[].slice.call(document.querySelectorAll('.tk-card')).filter(function(el){return !el.hidden;});
+var top=cards.filter(function(el){var h=f(el.querySelector('h3').textContent);return w.every(function(x){return h.indexOf(x)>-1;});})[0]||cards[0];return top&&top.querySelector('h3 a');}
+q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,150);});
+form.addEventListener('submit',function(e){e.preventDefault();var w=run();if(!w.length)return;var a=best(w);if(a)location.href=a.href;});
+x.addEventListener('click',function(){q.value='';run();q.focus();});
+var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run();}})();
 </script>
 </body>
 </html>

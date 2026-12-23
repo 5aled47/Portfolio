@@ -47,11 +47,11 @@
     function showResult(n, steps, focus) {
       var answers = '<h3>Your answers</h3><ol class="guide__answers">' + steps.map(function (s) { return '<li>' + esc(s.q) + ' <strong>' + esc(s.a) + '</strong></li>'; }).join('') + '</ol>';
       var text = [n.title, KT.strip(n.summary || ''), '', 'Answers:'].concat(steps.map(function (s, i) { return (i + 1) + '. ' + s.q + ' ' + s.a; }));
-      if (n.actions && n.actions.length) { text.push('', 'Recommended actions:'); n.actions.forEach(function (a, i) { text.push((i + 1) + '. ' + KT.strip(a)); }); }
+      if (n.actions && n.actions.length) { text.push('', 'What to do:'); n.actions.forEach(function (a, i) { text.push((i + 1) + '. ' + KT.strip(a)); }); }
       text.push('', 'Report: ' + location.href);
       KT.report(out, {
         status: n.result, badge: n.badge, title: esc(n.title), summary: n.summary, checks: n.checks,
-        body: (n.body || '') + answers, explain: n.explain, actions: n.actions, docs: n.docs,
+        body: (n.body || '') + answers, explain: n.explain, actions: n.actions, advice: true,
         text: text.join('\n'), focus: !!focus
       });
     }

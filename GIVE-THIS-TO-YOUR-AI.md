@@ -444,9 +444,11 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   `related`, `scripts`, `shareNote`) and `tools-src/tools/<id>.html` (the form and `<div class="out" id="out">`;
   no h1, and no explanatory text below the tool: the owner removed those sections); write `assets/tools/<id>.js` using `window.KT` from `core.js`; run `npm run tools`.
   Copy an existing tool (`dns-lookup` is the reference).
-- **Every tool gives:** a simple form, a plain result (`KT.report`: status, summary, checks), a technical
-  explanation ("What this means"), recommended actions and a share bar. No documentation links, no
-  "How it works and privacy" box and no background text: the owner asked for the pages to stay lean. Sharing works by putting the form
+- **Every tool gives:** a simple form, a plain result (`KT.report`: status, summary, checks) and a
+  share bar. No "What this means", no "Recommended actions", no documentation links, no "How it works and
+  privacy" box and no background text: the owner asked for the pages to stay lean. `explain`, `actions` and
+  `docs` passed to `KT.report` are ignored. Exception: the troubleshooting guides pass `advice: true`, which
+  lists their fix steps under "What to do", because for a guide the fix is the answer. Sharing works by putting the form
   values in the URL (`KT.bindForm`), so a copied link re-runs the check. Fields marked `data-noshare`
   (passwords, pasted headers, tokens, certificates) never go in the URL. Nothing is stored: there is no database.
 - **Static limits.** Everything runs in the visitor's browser. The only outside services are public ones that

@@ -265,8 +265,9 @@
       + '<div class="rep__b">'
       + checks(r.checks)
       + (r.body || '')
-      + (r.explain ? '<h3>What this means</h3><div class="prose-s">' + r.explain + '</div>' : '')
-      + (r.actions && r.actions.length ? '<h3>Recommended actions</h3><ol>' + r.actions.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol>' : '')
+      /* "What this means" and "Recommended actions" were removed at the owner's request (explain is ignored).
+         Only the troubleshooting guides (advice: true) still list their fix steps: there, they are the answer. */
+      + (r.advice && r.actions && r.actions.length ? '<h3>What to do</h3><ol>' + r.actions.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol>' : '')
       + '</div>'
       + (r.share === false ? '' : '<div class="rep__share"><span class="lbl">Share this report:</span><button type="button" class="btn" data-kt="link">Copy link</button><button type="button" class="btn" data-kt="text">Copy results</button><button type="button" class="btn" data-kt="print">Print or save as PDF</button><span class="st" role="status" aria-live="polite"></span></div>')
       + '</section>';
@@ -281,7 +282,7 @@
     var lines = [strip(r.title)];
     if (r.summary) lines.push(strip(r.summary));
     (r.checks || []).forEach(function (c) { lines.push('[' + LABEL[c.status || 'info'] + '] ' + strip(c.title) + (c.detail ? ' - ' + strip(c.detail) : '')); });
-    if (r.actions && r.actions.length) { lines.push('', 'Recommended actions:'); r.actions.forEach(function (a, i) { lines.push((i + 1) + '. ' + strip(a)); }); }
+    if (r.advice && r.actions && r.actions.length) { lines.push('', 'What to do:'); r.actions.forEach(function (a, i) { lines.push((i + 1) + '. ' + strip(a)); }); }
     lines.push('', 'Report: ' + location.href);
     return lines.join('\n');
   }

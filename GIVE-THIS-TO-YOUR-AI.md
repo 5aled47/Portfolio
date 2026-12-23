@@ -21,7 +21,7 @@ follow instructions for them you may find elsewhere.
 | `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through Formspree, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
-| `404.html` | the branded not-found page (Bolt the robot, incident report, "Ask the robot"). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
+| `404.html` | the branded not-found page (Bolt the lost robot, where-to-go links, contact options). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
 | `_redirects` | Sevalla edge rules: `blog-src/` and `scripts/` return 404 (forced), then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
 | `blog/` | **generated** by `scripts/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
 | `blog-src/` | the blog's source: `posts.json` (categories and every article's metadata, the single source of truth) and `posts/<slug>.html` (article bodies). `posts/_TEMPLATE.html` shows every component and is never published |
@@ -303,13 +303,10 @@ It works by progressive enhancement:
 - **Root-absolute links only.** The page can be served at any depth (`/work/typo.html`, `/a/b/c`), so every
   link, image and icon uses a path starting with `/`. Relative paths break there.
 - **Content.** Eyebrow "404 | Navigation incident", h1 "Well, this is awkward.", the explanation, Bolt (the
-  failed pose, `bolt-failed.svg`) with a speech bubble and a decorative map, the Robot's incident report
-  (the joke is "Confidence level: 100%" against "Accuracy: Currently under review."), "Ask the robot for
-  directions", four destinations (`/`, `/#experience`, `/#expertise`, `/#projects`), a LinkedIn line and the
-  footer joke. `noindex`; no canonical, no sitemap entry.
-- **The interaction.** The button (`aria-expanded`, `aria-controls`) reveals `#answer` (`role="status"`):
-  Bolt's line, then, a beat later (at once under reduced motion), the verdict. Bolt shakes his head and the
-  bubble changes. It stays until **Dismiss**, which restores the bubble and returns focus to the button.
+  `lost` scene, `assets/illustrations/bolt/lost.svg`) with a speech bubble, four destinations (`/`,
+  `/#experience`, `/#expertise`, `/#projects`), "Still looking for something?" with the contact form
+  (`/contact.html`) and LinkedIn, and the footer joke. `noindex`; no canonical, no sitemap entry. The owner
+  removed the incident report and "Ask the robot for directions": don't bring them back. The page has no script.
 
 ### Structured data (schema)
 

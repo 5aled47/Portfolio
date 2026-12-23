@@ -7,8 +7,17 @@
     "tools": [
       "dns-lookup",
       "domain-lookup",
-      "subnet-calculator",
       "ttl-planner"
+    ]
+  },
+  {
+    "id": "ip",
+    "name": "IP & Networking",
+    "short": "See your public IP address and where it is, and work out subnets and address ranges.",
+    "lead": "Find your public IP address, its country and approximate location on a map, and calculate the network, broadcast and usable range of any IPv4 subnet.",
+    "tools": [
+      "my-ip",
+      "subnet-calculator"
     ]
   },
   {
@@ -37,16 +46,6 @@
     ]
   },
   {
-    "id": "performance",
-    "name": "Performance",
-    "short": "Measure page speed and Core Web Vitals, and get caching rules right.",
-    "lead": "Measure a page with Google's PageSpeed Insights and real-user Core Web Vitals, and build the Cache-Control rules that make repeat visits fast.",
-    "tools": [
-      "pagespeed",
-      "cache-control"
-    ]
-  },
-  {
     "id": "wordpress",
     "name": "WordPress",
     "short": "Generate wp-config.php and .htaccess files and build WP-CLI commands.",
@@ -60,12 +59,11 @@
   {
     "id": "server",
     "name": "Server Configuration",
-    "short": "Cron schedules, redirect rules, PHP-FPM sizing, file permissions and HTTP status codes.",
-    "lead": "Write cron schedules and redirect rules without guessing, size PHP-FPM for the memory you have, get file permissions right and look up what an HTTP status code means on a hosting stack.",
+    "short": "Cron schedules, redirect rules, file permissions and HTTP status codes.",
+    "lead": "Write cron schedules and redirect rules without guessing, get file permissions right and look up what an HTTP status code or Cloudflare error means on a hosting stack.",
     "tools": [
       "cron-generator",
       "redirect-rules",
-      "php-fpm-calculator",
       "chmod-calculator",
       "http-status-codes"
     ]
@@ -87,10 +85,9 @@
   {
     "id": "utilities",
     "name": "Utilities",
-    "short": "What is my IP, encoders, decoders and generators for everyday support work.",
-    "lead": "Small utilities that come up every day in support work: your public IP address, Base64 and URL encoding, JWT and timestamp decoding, and strong passwords.",
+    "short": "Encoders, decoders and generators for everyday support work.",
+    "lead": "Small utilities that come up every day in support work: Base64 and URL encoding, JWT and timestamp decoding, and strong passwords.",
     "tools": [
-      "my-ip",
       "base64",
       "jwt-decoder",
       "timestamp-converter",

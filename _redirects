@@ -19,6 +19,12 @@
 /resume-source/*            /404.html    404!
 /screenshots/*              /404.html    404!
 
+# Toolkit pages that were removed: send old links somewhere useful instead of the 404 page.
+/tools/performance/*          /tools/    301
+/tools/pagespeed/*            /tools/    301
+/tools/cache-control/*        /tools/header-analyzer/    301
+/tools/php-fpm-calculator/*   /tools/server/    301
+
 # Any URL with no file gets the branded 404 page, with HTTP status 404.
 # Not forced, so it never hides a page or asset that exists.
 /*    /404.html    404

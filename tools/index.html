@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar</title>
-<meta name="description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 34 tools, all in your browser.">
+<meta name="description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 31 tools, all in your browser.">
 <link rel="canonical" href="https://khaledbarbar.me/tools/">
 <meta property="og:title" content="Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar">
-<meta property="og:description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 34 tools, all in your browser.">
+<meta property="og:description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 31 tools, all in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khaled Barbar">
 <meta property="og:url" content="https://khaledbarbar.me/tools/">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Share card: Khaled Barbar's Hosting Toolkit.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar">
-<meta name="twitter:description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 34 tools, all in your browser.">
+<meta name="twitter:description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 31 tools, all in your browser.">
 <meta name="twitter:image" content="https://khaledbarbar.me/assets/og/tools.jpg">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
@@ -31,7 +31,7 @@
   "@id": "https://khaledbarbar.me/tools/#page",
   "url": "https://khaledbarbar.me/tools/",
   "name": "Hosting Toolkit",
-  "description": "Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 34 tools, all in your browser.",
+  "description": "Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 31 tools, all in your browser.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -55,13 +55,18 @@
     },
     {
       "@type": "WebApplication",
-      "name": "Subnet Calculator",
-      "url": "https://khaledbarbar.me/tools/subnet-calculator/"
+      "name": "DNS Change Planner",
+      "url": "https://khaledbarbar.me/tools/ttl-planner/"
     },
     {
       "@type": "WebApplication",
-      "name": "DNS Change Planner",
-      "url": "https://khaledbarbar.me/tools/ttl-planner/"
+      "name": "What Is My IP Address",
+      "url": "https://khaledbarbar.me/tools/my-ip/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Subnet Calculator",
+      "url": "https://khaledbarbar.me/tools/subnet-calculator/"
     },
     {
       "@type": "WebApplication",
@@ -110,16 +115,6 @@
     },
     {
       "@type": "WebApplication",
-      "name": "PageSpeed and Core Web Vitals",
-      "url": "https://khaledbarbar.me/tools/pagespeed/"
-    },
-    {
-      "@type": "WebApplication",
-      "name": "Cache-Control Builder",
-      "url": "https://khaledbarbar.me/tools/cache-control/"
-    },
-    {
-      "@type": "WebApplication",
       "name": "wp-config.php Generator",
       "url": "https://khaledbarbar.me/tools/wp-config-generator/"
     },
@@ -142,11 +137,6 @@
       "@type": "WebApplication",
       "name": "Redirect Rule Generator",
       "url": "https://khaledbarbar.me/tools/redirect-rules/"
-    },
-    {
-      "@type": "WebApplication",
-      "name": "PHP-FPM Calculator",
-      "url": "https://khaledbarbar.me/tools/php-fpm-calculator/"
     },
     {
       "@type": "WebApplication",
@@ -187,11 +177,6 @@
       "@type": "WebApplication",
       "name": "Email not delivered",
       "url": "https://khaledbarbar.me/tools/guides/email-not-delivered/"
-    },
-    {
-      "@type": "WebApplication",
-      "name": "What Is My IP Address",
-      "url": "https://khaledbarbar.me/tools/my-ip/"
     },
     {
       "@type": "WebApplication",
@@ -249,9 +234,9 @@
   <nav class="tk-nav" aria-label="Toolkit sections"><ul>
   <li><span aria-current="page">Dashboard</span></li>
   <li><a href="/tools/dns/">DNS &amp; Domains</a></li>
+  <li><a href="/tools/ip/">IP &amp; Networking</a></li>
   <li><a href="/tools/email/">Email &amp; Deliverability</a></li>
   <li><a href="/tools/security/">SSL &amp; Security</a></li>
-  <li><a href="/tools/performance/">Performance</a></li>
   <li><a href="/tools/wordpress/">WordPress</a></li>
   <li><a href="/tools/server/">Server Configuration</a></li>
   <li><a href="/tools/guides/">Troubleshooting Guides</a></li>
@@ -265,7 +250,7 @@
       <button class="combo__clear" type="button" id="tk-clear" hidden>Clear</button>
       <button class="combo__go" type="submit">Open</button>
     </div>
-    <p class="search__hint" id="tk-count" role="status" aria-live="polite">34 tools in 8 sections.</p>
+    <p class="search__hint" id="tk-count" role="status" aria-live="polite">31 tools in 8 sections.</p>
     <p class="search__hint" id="tk-hint">The list filters as you type. Press Enter to open the best match.</p>
   </form>
   <section class="tk-sec" id="dns" aria-labelledby="h-dns">
@@ -281,14 +266,24 @@
   <p>Registrar, creation and expiry dates, status codes and name servers, from the registry's RDAP service.</p>
   <span class="where where--net">Uses a public API</span>
 </li>
-<li class="tk-card" data-q="subnet calculator network, broadcast, usable range and host count for any ipv4 cidr block. subnet cidr netmask subnet mask wildcard mask broadcast ip range ipv4 ipv6 prefix rfc 1918 private ip cgnat /24 /31 dns &amp; domains">
-  <h3><a href="/tools/subnet-calculator/">Subnet Calculator</a></h3>
-  <p>Network, broadcast, usable range and host count for any IPv4 CIDR block.</p>
-  <span class="where">Runs in your browser</span>
-</li>
 <li class="tk-card" data-q="dns change planner when to lower your ttl before moving a site or email, and when the change is safe to finish. ttl time to live dns propagation dns migration change name servers move website mx change negative caching soa downtime dns cache dns &amp; domains">
   <h3><a href="/tools/ttl-planner/">DNS Change Planner</a></h3>
   <p>When to lower your TTL before moving a site or email, and when the change is safe to finish.</p>
+  <span class="where">Runs in your browser</span>
+</li>
+    </ul>
+  </section>
+  <section class="tk-sec" id="ip" aria-labelledby="h-ip">
+    <div class="tk-sec__h"><h2 id="h-ip"><a href="/tools/ip/">IP &amp; Networking</a></h2><p>See your public IP address and where it is, and work out subnets and address ranges.</p></div>
+    <ul class="tk-grid">
+<li class="tk-card" data-q="what is my ip address your public ip address, country and approximate location, read from this site's own cdn. ip my ip what is my ip ip address ipv4 ipv6 location country vpn check public ip ip &amp; networking">
+  <h3><a href="/tools/my-ip/">What Is My IP Address</a></h3>
+  <p>Your public IP address, country and approximate location, read from this site's own CDN.</p>
+  <span class="where">Runs in your browser</span>
+</li>
+<li class="tk-card" data-q="subnet calculator network, broadcast, usable range and host count for any ipv4 cidr block. subnet cidr netmask subnet mask wildcard mask broadcast ip range ipv4 ipv6 prefix rfc 1918 private ip cgnat /24 /31 ip &amp; networking">
+  <h3><a href="/tools/subnet-calculator/">Subnet Calculator</a></h3>
+  <p>Network, broadcast, usable range and host count for any IPv4 CIDR block.</p>
   <span class="where">Runs in your browser</span>
 </li>
     </ul>
@@ -348,21 +343,6 @@
 </li>
     </ul>
   </section>
-  <section class="tk-sec" id="performance" aria-labelledby="h-performance">
-    <div class="tk-sec__h"><h2 id="h-performance"><a href="/tools/performance/">Performance</a></h2><p>Measure page speed and Core Web Vitals, and get caching rules right.</p></div>
-    <ul class="tk-grid">
-<li class="tk-card" data-q="pagespeed and core web vitals lighthouse scores and real-user core web vitals for any page, through google's pagespeed insights. pagespeed page speed pagespeed insights lighthouse core web vitals lcp inp cls ttfb fcp performance site speed crux performance">
-  <h3><a href="/tools/pagespeed/">PageSpeed and Core Web Vitals</a></h3>
-  <p>Lighthouse scores and real-user Core Web Vitals for any page, through Google's PageSpeed Insights.</p>
-  <span class="where where--net">Uses Google PageSpeed Insights</span>
-</li>
-<li class="tk-card" data-q="cache-control builder build and explain cache-control headers for html, static assets and apis. cache-control caching browser cache cdn s-maxage max-age no-cache no-store immutable stale-while-revalidate cdn-cache-control etag expires nginx apache _headers performance">
-  <h3><a href="/tools/cache-control/">Cache-Control Builder</a></h3>
-  <p>Build and explain Cache-Control headers for HTML, static assets and APIs.</p>
-  <span class="where">Runs in your browser</span>
-</li>
-    </ul>
-  </section>
   <section class="tk-sec" id="wordpress" aria-labelledby="h-wordpress">
     <div class="tk-sec__h"><h2 id="h-wordpress"><a href="/tools/wordpress/">WordPress</a></h2><p>Generate wp-config.php and .htaccess files and build WP-CLI commands.</p></div>
     <ul class="tk-grid">
@@ -384,7 +364,7 @@
     </ul>
   </section>
   <section class="tk-sec" id="server" aria-labelledby="h-server">
-    <div class="tk-sec__h"><h2 id="h-server"><a href="/tools/server/">Server Configuration</a></h2><p>Cron schedules, redirect rules, PHP-FPM sizing, file permissions and HTTP status codes.</p></div>
+    <div class="tk-sec__h"><h2 id="h-server"><a href="/tools/server/">Server Configuration</a></h2><p>Cron schedules, redirect rules, file permissions and HTTP status codes.</p></div>
     <ul class="tk-grid">
 <li class="tk-card" data-q="cron expression generator build a cron schedule, read it in plain english and see the next run times. cron crontab cron expression cron job schedule every 5 minutes wp-cron scheduled task cron syntax timezone @daily @reboot server configuration">
   <h3><a href="/tools/cron-generator/">Cron Expression Generator</a></h3>
@@ -396,19 +376,14 @@
   <p>301 and 302 redirect rules for Nginx, Apache and _redirects files, including whole-domain moves.</p>
   <span class="where">Runs in your browser</span>
 </li>
-<li class="tk-card" data-q="php-fpm calculator size pm.max_children and the other php-fpm pool settings from your server's memory. php-fpm php fpm pm.max_children max_children pm.start_servers pm.max_requests pool www.conf memory ram 502 504 server reached pm.max_children ondemand dynamic static server configuration">
-  <h3><a href="/tools/php-fpm-calculator/">PHP-FPM Calculator</a></h3>
-  <p>Size pm.max_children and the other PHP-FPM pool settings from your server's memory.</p>
-  <span class="where">Runs in your browser</span>
-</li>
 <li class="tk-card" data-q="file permissions (chmod) calculator convert between numeric and symbolic permissions, with safe defaults for web files. chmod permissions file permissions 755 644 777 rwxr-xr-x octal symbolic setuid setgid sticky bit wp-config.php wordpress linux server configuration">
   <h3><a href="/tools/chmod-calculator/">File Permissions (chmod) Calculator</a></h3>
   <p>Convert between numeric and symbolic permissions, with safe defaults for web files.</p>
   <span class="where">Runs in your browser</span>
 </li>
-<li class="tk-card" data-q="http status code explainer what each http status code means on a hosting stack, the usual causes and where to look. http status status code 500 502 503 504 403 404 301 520 521 522 524 525 526 cloudflare bad gateway gateway timeout forbidden 499 444 429 server configuration">
+<li class="tk-card" data-q="http status code explainer what each http status code and common cloudflare error means on a hosting stack, the usual causes and where to look. http status status code 500 502 503 504 403 404 301 520 521 522 524 525 526 cloudflare bad gateway gateway timeout forbidden 499 444 429 1000 1001 error 1000 error 1001 dns points to prohibited ip dns resolution error server configuration">
   <h3><a href="/tools/http-status-codes/">HTTP Status Code Explainer</a></h3>
-  <p>What each HTTP status code means on a hosting stack, the usual causes and where to look.</p>
+  <p>What each HTTP status code and common Cloudflare error means on a hosting stack, the usual causes and where to look.</p>
   <span class="where">Runs in your browser</span>
 </li>
     </ul>
@@ -449,13 +424,8 @@
     </ul>
   </section>
   <section class="tk-sec" id="utilities" aria-labelledby="h-utilities">
-    <div class="tk-sec__h"><h2 id="h-utilities"><a href="/tools/utilities/">Utilities</a></h2><p>What is my IP, encoders, decoders and generators for everyday support work.</p></div>
+    <div class="tk-sec__h"><h2 id="h-utilities"><a href="/tools/utilities/">Utilities</a></h2><p>Encoders, decoders and generators for everyday support work.</p></div>
     <ul class="tk-grid">
-<li class="tk-card" data-q="what is my ip address your public ip address, country and approximate location, read from this site's own cdn. ip my ip what is my ip ip address ipv4 ipv6 location country vpn check public ip utilities">
-  <h3><a href="/tools/my-ip/">What Is My IP Address</a></h3>
-  <p>Your public IP address, country and approximate location, read from this site's own CDN.</p>
-  <span class="where">Runs in your browser</span>
-</li>
 <li class="tk-card" data-q="base64 and url encoder encode and decode base64, base64url and url (percent) encoding. base64 base64url decode encode url encode percent encoding urlencode urldecode utf-8 hex btoa atob utilities">
   <h3><a href="/tools/base64/">Base64 and URL Encoder</a></h3>
   <p>Encode and decode Base64, Base64URL and URL (percent) encoding.</p>

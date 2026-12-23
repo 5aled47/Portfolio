@@ -3,13 +3,44 @@
   "short": "Build HSTS, CSP, X-Frame-Options and other security headers for Nginx, Apache or a _headers file.",
   "lead": "Choose the protections you want and get the matching security headers for Nginx, Apache or a static host's _headers file, with what each one does and the mistakes to avoid.",
   "runs": "browser",
-  "keywords": ["security headers", "hsts", "strict-transport-security", "csp", "content-security-policy", "x-frame-options", "frame-ancestors", "referrer-policy", "permissions-policy", "nosniff", "coop", "nginx", "apache", "_headers", "clickjacking"],
+  "keywords": [
+    "security headers",
+    "hsts",
+    "strict-transport-security",
+    "csp",
+    "content-security-policy",
+    "x-frame-options",
+    "frame-ancestors",
+    "referrer-policy",
+    "permissions-policy",
+    "nosniff",
+    "coop",
+    "nginx",
+    "apache",
+    "_headers",
+    "clickjacking"
+  ],
   "privacy": "Everything is generated in your browser. Your choices are kept in the page address so a copied link rebuilds the same headers; nothing is sent anywhere.",
-  "related": ["header-analyzer", "cache-control", "certificate-decoder"],
+  "related": [
+    "header-analyzer",
+    "certificate-decoder"
+  ],
   "docs": [
-    { "t": "MDN: HTTP headers reference", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" },
-    { "t": "MDN: Content Security Policy (CSP)", "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" },
-    { "t": "RFC 6797: HTTP Strict Transport Security", "u": "https://www.rfc-editor.org/rfc/rfc6797" },
-    { "t": "nginx: ngx_http_headers_module", "u": "https://nginx.org/en/docs/http/ngx_http_headers_module.html" }
+    {
+      "t": "MDN: HTTP headers reference",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers"
+    },
+    {
+      "t": "MDN: Content Security Policy (CSP)",
+      "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+    },
+    {
+      "t": "RFC 6797: HTTP Strict Transport Security",
+      "u": "https://www.rfc-editor.org/rfc/rfc6797"
+    },
+    {
+      "t": "nginx: ngx_http_headers_module",
+      "u": "https://nginx.org/en/docs/http/ngx_http_headers_module.html"
+    }
   ]
 }

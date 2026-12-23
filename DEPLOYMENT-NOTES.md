@@ -29,9 +29,6 @@ Public URL: **https://khaledbarbar.me/**
 - **Hosting Toolkit.** `/tools/` is generated the same way, by `npm run tools` (`scripts/build-tools.mjs`) before
   pushing; it also updates the toolkit lines in `sitemap.xml` and `llms.txt`. `_redirects` hides `/tools-src/*`.
   What Is My IP reads `/cdn-cgi/trace`, which Cloudflare (Sevalla's edge) serves on the live domain only.
-  PageSpeed works without a key but Google rate-limits keyless use; to lift that, create a browser API key in
-  Google Cloud, restrict it to the PageSpeed Insights API and to the referrer `khaledbarbar.me/*`, and paste it
-  into `API_KEY` in `assets/tools/pagespeed.js`.
   `/blog` without the slash is served the same page by Sevalla; its canonical tag points to `/blog/`. The full publishing steps are in `BLOG-PUBLISHING.md`.
 
 ## SEO set-up (done in the repository)

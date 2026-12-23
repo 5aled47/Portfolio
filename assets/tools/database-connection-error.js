@@ -101,7 +101,7 @@
         actions: [
           'Look at the web server access log for a spike or a bot at the time of the errors; block or rate-limit abusive traffic.',
           'Turn on page caching so most visits don\u2019t touch the database.',
-          'Ask your host (or check yourself) for out-of-memory kills and slow queries; consider more memory or fewer PHP workers. The <a href="/tools/php-fpm-calculator/">PHP-FPM calculator</a> helps size them.',
+          'Ask your host (or check yourself) for out-of-memory kills and slow queries; consider more memory or fewer PHP workers.',
           'Raise <code>max_connections</code> only after the cause is understood; each connection uses memory.'
         ],
         docs: [{ t: 'MySQL: Too many connections', u: 'https://dev.mysql.com/doc/refman/8.0/en/too-many-connections.html' }]

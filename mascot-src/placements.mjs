@@ -50,7 +50,7 @@ export const PLACEMENTS = {
   'tools-dns': { scene: 'tools-dns', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-email': { scene: 'tools-email', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-ssl': { scene: 'tools-ssl', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
-  'tools-performance': { scene: 'tools-performance', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
+  'tools-ip': { scene: 'tools-ip', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-wordpress': { scene: 'tools-wordpress', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-server': { scene: 'tools-server', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-guides': { scene: 'tools-guides', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },

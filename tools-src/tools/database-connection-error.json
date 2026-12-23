@@ -33,8 +33,7 @@
   ],
   "related": [
     "wp-config-generator",
-    "wp-cli-builder",
-    "php-fpm-calculator"
+    "wp-cli-builder"
   ],
   "scripts": [
     "/assets/tools/guide.js"

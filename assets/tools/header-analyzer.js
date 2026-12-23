@@ -147,7 +147,7 @@
     else if (cc) {
       var c = cc.toLowerCase(), mx = /(?:^|,)\s*max-age=(\d+)/.exec(c);
       if (html && mx && +mx[1] > 3600 && !/no-cache|no-store|private/.test(c)) warn('This HTML page is cacheable for ' + K.fmtDuration(+mx[1]), 'Visitors may not see updates for that long. HTML is usually given a short max-age or no-cache.');
-      info('Cache-Control: ' + esc(cc), '<a href="/tools/cache-control/?mode=explain&amp;cc=' + encodeURIComponent(cc) + '">Explain this value</a>.');
+      info('Cache-Control: ' + esc(cc), 'How long browsers and shared caches may keep this response.');
     }
     var enc = (r.one('content-encoding') || '').toLowerCase();
     if (enc) ok('Compressed with ' + esc(enc));

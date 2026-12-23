@@ -452,16 +452,17 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   values in the URL (`KT.bindForm`), so a copied link re-runs the check. Fields marked `data-noshare`
   (passwords, pasted headers, tokens, certificates) never go in the URL. Nothing is stored: there is no database.
 - **Static limits.** Everything runs in the visitor's browser. The only outside services are public ones that
-  allow browser requests: Cloudflare and Google DNS-over-HTTPS, IANA/registry RDAP, crt.sh and Google
-  PageSpeed Insights. Browsers can't follow another site's redirects, read its certificate, fetch its headers or
+  allow browser requests: Cloudflare and Google DNS-over-HTTPS, IANA/registry RDAP and crt.sh.
+  Browsers can't follow another site's redirects, read its certificate, fetch its headers or
   open IMAP/SMTP connections, so the redirect checker, live SSL checker, header scanner, blocklist and SMTP tests
   and an IMAP sync need a server-side function and were deliberately not built. Where a tool can only do part of a
   job (header analyzer works on pasted headers; IMAP tool builds an imapsync command), it says so.
 - **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and
   places it on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain). The owner
   chose no third-party IP lookup: don't add one (so no ISP or VPN detection). It only works on the live domain.
-- **PageSpeed** has `API_KEY = ''` in `assets/tools/pagespeed.js`. Keyless calls are heavily rate-limited by
-  Google. The owner may add a key restricted by HTTP referrer to `khaledbarbar.me`; never add any other secret.
+- **Sections.** DNS & Domains, IP & Networking (What is my IP, Subnet Calculator), Email & Deliverability,
+  SSL & Security, WordPress, Server Configuration, Troubleshooting Guides, Utilities. The owner removed the
+  Performance section (PageSpeed, Cache-Control) and the PHP-FPM calculator: don't bring them back unasked.
 - **Accuracy.** Tools give technical advice: keep it correct and cite real documentation. Don't invent figures.
 
 ## Bolt, the mascot
@@ -499,7 +500,7 @@ He is a supporting picture that appears where he adds something, never decoratio
 - **The policies.** Base (every page): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
   img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self';
   upgrade-insecure-requests`. `contact.html` adds `https://formspree.io` to connect-src and form-action. Tool pages
-  (generated) use `connect-src 'self' https:` because they call public APIs (DoH, RDAP, crt.sh, PageSpeed).
+  (generated) use `connect-src 'self' https:` because they call public APIs (DoH, RDAP, crt.sh).
   A new external service must be added to the right policy on purpose, never with a wildcard script source.
 - **HTTP headers** come from `_headers` (HSTS, frame-ancestors, nosniff, Referrer-Policy, Permissions-Policy,
   COOP, CORP). Check them after any deploy with `curl -sI https://khaledbarbar.me/`.
@@ -511,8 +512,7 @@ He is a supporting picture that appears where he adds something, never decoratio
   `npm run tools`) adds `?v=<hash>` to every local CSS/JS URL. Run it after editing anything in `assets/`.
 - **Not public.** `_redirects` returns 404 for the repo docs, `package.json`, `resume-source/`, `screenshots/`,
   `scripts/`, `blog-src/` and `tools-src/`. Add new internal files there.
-- **Secrets.** There are none in this repo and there must be none: the Formspree form ID and the (empty)
-  PageSpeed key slot are public by design. Security contact: `/.well-known/security.txt` (renew `Expires` yearly).
+- **Secrets.** There are none in this repo and there must be none: the Formspree form ID is public by design. Security contact: `/.well-known/security.txt` (renew `Expires` yearly).
 
 ## Going live and updating
 

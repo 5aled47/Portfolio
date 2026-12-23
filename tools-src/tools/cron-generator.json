@@ -20,8 +20,7 @@
   "privacy": "Everything is calculated in your browser, including the run times (with your browser's own time zone data). Nothing you type is sent anywhere.",
   "related": [
     "wp-cli-builder",
-    "timestamp-converter",
-    "php-fpm-calculator"
+    "timestamp-converter"
   ],
   "docs": [
     {

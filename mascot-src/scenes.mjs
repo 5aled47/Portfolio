@@ -149,13 +149,13 @@ export const SCENES = [
         over: G('rotate(8 350 210)', R(288, 160, 124, 92, 8) + P('M306 184 L392 184 M306 200 L380 200 M306 216 L360 216', { stroke: C.mid, w: 5 })
           + P('M380 232 L372 262 L384 256 L392 266 L396 236', { fill: C.amber, w: 3 }) + O(388, 228, 15, C.amber, { w: 4 })) + O(296, 236, 18) }) },
 
-  { id: 'tools-performance', vb: [0, 0, 540, 425], alt: 'Bolt pointing excitedly at a speedometer whose needle is in the green.',
+  { id: 'tools-ip', vb: [0, 0, 560, 425], alt: 'Bolt pointing at a globe with a location pin on it.',
     svg: () => shadow(300, 230)
-      + R(410, 262, 20, 124, 6, C.mid, { w: 4 }) + R(368, 380, 104, 14, 6, C.mid, { w: 4 })
-      + P('M330 262 A90 90 0 0 1 510 262 Z', { fill: C.white })
-      + P('M350 258 A70 70 0 0 1 385 197.4', { stroke: C.red, w: 12 }) + P('M385 197.4 A70 70 0 0 1 455 197.4', { stroke: C.amber, w: 12 }) + P('M455 197.4 A70 70 0 0 1 490 258', { stroke: C.green, w: 12 })
-      + P('M420 256 L464 218', { w: 7 }) + O(420, 256, 10, C.ink, { stroke: null })
-      + bolt({ face: 'excited', look: [8, -2], tilt: 4, armR: { to: [330, 212], via: [300, 232] } }) },
+      + R(424, 300, 16, 80, 6, C.mid, { w: 4 }) + R(384, 380, 96, 14, 6, C.mid, { w: 4 })
+      + O(432, 200, 96, C.blueL, { w: 5 }) + E(432, 200, 44, 96, 'none', { w: 4 }) + P('M336 200 L528 200 M350 152 L514 152 M350 248 L514 248', { w: 4 })
+      + P('M432 104 L432 296', { w: 4 })
+      + P('M460 166 C460 132 506 132 506 166 C506 190 483 208 483 226 C483 208 460 190 460 166 Z', { fill: C.red, w: 4.5 }) + O(483, 164, 8, C.white, { w: 3.5 })
+      + bolt({ face: 'happy', look: [10, -2], tilt: -3, armR: { to: [334, 214], via: [300, 236] } }) },
 
   { id: 'tools-wordpress', vb: [0, 0, 540, 425], alt: 'Bolt adjusting a small website dashboard on an easel with a wrench.',
     svg: () => shadow(300, 230)

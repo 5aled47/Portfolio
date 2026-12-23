@@ -15,6 +15,12 @@
  * Bolt is a supporting picture: never in the menu, header, footer, skill cards, testimonials, individual
  * tools or every blog article. Read "Bolt, the mascot" in GIVE-THIS-TO-YOUR-AI.md before adding one. */
 import { SCENES } from './scenes.mjs';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+/* ?v=<content hash> so a redrawn scene reaches visitors at once (Sevalla caches assets for 30 days) */
+const ver = id => { try { return '?v=' + crypto.createHash('sha256').update(fs.readFileSync(fileURLToPath(new URL(`../assets/illustrations/bolt/${id}.svg`, import.meta.url)))).digest('hex').slice(0, 10); } catch { return ''; } };
 
 export const PLACEMENTS = {
   'home-guide': { page: 'index.html', scene: 'guide', size: 'sm', layout: 'row', align: 'center', place: 'flow',
@@ -59,5 +65,5 @@ export function figure(name, extra = {}) {
   const [, , w, h] = s.vb;
   const cls = ['bolt', `bolt--${p.size}`, `bolt--${p.layout}`, `bolt--${p.align}`, `bolt--${p.place}`, p.hide ? `bolt--hide-${p.hide}` : ''].filter(Boolean).join(' ');
   const cap = p.caption || p.links ? `<figcaption>${p.caption ? `<span class="bolt__cap">${esc(p.caption)}</span>` : ''}${p.links ? `<span class="bolt__links">${p.links.map(([u, l]) => `<a href="${esc(u)}">${esc(l)}</a>`).join('')}</span>` : ''}</figcaption>` : '';
-  return `<figure class="${cls}"><img src="/assets/illustrations/bolt/${s.id}.svg" width="${w}" height="${h}" alt="${esc(s.alt)}"${p.eager ? '' : ' loading="lazy"'} decoding="async">${cap}</figure>`;
+  return `<figure class="${cls}"><img src="/assets/illustrations/bolt/${s.id}.svg${ver(s.id)}" width="${w}" height="${h}" alt="${esc(s.alt)}"${p.eager ? '' : ' loading="lazy"'} decoding="async">${cap}</figure>`;
 }

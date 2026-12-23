@@ -27,7 +27,7 @@ let pages = 0, changed = 0;
     if (!name.endsWith('.html')) continue;
     pages++;
     const s = fs.readFileSync(f, 'utf8');
-    const out = s.replace(/(href|src)="(\/assets\/[^"?#]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, (m, attr, u) => {
+    const out = s.replace(/(href|src)="(\/assets\/[^"?#]+\.(?:css|js|svg))(?:\?v=[0-9a-f]+)?"/g, (m, attr, u) => {
       const h = ver(u);
       return h ? `${attr}="${u}?v=${h}"` : m;
     });

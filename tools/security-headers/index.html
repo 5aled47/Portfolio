@@ -213,35 +213,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Rolling them out safely</h2>
-  <ol>
-    <li><strong>Start with the harmless ones.</strong> X-Content-Type-Options, Referrer-Policy, Permissions-Policy and frame protection rarely break anything.</li>
-    <li><strong>HSTS: start short.</strong> Use a few minutes, check every subdomain works over HTTPS, then raise it to a year. Browsers remember HSTS for the full max-age, so a mistake can't be undone quickly.</li>
-    <li><strong>CSP: report first.</strong> Send it as Content-Security-Policy-Report-Only, open your pages with the browser console open, and add the sources it complains about. Switch to the enforcing header once the console is quiet.</li>
-    <li><strong>Check the result</strong> with <code>curl -sI https://your-site/</code> and paste the output into the <a href="/tools/header-analyzer/">HTTP Header Analyzer</a>.</li>
-  </ol>
-  <h3>Where the lines go</h3>
-  <ul>
-    <li><strong>Nginx:</strong> inside the <code>server { }</code> block for the HTTPS site, then <code>nginx -t</code> and reload. A <code>location</code> block that has its own <code>add_header</code> lines does not inherit these, so repeat them there.</li>
-    <li><strong>Apache:</strong> in the virtual host or <code>.htaccess</code>. Needs <code>mod_headers</code> (<code>a2enmod headers</code> on Debian and Ubuntu).</li>
-    <li><strong>_headers:</strong> a file named <code>_headers</code> at the root of the published folder, on static hosts that support it.</li>
-  </ul>
-  <p>WordPress and other CMSs often load scripts and styles from several places, and many themes rely on inline scripts. A strict CSP for them takes testing; the Report-Only mode is there for that.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything is generated in your browser. Your choices are kept in the page address so a copied link rebuilds the same headers; nothing is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" rel="noopener">MDN: HTTP headers reference<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" target="_blank" rel="noopener">MDN: Content Security Policy (CSP)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc6797" target="_blank" rel="noopener">RFC 6797: HTTP Strict Transport Security<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://nginx.org/en/docs/http/ngx_http_headers_module.html" target="_blank" rel="noopener">nginx: ngx_http_headers_module<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -267,7 +239,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/security-headers.js?v=cfd9dbcdd5" defer></script>
 </body>
 </html>

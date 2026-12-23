@@ -4,8 +4,8 @@
  *
  * Inputs
  *   tools-src/sections.json        the sections, in order, and the tool ids in each
- *   tools-src/tools/<id>.json      a tool's metadata (title, short, lead, runs, privacy, docs, scripts)
- *   tools-src/tools/<id>.html      the tool's body: its form, the #out container and an optional .tdoc
+ *   tools-src/tools/<id>.json      a tool's metadata (title, short, lead, runs, keywords, scripts; old privacy/docs fields are ignored)
+ *   tools-src/tools/<id>.html      the tool's body: its form and the #out container (no explanatory text)
  *   assets/tools/<id>.js           the tool's script (loaded after assets/tools/core.js) if it exists
  * Outputs (the whole tools/ folder is deleted and rewritten on every run)
  *   tools/index.html               the dashboard
@@ -243,17 +243,6 @@ ${topbar(false)}
   <div class="tool__body">
 ${t.body}
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>${t.privacy || 'Everything happens in your browser. Nothing you type is sent anywhere or stored.'}</p>
-      ${t.shareNote === '' ? '' : `<p>${t.shareNote || `A copied report link contains what you entered${t.noShare ? ', except anything sensitive' : ''}, so opening it runs the same check again.`}</p>`}
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      ${t.docs.length ? `<ul>${t.docs.map(d => `<li><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)}${NEWTAB}</a> <span aria-hidden="true">&#8599;</span></li>`).join('')}</ul>` : '<p>No external documentation for this one.</p>'}
-    </div>
-  </section>
 ${related.length ? `  <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">

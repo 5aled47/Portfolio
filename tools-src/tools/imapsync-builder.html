@@ -122,19 +122,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Why this page doesn't run the migration</h2>
-  <p>A web page can't open IMAP connections: browsers only speak HTTP and WebSocket, and this site is static, with no server to run a copy job. So this tool prepares the command and you run it on a computer you control. Your passwords never touch this page: the command reads them from files (or, with Docker, from an environment file) that you create on that computer.</p>
-  <h2>Running it</h2>
-  <ol>
-    <li><strong>Get imapsync.</strong> Follow the install instructions for your system on the <a href="https://imapsync.lamiral.info/" target="_blank" rel="noopener">official imapsync site<span class="sr-only"> (opens in a new tab)</span></a>, or use the Docker image <code>gilleslamiral/imapsync</code>, which needs only Docker.</li>
-    <li><strong>Create the password files</strong> shown with the command, each holding just the password on its first line, readable only by you (<code>chmod 600</code>). Delete them when the migration is finished.</li>
-    <li><strong>Test the logins</strong> with <code>--justlogin</code>, then do a <strong>dry run</strong> (<code>--dry</code>): imapsync reports what it would copy without changing anything.</li>
-    <li><strong>Run it for real</strong> by choosing "Copy for real". imapsync skips messages already copied, so you can run the same command again later (for example after switching MX records) to pick up new mail.</li>
-  </ol>
-  <h3>Gmail and Microsoft 365 logins</h3>
-  <p>Gmail and Google Workspace accounts with 2-Step Verification need an app password rather than the normal password, and IMAP must be enabled; a Workspace admin can turn both off. Microsoft 365 work and school accounts usually no longer accept a password over IMAP and need an OAuth2 access token instead. imapsync supports this (<code>--oauthaccesstoken1</code> / <code>--oauthaccesstoken2</code>), and its Office 365 FAQ explains how to get one. Personal Outlook.com accounts may still work with a password or app password.</p>
-  <h3>Big mailboxes</h3>
-  <p>Large mailboxes take hours, and providers limit how much you can download or upload per day (Gmail especially). The <code>--gmail1</code>/<code>--gmail2</code> and <code>--office1</code>/<code>--office2</code> presets set the server plus the throttling, size and folder options that imapsync's author recommends for those services. If a run stops, start it again: it resumes by skipping what is already there.</p>
-</div>

@@ -168,28 +168,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Where the file goes</h2>
-  <p><code>.htaccess</code> lives in the WordPress folder, next to <code>wp-config.php</code>. The leading dot hides it in many file managers and FTP clients, so turn on "show hidden files" before deciding it is missing.</p>
-  <p>WordPress rewrites only the lines between <code># BEGIN WordPress</code> and <code># END WordPress</code> (for example when you save Settings, Permalinks). Anything you add outside those markers stays. That is why the optional rules here sit above the WordPress block: they also need to run first, so a redirect happens before WordPress handles the request.</p>
-  <h2>Nginx does not read .htaccess</h2>
-  <p>On Nginx the same jobs are done in the server block of the site configuration, and a <code>.htaccess</code> file is silently ignored. Use the <a href="/tools/redirect-rules/">Redirect Rule Generator</a> for Nginx redirects. LiteSpeed and OpenLiteSpeed do read <code>.htaccess</code> rewrite rules.</p>
-  <h2>If the site shows a 500 error after the change</h2>
-  <p>A syntax error or a directive the host does not allow in <code>.htaccess</code> (often <code>Options</code>) makes Apache answer every request with 500 Internal Server Error. Restore the previous file, then add the blocks back one at a time. The Apache error log names the line that failed.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything is generated in your browser. Nothing you type is sent anywhere or stored.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developer.wordpress.org/advanced-administration/server/web-server/httpd/" target="_blank" rel="noopener">WordPress: Apache HTTPD / .htaccess<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html" target="_blank" rel="noopener">Apache: mod_rewrite<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://httpd.apache.org/docs/2.4/howto/htaccess.html" target="_blank" rel="noopener">Apache: .htaccess files<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://httpd.apache.org/docs/2.4/mod/mod_expires.html" target="_blank" rel="noopener">Apache: mod_expires<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -215,7 +194,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/wp-htaccess.js?v=c6b8b23bcf" defer></script>
 </body>
 </html>

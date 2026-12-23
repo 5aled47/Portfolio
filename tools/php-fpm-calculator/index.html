@@ -156,34 +156,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Measuring the average process size</h2>
-  <p>Let the site take normal traffic for a while, then on the server run (the process name varies: <code>php-fpm</code> on RHEL-style systems, <code>php-fpm8.3</code> and similar on Debian and Ubuntu):</p>
-  <pre class="code-plain"><code>ps --no-headers -o rss -C php-fpm8.3 | awk '{ sum += $1; n++ } END { if (n) printf "%d processes, average %.0f MB\n", n, sum / n / 1024 }'</code></pre>
-  <p>RSS counts memory shared between PHP processes (code, OPcache) once per process, so this average is higher than the real cost of one more process. That makes the result on the safe side. The figure includes the master process, which is small; with few processes it pulls the average down a little.</p>
-  <p>PHP's <code>memory_limit</code> is the most one request may use, not the typical size. Sizing by <code>memory_limit</code> gives a very low <code>pm.max_children</code>; sizing by the measured average and keeping some memory spare is the usual approach.</p>
-  <h2>"server reached pm.max_children setting"</h2>
-  <p>This warning in the PHP-FPM log means every worker in the pool was busy and a request had to wait. Waiting requests queue on the socket. If they wait long enough, Nginx gives up with 504 Gateway Timeout, or 502 when the queue (the socket's listen backlog) is full. Raising <code>pm.max_children</code> helps only if there is memory for it. Often the real cause is slow requests holding workers: a slow database query, an external API call, a bot crawling uncached pages. Turn on the slow log (<code>request_slowlog_timeout = 5s</code> and <code>slowlog = /var/log/php-fpm/www-slow.log</code>) to see which scripts take the time.</p>
-  <h2>Which pm mode?</h2>
-  <ul>
-    <li><strong>dynamic</strong> keeps a few idle workers ready and adds more up to the limit. A good default for a busy site.</li>
-    <li><strong>ondemand</strong> starts workers only when requests arrive and stops them after <code>pm.process_idle_timeout</code>. Saves memory on servers with many quiet sites, at the cost of a small delay when a worker has to start.</li>
-    <li><strong>static</strong> runs exactly <code>pm.max_children</code> workers all the time. Predictable, and fine on a server dedicated to one busy site.</li>
-  </ul>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything is calculated in your browser. Nothing you type is sent anywhere or stored.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.php.net/manual/en/install.fpm.configuration.php" target="_blank" rel="noopener">PHP manual: FPM configuration<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html" target="_blank" rel="noopener">nginx: ngx_http_fastcgi_module<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -209,7 +182,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/php-fpm-calculator.js?v=d3d2b39d21" defer></script>
 </body>
 </html>

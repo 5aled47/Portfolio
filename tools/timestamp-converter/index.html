@@ -150,27 +150,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What a Unix timestamp is</h2>
-  <p>A Unix timestamp counts the seconds since 1 January 1970 at 00:00:00 UTC (the "epoch"), ignoring leap seconds. It is the same number everywhere in the world, which is why logs, databases and APIs use it. JavaScript and many APIs use milliseconds instead (13 digits today rather than 10).</p>
-  <h3>The year 2038 problem</h3>
-  <p>Systems that store the timestamp as a signed 32-bit integer can count only up to 2,147,483,647, which is 19 January 2038 at 03:14:07 UTC. One second later the value wraps to a negative number (December 1901). Modern 64-bit systems are not affected, but old embedded devices, file formats and database columns (MySQL's TIMESTAMP type, for example, stops at that same moment) can be.</p>
-  <h3>Formats shown</h3>
-  <p>ISO 8601 / RFC 3339 (<code>2025-01-31T12:00:00.000Z</code>) is the unambiguous format for APIs and logs. The RFC 7231 HTTP date (<code>Fri, 31 Jan 2025 12:00:00 GMT</code>) is what HTTP headers such as Expires and Last-Modified use.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs entirely in your browser. Nothing you enter is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc3339" target="_blank" rel="noopener">RFC 3339: Date and time on the internet<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" rel="noopener">MDN: Date<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener">MDN: Intl.DateTimeFormat<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -196,7 +176,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/timestamp-converter.js?v=eb12601f84" defer></script>
 </body>
 </html>

@@ -55,16 +55,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>301 or 302?</h2>
-  <p>Use 301 when the move is permanent: browsers cache it and search engines transfer the old page's standing to the new one. Use 302 while testing or for a genuinely temporary move. A wrong 301 is hard to take back, because browsers that saw it may keep following it from their cache, so test with 302 and switch to 301 when you are sure. (307 and 308 are the equivalents that keep the request method, which matters for forms and APIs, not for page moves.)</p>
-  <h2>Chains and loops</h2>
-  <p>A chain is A to B, then B to C: visitors and crawlers make two trips instead of one, and Google follows only a limited number of hops. Point A straight at C. A loop (A to B to A) never ends and the browser shows "too many redirects". Both are flagged in the result when they appear inside your list.</p>
-  <h2>Where the rules go</h2>
-  <ul>
-    <li><strong>Nginx:</strong> inside the site's <code>server { }</code> block, then test with <code>nginx -t</code> and reload with <code>systemctl reload nginx</code>.</li>
-    <li><strong>Apache and LiteSpeed:</strong> at the top of <code>.htaccess</code>, above the WordPress block, or in the virtual host.</li>
-    <li><strong>_redirects:</strong> a plain text file in the published folder of a static site, on hosts that support the format (Netlify and others).</li>
-  </ul>
-</div>

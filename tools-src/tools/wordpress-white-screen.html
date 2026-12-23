@@ -11,11 +11,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Why WordPress shows a blank page</h2>
-  <p>When PHP hits a fatal error it stops. If error display is off, as it should be on a live site, nothing is sent and the browser shows an empty page. Since WordPress 5.2 a fatal error handler catches most of these, shows "There has been a critical error on this website" instead, and emails the site admin a recovery mode link.</p>
-  <p>The page itself tells you nothing; the error message does. That's why the first step is always to get the error from the log, which names the file and line, and the file path tells you whether it's a plugin, the theme or core.</p>
-  <h3>Before changing anything</h3>
-  <p>Take a backup of the files and database if you can, and change one thing at a time so you know what fixed it.</p>
-</div>

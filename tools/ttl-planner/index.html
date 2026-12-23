@@ -164,26 +164,7 @@
   <p class="hint" id="f-lookup-st" role="status" aria-live="polite"></p>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Why lower the TTL first</h2>
-  <p>Every DNS answer carries a TTL (time to live): how many seconds resolvers may keep it before asking again. If a record has a TTL of 86400 (one day), some visitors will keep reaching the old server for up to a day after you change it. Lowering the TTL to 300 seconds well before the change means that, when you do switch, caches clear within five minutes.</p>
-  <p>The catch: the lower TTL only takes effect once the old, long TTL has run out of every cache. So you lower it at least one old TTL before the change, then wait.</p>
-  <h3>Things a TTL can't fix</h3>
-  <p>Name server changes are also cached at the parent zone (.com, .org, and so on), with a TTL set by the registry that you can't lower. Some resolvers and browsers also impose their own minimum cache times. Plan for the old setup to keep getting some traffic for a day or two whatever you do.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>The timeline is worked out in your browser. If you use the lookup button, the domain name is sent to Cloudflare's and Google's public DNS to read the current TTL.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.cloudflare.com/learning/cdn/glossary/time-to-live-ttl/" target="_blank" rel="noopener">Cloudflare: What is time-to-live (TTL)?<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc2308" target="_blank" rel="noopener">RFC 2308: Negative caching of DNS queries<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank" rel="noopener">RFC 1035: Domain names, implementation and specification<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -209,7 +190,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/ttl-planner.js?v=f23398382c" defer></script>
 </body>
 </html>

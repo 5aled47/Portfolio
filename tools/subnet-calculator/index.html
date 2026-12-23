@@ -149,28 +149,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How CIDR works</h2>
-  <p>An IPv4 address is 32 bits. The prefix length after the slash says how many of those bits identify the network; the rest number the hosts. A /24 leaves 8 host bits, so 256 addresses. The first (all host bits 0) is the network address and the last (all 1) is the broadcast address, leaving 254 for devices.</p>
-  <p>The netmask is the same prefix written as an address (/24 is 255.255.255.0). The wildcard mask is its inverse (0.0.0.255), used by Cisco ACLs and some firewall rules.</p>
-  <h3>/31 and /32</h3>
-  <p>A /32 is a single address, used for loopbacks, floating IPs and firewall rules. A /31 has two addresses and, under RFC 3021, both are usable on a point-to-point link because no broadcast address is needed.</p>
-  <h3>Private and special ranges</h3>
-  <p>10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private (RFC 1918) and never routed on the internet. 100.64.0.0/10 is carrier-grade NAT space: if your router's WAN address is in it, your ISP shares a public IP between customers, so port forwarding from outside will not work.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs entirely in your browser. Nothing you enter is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener">RFC 4632: Classless Inter-domain Routing (CIDR)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918: Address allocation for private internets<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener">RFC 3021: Using 31-bit prefixes on point-to-point links<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc6890" target="_blank" rel="noopener">RFC 6890: Special-purpose IP address registries<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -196,7 +175,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/subnet-calculator.js?v=b1dbaca6fe" defer></script>
 </body>
 </html>

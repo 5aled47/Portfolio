@@ -43,17 +43,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How the numbers work</h2>
-  <p>Each digit is one group of people: the file's owner, its group, then everyone else. Read is 4, write is 2 and execute is 1, added together: 7 is rwx, 6 is rw-, 5 is r-x, 4 is r--. So 755 is rwxr-xr-x and 644 is rw-r--r--. An optional leading digit holds the special bits: setuid (4), setgid (2) and sticky (1), as in 2775.</p>
-  <p>On a folder, "execute" means being allowed to enter it and reach the files inside, which is why folders need x where files usually don't.</p>
-  <h2>Typical permissions for a WordPress site</h2>
-  <p>WordPress's own guidance is folders 755 and files 644, with every file owned by the account the site runs as. The web server should be able to write only where it needs to, mainly <code>wp-content/uploads</code>. For <code>wp-config.php</code>, which holds the database password, WordPress's hardening page suggests 440 or 400 so that other users on the server cannot read it. Which value works depends on how PHP runs:</p>
-  <ul>
-    <li>PHP runs as the file owner (PHP-FPM pool or suEXEC with the site's own user, common on shared and managed hosting): <strong>600</strong> or <strong>400</strong> works.</li>
-    <li>PHP runs as a different user that is in the file's group (for example www-data in the site's group): <strong>640</strong> or <strong>440</strong>.</li>
-    <li>If the site shows "Error establishing a database connection" or a blank page right after a change, PHP can no longer read the file: go back to 640 or 644 and check the ownership.</li>
-  </ul>
-  <p>777 and 666 are never the fix for a permissions error. They let every account and process on the server change the files. Fix the owner instead, with <code>chown</code>.</p>
-</div>

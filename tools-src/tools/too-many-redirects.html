@@ -11,9 +11,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What a redirect loop is</h2>
-  <p>A redirect tells the browser to request another URL. When the chain leads back to a URL it has already visited, browsers stop after a set number of hops (around 20) and show <code>ERR_TOO_MANY_REDIRECTS</code> or "The page isn't redirecting properly".</p>
-  <p>Loops almost always involve two layers that disagree: one says "go to HTTPS", the other believes the request is still HTTP and redirects again; or one prefers www and the other the bare domain. The fix is to find both layers and make them agree, ideally with only one of them redirecting.</p>
-</div>

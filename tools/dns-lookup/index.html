@@ -140,26 +140,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Reading the results</h2>
-  <p>Each record is asked of two public resolvers, Cloudflare (1.1.1.1) and Google (8.8.8.8), over DNS-over-HTTPS. When they agree, that is what most of the internet sees. When they differ, the usual reasons are a recent change that one resolver has cached longer (the TTL tells you how long), or a DNS provider that answers differently by location.</p>
-  <p>This is not a worldwide propagation test: it shows two large resolvers, not every ISP. It is usually enough to tell whether a change is live.</p>
-  <h3>DNSSEC</h3>
-  <p>"DNSSEC validated" means the resolver checked the answer's cryptographic signatures. If a domain fails with SERVFAIL but answers when validation is switched off, its DNSSEC is broken, usually a DS record left at the registrar after moving DNS providers.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs in your browser. The name you enter is sent to the public DNS-over-HTTPS services of Cloudflare and Google, as any DNS lookup would be. Nothing is stored.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.cloudflare.com/learning/dns/dns-records/" target="_blank" rel="noopener">Cloudflare: DNS record types<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.cloudflare.com/learning/dns/dnssec/how-dnssec-works/" target="_blank" rel="noopener">Cloudflare: How DNSSEC works<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developers.google.com/speed/public-dns/docs/doh/json" target="_blank" rel="noopener">Google Public DNS: DNS-over-HTTPS JSON API<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -185,7 +166,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/dns-lookup.js?v=694464a64c" defer></script>
 </body>
 </html>

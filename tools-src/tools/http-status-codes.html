@@ -25,14 +25,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Who sent the error?</h2>
-  <p>On a modern hosting stack a request passes through several layers: a CDN or proxy (such as Cloudflare), the web server (Nginx, Apache, LiteSpeed), PHP (usually PHP-FPM) and the application with its database. Each layer can produce an error, and the same number can come from different places. The quickest way to narrow it down is to look at the error page itself (a Cloudflare page, a plain "nginx" page or a themed WordPress page) and at the response headers, such as <code>server</code> and <code>cf-ray</code>.</p>
-  <h2>The first logs to read</h2>
-  <ul>
-    <li>Web server error log: <code>/var/log/nginx/error.log</code> or <code>/var/log/apache2/error.log</code> (<code>/var/log/httpd/</code> on RHEL-style systems), or the host's log viewer.</li>
-    <li>PHP-FPM log, often <code>/var/log/php8.3-fpm.log</code> or under <code>/var/log/php-fpm/</code>.</li>
-    <li>WordPress: <code>wp-content/debug.log</code> once <code>WP_DEBUG_LOG</code> is on.</li>
-  </ul>
-</div>

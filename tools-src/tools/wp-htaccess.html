@@ -47,13 +47,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Where the file goes</h2>
-  <p><code>.htaccess</code> lives in the WordPress folder, next to <code>wp-config.php</code>. The leading dot hides it in many file managers and FTP clients, so turn on "show hidden files" before deciding it is missing.</p>
-  <p>WordPress rewrites only the lines between <code># BEGIN WordPress</code> and <code># END WordPress</code> (for example when you save Settings, Permalinks). Anything you add outside those markers stays. That is why the optional rules here sit above the WordPress block: they also need to run first, so a redirect happens before WordPress handles the request.</p>
-  <h2>Nginx does not read .htaccess</h2>
-  <p>On Nginx the same jobs are done in the server block of the site configuration, and a <code>.htaccess</code> file is silently ignored. Use the <a href="/tools/redirect-rules/">Redirect Rule Generator</a> for Nginx redirects. LiteSpeed and OpenLiteSpeed do read <code>.htaccess</code> rewrite rules.</p>
-  <h2>If the site shows a 500 error after the change</h2>
-  <p>A syntax error or a directive the host does not allow in <code>.htaccess</code> (often <code>Options</code>) makes Apache answer every request with 500 Internal Server Error. Restore the previous file, then add the blocks back one at a time. The Apache error log names the line that failed.</p>
-</div>

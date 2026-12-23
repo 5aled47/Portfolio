@@ -19,17 +19,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What Certificate Transparency is</h2>
-  <p>Every publicly trusted certificate has to be recorded in public, append-only Certificate Transparency (CT) logs before browsers such as Chrome and Safari will accept it. Anyone can read those logs, so you can see every certificate ever issued for your domain, including ones you did not request.</p>
-  <p>This page asks <a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh<span class="sr-only"> (opens in a new tab)</span></a>, a free search service run by Sectigo that indexes the CT logs. CAs usually log a "precertificate" first and then the final certificate, so the same certificate can appear twice; this page merges them by serial number.</p>
-  <h3>Useful for</h3>
-  <ul>
-    <li>Checking whether a renewal actually happened, and when the current certificate expires.</li>
-    <li>Finding subdomains that have certificates (and so probably exist), including forgotten ones.</li>
-    <li>Spotting a certificate from a CA you don't use. If that happens, find out who requested it and consider a CAA record that names only the CAs you use.</li>
-  </ul>
-  <h3>Limits</h3>
-  <p>crt.sh is a free service and can be slow or time out, especially for big domains with thousands of certificates. Including subdomains makes the search much heavier. If it fails, try again later or open crt.sh directly. A certificate showing here does not mean it is installed anywhere: CT shows what was issued, not what a server is using.</p>
-</div>

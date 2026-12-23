@@ -205,35 +205,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>The five fields</h2>
-  <p>A crontab line is <code>minute hour day-of-month month day-of-week command</code>. Each field takes a number, <code>*</code> (every value), a list (<code>1,15</code>), a range (<code>9-17</code>) or a step (<code>*/15</code>, <code>0-30/10</code>). Months and weekdays can also be written as names: <code>JAN</code> to <code>DEC</code>, <code>SUN</code> to <code>SAT</code>. Sunday is both 0 and 7.</p>
-  <h2>Mistakes that catch people out</h2>
-  <ul>
-    <li><strong>Day of month and day of week together are OR, not AND.</strong> <code>0 9 1 * MON</code> runs on the 1st of every month and on every Monday. Cron only treats them as AND when one of the two fields starts with <code>*</code>.</li>
-    <li><strong><code>%</code> means "new line" in a crontab.</strong> Everything after an unescaped <code>%</code> is passed to the command as input. Write <code>\%</code>, for example in <code>date +\%F</code>.</li>
-    <li><strong>Cron has a minimal PATH</strong> (often just <code>/usr/bin:/bin</code>) and no login shell settings. Use full paths to <code>php</code>, <code>wp</code> and scripts, or set <code>PATH=</code> at the top of the crontab.</li>
-    <li><strong>The server's time zone decides when jobs run</strong>, not yours. Many servers run on UTC. Some cron implementations (cronie) accept <code>CRON_TZ=</code> in the crontab.</li>
-    <li><strong>Daylight saving time.</strong> In zones with DST, a job set inside the hour the clocks change can be skipped or run twice, depending on the cron implementation. Avoid roughly 01:00 to 03:00 local time for important jobs, or keep the server on UTC.</li>
-    <li><strong>Uneven steps.</strong> <code>*/7</code> in the minute field runs at 0, 7, 14 &hellip; 56 and then again at 0, so the last gap is 4 minutes. Steps restart every hour (or day) rather than running continuously.</li>
-    <li><strong>Silent failures.</strong> Output goes to the user's local mail, or nowhere. While setting a job up, send it to a log file (<code>&gt;&gt; /home/user/cron.log 2&gt;&amp;1</code>) instead of <code>/dev/null</code>.</li>
-  </ul>
-  <h2>Replacing WP-Cron with a real cron job</h2>
-  <p>WordPress runs its scheduled tasks when someone visits the site, so on a quiet site they run late, and on a busy one the check runs on every page load. Add <code>define( 'DISABLE_WP_CRON', true );</code> to wp-config.php and run WP-Cron from the system crontab every 5 or 15 minutes instead, with WP-CLI or PHP as in the example command.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything is calculated in your browser, including the run times (with your browser's own time zone data). Nothing you type is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://man7.org/linux/man-pages/man5/crontab.5.html" target="_blank" rel="noopener">crontab(5) manual: the expression format<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/" target="_blank" rel="noopener">WordPress: Hooking WP-Cron into the system task scheduler<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.wordpress.org/cli/commands/cron/event/run/" target="_blank" rel="noopener">WP-CLI: wp cron event run<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -259,7 +231,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/cron-generator.js?v=0710611e43" defer></script>
 </body>
 </html>

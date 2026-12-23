@@ -11,17 +11,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What you can paste</h2>
-  <ul>
-    <li><strong>A certificate</strong> (<code>.crt</code>, <code>.pem</code>, <code>.cer</code> in text form): the file your CA sent, or what your host shows in its SSL settings.</li>
-    <li><strong>A chain</strong>: several certificates one after another, as in a <code>fullchain.pem</code> or <code>ca-bundle</code>. The order is checked.</li>
-    <li><strong>A CSR</strong>: the request you send to the CA. Check the names and key before you submit it, since a mistake means a new order.</li>
-  </ul>
-  <p>Binary DER files will not paste as text. Convert one first with <code>openssl x509 -inform der -in cert.der -out cert.pem</code>.</p>
-  <h3>Getting the certificate a site is serving</h3>
-  <p>Run <code>openssl s_client -connect example.com:443 -servername example.com -showcerts &lt;/dev/null</code> and paste the blocks it prints. That shows exactly what the server sends, including whether the intermediates are there.</p>
-  <h3>The sample</h3>
-  <p>"Load a sample" pastes a self-signed test certificate made for this page with OpenSSL. It is not issued by any real CA, so it will show as self-signed.</p>
-</div>

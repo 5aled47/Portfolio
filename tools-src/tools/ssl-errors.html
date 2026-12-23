@@ -11,11 +11,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What the browser checks</h2>
-  <p>Before showing an HTTPS page, the browser checks three things about the certificate the server presents: that it covers the hostname in the address bar, that today's date is within its validity period, and that it chains up to a root certificate the device trusts. Each check has its own error code, which is why the code is the best starting point.</p>
-  <p>Some problems only show on some devices. Desktop browsers often repair an incomplete chain on their own, while phones and command-line tools don't, so "it works for me" is not proof the setup is right.</p>
-  <h3>HSTS</h3>
-  <p>A site that sends <code>Strict-Transport-Security</code> takes away the option to click through a warning. That protects visitors, but it means any certificate problem takes the site offline for them until it is fixed.</p>
-</div>

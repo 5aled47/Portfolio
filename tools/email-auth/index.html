@@ -138,33 +138,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What gets checked</h2>
-  <ul>
-    <li><strong>MX</strong>: where the domain receives mail, whether those hosts resolve, and whether the domain publishes a "null MX" (<code>0 .</code>) to say it accepts no mail at all.</li>
-    <li><strong>SPF</strong>: the one <code>v=spf1</code> TXT record that lists the servers allowed to send for the domain. Every <code>include:</code> and <code>redirect=</code> is followed and the DNS lookups are counted against the limit of 10 from RFC 7208. Over the limit, receivers return a permanent error and SPF fails for every message.</li>
-    <li><strong>DMARC</strong>: the policy at <code>_dmarc.</code> that tells receivers what to do when SPF and DKIM don't line up with the From domain, and where to send reports.</li>
-    <li><strong>DKIM</strong>: public keys at <code>&lt;selector&gt;._domainkey.</code>. Selectors are chosen by each sending service and can't be listed from DNS, so only the ones you type (or common ones) can be found. "None found" does not prove DKIM is missing.</li>
-    <li><strong>BIMI, MTA-STS and TLS-RPT</strong>: optional extras for a logo in the inbox, enforced TLS for incoming mail, and reports about TLS failures.</li>
-  </ul>
-  <h3>How SPF lookups are counted</h3>
-  <p>The mechanisms <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code> and <code>exists</code>, and the <code>redirect</code> modifier, each cost one DNS lookup, including the ones inside included records. <code>ip4</code>, <code>ip6</code> and <code>all</code> cost nothing. Lookups that return no answer ("void lookups") are limited to two. This tool counts every branch, as most receivers and checkers do; a real receiver stops at the first match, so a record slightly over the limit can work for some messages and fail for others.</p>
-  <h3>What this tool can't see</h3>
-  <p>The MTA-STS policy file lives at <code>https://mta-sts.&lt;domain&gt;/.well-known/mta-sts.txt</code>. Browsers only let a page read it if that server sends CORS headers, which most don't, so the file usually can't be shown here. Open the address yourself to check it. Everything else is plain DNS.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs in your browser. The domain and DKIM selectors are sent to Cloudflare's public DNS-over-HTTPS service, as any DNS lookup would be. If the domain has an MTA-STS record, your browser also tries to read its policy file from the domain's own mta-sts server. Nothing is stored.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc7208" target="_blank" rel="noopener">RFC 7208: Sender Policy Framework (SPF)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc7489" target="_blank" rel="noopener">RFC 7489: DMARC<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc6376" target="_blank" rel="noopener">RFC 6376: DKIM signatures<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc8461" target="_blank" rel="noopener">RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -190,7 +164,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/email-auth.js?v=a5310ca345" defer></script>
 </body>
 </html>

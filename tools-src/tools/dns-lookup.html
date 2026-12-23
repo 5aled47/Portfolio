@@ -20,11 +20,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Reading the results</h2>
-  <p>Each record is asked of two public resolvers, Cloudflare (1.1.1.1) and Google (8.8.8.8), over DNS-over-HTTPS. When they agree, that is what most of the internet sees. When they differ, the usual reasons are a recent change that one resolver has cached longer (the TTL tells you how long), or a DNS provider that answers differently by location.</p>
-  <p>This is not a worldwide propagation test: it shows two large resolvers, not every ISP. It is usually enough to tell whether a change is live.</p>
-  <h3>DNSSEC</h3>
-  <p>"DNSSEC validated" means the resolver checked the answer's cryptographic signatures. If a domain fails with SERVFAIL but answers when validation is switched off, its DNSSEC is broken, usually a DS record left at the registrar after moving DNS providers.</p>
-</div>

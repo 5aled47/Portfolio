@@ -67,18 +67,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Rolling out DMARC safely</h2>
-  <ol>
-    <li><strong>Monitor:</strong> publish <code>p=none</code> with a <code>rua</code> address. Nothing changes for delivery; you start receiving daily reports listing every server that sent mail as your domain.</li>
-    <li><strong>Fix your senders:</strong> for each legitimate service in the reports, make sure DKIM signs with your domain, or that SPF passes for a Return-Path on your domain. Both must "align" with the From domain.</li>
-    <li><strong>Quarantine:</strong> once your real mail passes, move to <code>p=quarantine</code>. You can start with <code>pct=25</code> and raise it, watching the reports.</li>
-    <li><strong>Reject:</strong> when quarantine has run cleanly for a while, set <code>p=reject</code>. Spoofed mail is then refused outright.</li>
-  </ol>
-  <p>How long each step takes depends on how many services send for you. A domain with one mailbox provider can move in weeks; one with many marketing and billing tools often takes months.</p>
-  <h3>Alignment</h3>
-  <p>DMARC passes when SPF or DKIM passes <em>and</em> its domain matches the From domain. Relaxed alignment (the default) accepts a subdomain, so a DKIM signature by <code>mail.example.com</code> aligns with <code>example.com</code>. Strict requires an exact match. Keep relaxed unless you have a reason not to.</p>
-  <h3>Reports sent to another domain</h3>
-  <p>If the <code>rua</code> or <code>ruf</code> address is on a different domain (a reporting service, for example), that domain must publish a TXT record at <code>&lt;your-domain&gt;._report._dmarc.&lt;their-domain&gt;</code> containing <code>v=DMARC1</code>, or receivers won't send the reports. Reporting services usually publish it for you.</p>
-</div>

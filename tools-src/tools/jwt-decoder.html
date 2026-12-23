@@ -12,12 +12,3 @@
 </form>
 <p class="note">Anyone who has a JWT can read its contents: the payload is only encoded, not encrypted. A valid, unexpired token also works as a password. Avoid pasting live production tokens into any website, this one included; this page doesn't send it anywhere, but your clipboard and screen are still exposed.</p>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How a JWT is built</h2>
-  <p>A signed JWT is three Base64URL parts separated by dots: a header (the algorithm, <code>alg</code>, and often a key ID, <code>kid</code>), a payload of claims, and a signature over the first two. Decoding the first two parts needs no key. Checking the signature does, so this tool does not verify it: a token shown here could have been forged or tampered with.</p>
-  <h3>The registered claims</h3>
-  <p><code>iss</code> is who issued the token, <code>sub</code> who it is about, <code>aud</code> who it is meant for. <code>exp</code>, <code>nbf</code> and <code>iat</code> are expiry, not-before and issued-at times in Unix seconds. Servers usually allow a minute or two of clock skew.</p>
-  <h3>Five parts instead of three</h3>
-  <p>A token with five parts is an encrypted JWT (JWE). Only its header is readable without the decryption key.</p>
-</div>

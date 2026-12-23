@@ -112,12 +112,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Using the file</h2>
-  <p>Save the output as <code>wp-config.php</code> in the WordPress root folder (the one with <code>wp-settings.php</code>), or one folder above it, which WordPress also checks. Upload it as plain text without a byte-order mark: anything printed before <code>&lt;?php</code> causes "headers already sent" errors.</p>
-  <h2>The security keys</h2>
-  <p>The eight keys and salts sign the login cookies. They are generated here with your browser's cryptographic random number generator, 64 characters each, the same length and character set the WordPress.org secret key service uses (minus the quote and backslash). They are never put in the page address, so a shared link gives the other person their own fresh keys. Changing the keys on a live site logs every user out, which is a useful step after a compromise.</p>
-  <h2>Debug settings</h2>
-  <p>"Log to file only" sets <code>WP_DEBUG_LOG</code>, which writes to <code>wp-content/debug.log</code>. That file can be downloaded by anyone who guesses the address unless the server blocks it, so turn logging off again when you are done, or give <code>WP_DEBUG_LOG</code> a path outside the web root (supported since WordPress 5.1).</p>
-</div>

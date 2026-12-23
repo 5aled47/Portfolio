@@ -30,10 +30,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Which encoding do I need?</h2>
-  <p><strong>Base64</strong> turns any bytes into 64 safe characters (A to Z, a to z, 0 to 9, + and /), padded with = to a multiple of four. It is used in email attachments, data: URLs, HTTP Basic authentication and Kubernetes secrets. It is an encoding, not encryption: anyone can decode it.</p>
-  <p><strong>Base64URL</strong> swaps + and / for - and _ and usually drops the padding, so the result can sit in a URL or a file name. JSON Web Tokens use it.</p>
-  <p><strong>URL encoding</strong> (percent-encoding) writes reserved characters as %XX, using the UTF-8 bytes, so a value can go inside a query string. Form encoding is the same except that spaces become +, as browsers send HTML form data.</p>
-</div>

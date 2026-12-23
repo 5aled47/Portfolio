@@ -201,32 +201,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>The short version</h2>
-  <ul>
-    <li><strong>Files whose name changes when their content changes</strong> (build tools add a hash: <code>app.3f9a1c.js</code>) can be cached for a year with <code>immutable</code>. A new version gets a new name, so nobody sees stale files.</li>
-    <li><strong>HTML pages</strong> keep the same URL when they change, so browsers should check for a new version every time (<code>no-cache</code>). With an ETag or Last-Modified, the check is a tiny 304 response.</li>
-    <li><strong>Per-user pages</strong> must be <code>private</code>, or a CDN may show one visitor&rsquo;s page to another.</li>
-    <li><strong>Sensitive responses</strong> (banking, tokens, personal data) use <code>no-store</code>.</li>
-  </ul>
-  <h3>no-cache is not "don't cache"</h3>
-  <p><code>no-cache</code> means "store it, but check with the server before every use". <code>no-store</code> means "never keep a copy". Mixing them up is the most common Cache-Control mistake.</p>
-  <h3>Browsers and CDNs</h3>
-  <p><code>max-age</code> applies to every cache. <code>s-maxage</code> overrides it for shared caches (CDNs, proxies) only, so a CDN can keep HTML for a few minutes while browsers always check. The <code>CDN-Cache-Control</code> header does the same job for CDNs that support it, without affecting other proxies. Many CDNs also have their own cache rules that can override these headers, so check the CDN&rsquo;s settings too.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything runs in your browser. Your choices (or the value you paste) are kept in the page address so a copied link shows the same result; nothing is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control" target="_blank" rel="noopener">MDN: Cache-Control<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching" target="_blank" rel="noopener">MDN: HTTP caching<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111: HTTP caching<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://web.dev/articles/http-cache" target="_blank" rel="noopener">web.dev: Prevent unnecessary network requests with the HTTP Cache<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -252,7 +227,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/cache-control.js?v=5112af4f5a" defer></script>
 </body>
 </html>

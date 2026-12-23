@@ -10,11 +10,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What the error means</h2>
-  <p>WordPress shows "Error establishing a database connection" whenever its first connection to MySQL or MariaDB fails, whatever the reason. The message hides the real cause, which could be a wrong password, a database server that is down, or one that is too busy to accept another connection.</p>
-  <p>The quickest way to the cause is to connect with the same settings yourself: the database server's own error message ("Access denied", "Unknown database", "Can't connect") tells you which part is wrong.</p>
-  <h3>After a migration</h3>
-  <p>This error is most common right after moving a site. The database user, its password and the database host usually differ on the new server, so <code>wp-config.php</code> needs updating.</p>
-</div>

@@ -437,15 +437,16 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   CSS/JS URL. Always rebuild after editing anything in `assets/tools/`, or visitors keep the old file.
 - **Pages.** `/tools/` (dashboard with a filter), `/tools/<section>/` (one per section in `sections.json`),
   `/tools/<id>/` per tool, and `/tools/guides/<id>/` for the troubleshooting guides. The builder adds the page
-  chrome: menu, breadcrumb, h1, lead, section nav, the privacy and documentation boxes, related tools, footer,
+  chrome: menu, breadcrumb, h1, lead, section nav, related tools, footer,
   metadata (canonical, Open Graph with `assets/og/tools.jpg`, `WebApplication` or `HowTo` JSON-LD).
 - **Adding a tool:** add its id to a section in `tools-src/sections.json`; create `tools-src/tools/<id>.json`
-  (`title`, `short`, `lead`, `runs`: browser|dns|api|local, `keywords`, `privacy`, `docs` [{t,u}], optional
-  `related`, `scripts`, `shareNote`) and `tools-src/tools/<id>.html` (the form, `<div class="out" id="out">`, an
-  optional `.tdoc`; no h1); write `assets/tools/<id>.js` using `window.KT` from `core.js`; run `npm run tools`.
+  (`title`, `short`, `lead`, `runs`: browser|dns|api|local, `keywords`, optional
+  `related`, `scripts`, `shareNote`) and `tools-src/tools/<id>.html` (the form and `<div class="out" id="out">`;
+  no h1, and no explanatory text below the tool: the owner removed those sections); write `assets/tools/<id>.js` using `window.KT` from `core.js`; run `npm run tools`.
   Copy an existing tool (`dns-lookup` is the reference).
 - **Every tool gives:** a simple form, a plain result (`KT.report`: status, summary, checks), a technical
-  explanation, recommended actions, documentation links, and a share bar. Sharing works by putting the form
+  explanation ("What this means"), recommended actions and a share bar. No documentation links, no
+  "How it works and privacy" box and no background text: the owner asked for the pages to stay lean. Sharing works by putting the form
   values in the URL (`KT.bindForm`), so a copied link re-runs the check. Fields marked `data-noshare`
   (passwords, pasted headers, tokens, certificates) never go in the URL. Nothing is stored: there is no database.
 - **Static limits.** Everything runs in the visitor's browser. The only outside services are public ones that

@@ -131,35 +131,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Getting the headers</h2>
-  <ul>
-    <li><strong>Terminal (macOS, Linux, Windows 10 and later):</strong> <code>curl -sIL --compressed https://example.com/</code>. <code>-I</code> asks for headers only, <code>-L</code> follows redirects (each response is printed), <code>--compressed</code> asks for gzip or Brotli as a browser would, so compression shows up.</li>
-    <li><strong>Browser:</strong> open the developer tools (F12), go to Network, reload, click the first request (the page itself), and copy the Response Headers (Chrome and Firefox have a "Raw" toggle).</li>
-  </ul>
-  <p>Some servers answer a <code>HEAD</code> request (what <code>-I</code> sends) differently from a normal page load. If something looks missing, compare with <code>curl -s -D - -o /dev/null https://example.com/</code>, which makes a normal GET request and prints only the headers.</p>
-  <h2>What is checked</h2>
-  <ul>
-    <li><strong>Security:</strong> Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, frame protection (X-Frame-Options or frame-ancestors), Referrer-Policy and Permissions-Policy. The grade counts these six.</li>
-    <li><strong>Cookies:</strong> the Secure, HttpOnly and SameSite flags on each Set-Cookie.</li>
-    <li><strong>Information leaks:</strong> software versions in Server and X-Powered-By.</li>
-    <li><strong>Caching and delivery:</strong> Cache-Control, Expires, ETag, Last-Modified, Age, CDN cache status headers and compression.</li>
-  </ul>
-  <p>To build a fixed set of headers, use the <a href="/tools/security-headers/">Security Headers Generator</a>.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Analysed entirely in your browser: the headers you paste are not sent anywhere and are never put in the share link. Cookie values are not shown in the report.</p>
-      <p>A copied report link contains what you entered, except anything sensitive, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers" target="_blank" rel="noopener">MDN: HTTP headers reference<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie" target="_blank" rel="noopener">MDN: Set-Cookie<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP" target="_blank" rel="noopener">MDN: Content Security Policy (CSP)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc9111" target="_blank" rel="noopener">RFC 9111: HTTP caching<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -185,7 +157,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/header-analyzer.js?v=88fce74c35" defer></script>
 </body>
 </html>

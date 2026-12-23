@@ -207,27 +207,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Before you run anything</h2>
-  <p>WP-CLI changes the live database directly, with no undo. Export the database first (<code>wp db export</code>) for anything that writes. Run the commands as the user that owns the site files, not root: files WP-CLI creates as root (cache files, uploads, updated plugins) end up owned by root, and the web server may not be able to change them later. That is why WP-CLI refuses to run as root unless you add <code>--allow-root</code>.</p>
-  <h2>When the site is broken</h2>
-  <p>WP-CLI loads WordPress, including plugins and the theme, so a fatal error in a plugin also breaks WP-CLI. <code>--skip-plugins</code> and <code>--skip-themes</code> load WordPress without them, which is usually enough to deactivate the plugin or switch the theme that causes the error.</p>
-  <h2>Why search-replace and not SQL</h2>
-  <p>WordPress stores many settings as PHP serialized data, which records the length of every string. Replacing a URL with a plain SQL <code>UPDATE</code> changes the text but not the lengths, and the setting is silently lost. <code>wp search-replace</code> unserializes, replaces and re-serializes, so lengths stay correct.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Everything is built in your browser. Nothing you type is sent anywhere. A generated password appears only on screen and is never put in the page address.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developer.wordpress.org/cli/commands/" target="_blank" rel="noopener">WP-CLI commands reference<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.wordpress.org/cli/commands/search-replace/" target="_blank" rel="noopener">WP-CLI: wp search-replace<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://make.wordpress.org/cli/handbook/" target="_blank" rel="noopener">WP-CLI handbook<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -253,7 +233,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/wp-cli-builder.js?v=2db736d853" defer></script>
 </body>
 </html>

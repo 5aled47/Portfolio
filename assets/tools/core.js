@@ -7,7 +7,7 @@
      2. an easy-to-read result                 -> KT.report({ status, title, summary, checks })
      3. a technical explanation                -> report.explain
      4. recommended actions                    -> report.actions
-     5. documentation links                    -> report.docs (and the static "Documentation" box)
+     5. documentation links                    -> not shown (removed from the pages at the owner's request)
      6. a shareable report                     -> the form values live in the URL (?a=..), so a copied
                                                   link re-runs the same check; plus Copy results / Print. */
 (function () {
@@ -267,7 +267,6 @@
       + (r.body || '')
       + (r.explain ? '<h3>What this means</h3><div class="prose-s">' + r.explain + '</div>' : '')
       + (r.actions && r.actions.length ? '<h3>Recommended actions</h3><ol>' + r.actions.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol>' : '')
-      + (r.docs && r.docs.length ? '<h3>Documentation</h3>' + docsList(r.docs) : '')
       + '</div>'
       + (r.share === false ? '' : '<div class="rep__share"><span class="lbl">Share this report:</span><button type="button" class="btn" data-kt="link">Copy link</button><button type="button" class="btn" data-kt="text">Copy results</button><button type="button" class="btn" data-kt="print">Print or save as PDF</button><span class="st" role="status" aria-live="polite"></span></div>')
       + '</section>';

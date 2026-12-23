@@ -146,29 +146,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Who sent the error?</h2>
-  <p>On a modern hosting stack a request passes through several layers: a CDN or proxy (such as Cloudflare), the web server (Nginx, Apache, LiteSpeed), PHP (usually PHP-FPM) and the application with its database. Each layer can produce an error, and the same number can come from different places. The quickest way to narrow it down is to look at the error page itself (a Cloudflare page, a plain "nginx" page or a themed WordPress page) and at the response headers, such as <code>server</code> and <code>cf-ray</code>.</p>
-  <h2>The first logs to read</h2>
-  <ul>
-    <li>Web server error log: <code>/var/log/nginx/error.log</code> or <code>/var/log/apache2/error.log</code> (<code>/var/log/httpd/</code> on RHEL-style systems), or the host's log viewer.</li>
-    <li>PHP-FPM log, often <code>/var/log/php8.3-fpm.log</code> or under <code>/var/log/php-fpm/</code>.</li>
-    <li>WordPress: <code>wp-content/debug.log</code> once <code>WP_DEBUG_LOG</code> is on.</li>
-  </ul>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>A reference that runs in your browser. Nothing you type is sent anywhere or stored.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110#name-status-codes" target="_blank" rel="noopener">RFC 9110: HTTP Semantics (status codes)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">MDN: HTTP response status codes<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/" target="_blank" rel="noopener">Cloudflare: 5xx errors<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -194,7 +172,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/http-status-codes.js?v=cbd014c430" defer></script>
 </body>
 </html>

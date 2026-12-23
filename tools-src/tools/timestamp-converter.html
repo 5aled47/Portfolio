@@ -30,12 +30,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>What a Unix timestamp is</h2>
-  <p>A Unix timestamp counts the seconds since 1 January 1970 at 00:00:00 UTC (the "epoch"), ignoring leap seconds. It is the same number everywhere in the world, which is why logs, databases and APIs use it. JavaScript and many APIs use milliseconds instead (13 digits today rather than 10).</p>
-  <h3>The year 2038 problem</h3>
-  <p>Systems that store the timestamp as a signed 32-bit integer can count only up to 2,147,483,647, which is 19 January 2038 at 03:14:07 UTC. One second later the value wraps to a negative number (December 1901). Modern 64-bit systems are not affected, but old embedded devices, file formats and database columns (MySQL's TIMESTAMP type, for example, stops at that same moment) can be.</p>
-  <h3>Formats shown</h3>
-  <p>ISO 8601 / RFC 3339 (<code>2025-01-31T12:00:00.000Z</code>) is the unambiguous format for APIs and logs. The RFC 7231 HTTP date (<code>Fri, 31 Jan 2025 12:00:00 GMT</code>) is what HTTP headers such as Expires and Last-Modified use.</p>
-</div>

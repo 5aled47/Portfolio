@@ -131,35 +131,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How to get the full headers</h2>
-  <ul>
-    <li><strong>Gmail:</strong> open the message, click the three-dot menu next to Reply, then "Show original". Copy everything above the message text, or use "Copy to clipboard".</li>
-    <li><strong>Outlook on the web:</strong> open the message, choose the three-dot menu, then View, then "View message details".</li>
-    <li><strong>Outlook for Windows:</strong> open the message in its own window, then File, Properties. The headers are in "Internet headers".</li>
-    <li><strong>Apple Mail:</strong> select the message, then View, Message, All Headers (or Raw Source).</li>
-    <li><strong>Thunderbird:</strong> open the message, then View, Message Source (Ctrl+U).</li>
-  </ul>
-  <h2>Reading the path</h2>
-  <p>Every server that handles a message adds a <code>Received</code> header at the top, so the list in the raw headers reads from the last hop back to the first. This tool reverses it, so the first row is where the message started. Each row's time comes from that server's own clock, so a delay is the gap between two servers' timestamps. Big gaps point to the server that held the message (queues, greylisting, spam scanning, a remote server that was down). A negative delay just means two clocks disagree.</p>
-  <h3>Which results to trust</h3>
-  <p><code>Authentication-Results</code> is added by the receiving server. Only trust the one added by your own mail provider, normally the topmost. Anyone sending a message can insert fake ones further down. <code>Received</code> lines below your provider's first hop can be forged in the same way.</p>
-  <h3>Alignment</h3>
-  <p>DMARC passes only when SPF or DKIM passes for a domain that matches the From address. SPF checks the Return-Path (envelope) domain, DKIM checks the <code>d=</code> domain of the signature. A newsletter service that passes SPF for its own bounce domain still fails DMARC unless it also signs with your domain.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs entirely in your browser. The headers you paste are never sent anywhere and are not put in the page address, so a copied link does not include them; use Copy results to share the findings.</p>
-      <p>The headers are never put in the page address, so a copied link opens an empty analyser. Use Copy results or Print to share what it found.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc5322" target="_blank" rel="noopener">RFC 5322: Internet Message Format<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc8601" target="_blank" rel="noopener">RFC 8601: Authentication-Results header<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc8617" target="_blank" rel="noopener">RFC 8617: Authenticated Received Chain (ARC)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://support.google.com/mail/answer/29436" target="_blank" rel="noopener">Gmail Help: Trace an email with its full headers<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -185,7 +157,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/email-headers.js?v=14c7beb06f" defer></script>
 </body>
 </html>

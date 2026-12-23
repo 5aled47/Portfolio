@@ -35,19 +35,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Measuring the average process size</h2>
-  <p>Let the site take normal traffic for a while, then on the server run (the process name varies: <code>php-fpm</code> on RHEL-style systems, <code>php-fpm8.3</code> and similar on Debian and Ubuntu):</p>
-  <pre class="code-plain"><code>ps --no-headers -o rss -C php-fpm8.3 | awk '{ sum += $1; n++ } END { if (n) printf "%d processes, average %.0f MB\n", n, sum / n / 1024 }'</code></pre>
-  <p>RSS counts memory shared between PHP processes (code, OPcache) once per process, so this average is higher than the real cost of one more process. That makes the result on the safe side. The figure includes the master process, which is small; with few processes it pulls the average down a little.</p>
-  <p>PHP's <code>memory_limit</code> is the most one request may use, not the typical size. Sizing by <code>memory_limit</code> gives a very low <code>pm.max_children</code>; sizing by the measured average and keeping some memory spare is the usual approach.</p>
-  <h2>"server reached pm.max_children setting"</h2>
-  <p>This warning in the PHP-FPM log means every worker in the pool was busy and a request had to wait. Waiting requests queue on the socket. If they wait long enough, Nginx gives up with 504 Gateway Timeout, or 502 when the queue (the socket's listen backlog) is full. Raising <code>pm.max_children</code> helps only if there is memory for it. Often the real cause is slow requests holding workers: a slow database query, an external API call, a bot crawling uncached pages. Turn on the slow log (<code>request_slowlog_timeout = 5s</code> and <code>slowlog = /var/log/php-fpm/www-slow.log</code>) to see which scripts take the time.</p>
-  <h2>Which pm mode?</h2>
-  <ul>
-    <li><strong>dynamic</strong> keeps a few idle workers ready and adds more up to the limit. A good default for a busy site.</li>
-    <li><strong>ondemand</strong> starts workers only when requests arrive and stops them after <code>pm.process_idle_timeout</code>. Saves memory on servers with many quiet sites, at the cost of a small delay when a worker has to start.</li>
-    <li><strong>static</strong> runs exactly <code>pm.max_children</code> workers all the time. Predictable, and fine on a server dedicated to one busy site.</li>
-  </ul>
-</div>

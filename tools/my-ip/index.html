@@ -127,29 +127,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Where this comes from</h2>
-  <p>This site is served through Cloudflare. Every request to it passes through the nearest Cloudflare data centre, which sees the address your connection comes from and the country Cloudflare associates with it. The tool reads those two facts from the site's own CDN, at <code>/cdn-cgi/trace</code>, so no third-party IP lookup service is involved.</p>
-  <h3>How accurate is the location?</h3>
-  <p>The country is usually right. The map marker is less precise on purpose: it shows the Cloudflare data centre that answered you, which is normally the one closest to you on the network, often in or near the nearest large city. It is not your street address, and no tool based on an IP address can reliably give you that.</p>
-  <h3>Why can't it tell me my provider, or whether I'm on a VPN?</h3>
-  <p>Both need a commercial IP database, and querying one would mean sending your address to a third party. This tool doesn't. If you use a VPN or proxy, the address and country shown are the VPN server's, not yours, which is a quick way to check the VPN is working: compare the result with it switched on and off.</p>
-  <h3>IPv4 or IPv6?</h3>
-  <p>If your network supports IPv6, you'll usually see an IPv6 address here, because browsers prefer it. Your IPv4 address may be different and shared with other customers of your provider (carrier-grade NAT).</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Your address is read from this site's own CDN (Cloudflare), which already sees it to deliver the page. It is not sent to any lookup service, stored, or put in a link: this report can't be shared, only copied or printed.</p>
-
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.cloudflare.com/learning/network-layer/what-is-my-ip-address/" target="_blank" rel="noopener">Cloudflare: What is my IP address?<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.cloudflare.com/network/" target="_blank" rel="noopener">Cloudflare: Global network<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Glossary/IP_Address" target="_blank" rel="noopener">MDN: IP address<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -175,7 +153,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/my-ip-data.js?v=3d47d97a19" defer></script>
 <script src="/assets/tools/my-ip.js?v=7d8b8a0600" defer></script>
 </body>

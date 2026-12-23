@@ -11,20 +11,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Getting the headers</h2>
-  <ul>
-    <li><strong>Terminal (macOS, Linux, Windows 10 and later):</strong> <code>curl -sIL --compressed https://example.com/</code>. <code>-I</code> asks for headers only, <code>-L</code> follows redirects (each response is printed), <code>--compressed</code> asks for gzip or Brotli as a browser would, so compression shows up.</li>
-    <li><strong>Browser:</strong> open the developer tools (F12), go to Network, reload, click the first request (the page itself), and copy the Response Headers (Chrome and Firefox have a "Raw" toggle).</li>
-  </ul>
-  <p>Some servers answer a <code>HEAD</code> request (what <code>-I</code> sends) differently from a normal page load. If something looks missing, compare with <code>curl -s -D - -o /dev/null https://example.com/</code>, which makes a normal GET request and prints only the headers.</p>
-  <h2>What is checked</h2>
-  <ul>
-    <li><strong>Security:</strong> Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, frame protection (X-Frame-Options or frame-ancestors), Referrer-Policy and Permissions-Policy. The grade counts these six.</li>
-    <li><strong>Cookies:</strong> the Secure, HttpOnly and SameSite flags on each Set-Cookie.</li>
-    <li><strong>Information leaks:</strong> software versions in Server and X-Powered-By.</li>
-    <li><strong>Caching and delivery:</strong> Cache-Control, Expires, ETag, Last-Modified, Age, CDN cache status headers and compression.</li>
-  </ul>
-  <p>To build a fixed set of headers, use the <a href="/tools/security-headers/">Security Headers Generator</a>.</p>
-</div>

@@ -86,12 +86,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Before you run anything</h2>
-  <p>WP-CLI changes the live database directly, with no undo. Export the database first (<code>wp db export</code>) for anything that writes. Run the commands as the user that owns the site files, not root: files WP-CLI creates as root (cache files, uploads, updated plugins) end up owned by root, and the web server may not be able to change them later. That is why WP-CLI refuses to run as root unless you add <code>--allow-root</code>.</p>
-  <h2>When the site is broken</h2>
-  <p>WP-CLI loads WordPress, including plugins and the theme, so a fatal error in a plugin also breaks WP-CLI. <code>--skip-plugins</code> and <code>--skip-themes</code> load WordPress without them, which is usually enough to deactivate the plugin or switch the theme that causes the error.</p>
-  <h2>Why search-replace and not SQL</h2>
-  <p>WordPress stores many settings as PHP serialized data, which records the length of every string. Replacing a URL with a plain SQL <code>UPDATE</code> changes the text but not the lengths, and the setting is silently lost. <code>wp search-replace</code> unserializes, replaces and re-serializes, so lengths stay correct.</p>
-</div>

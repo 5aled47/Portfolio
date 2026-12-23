@@ -11,12 +11,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Start with the evidence</h2>
-  <p>A bounce message is the most useful thing you can have: it is the receiving server explaining, in a standard code, why it refused the message. Without one, the message was either accepted and filtered (spam, quarantine), or it never left the sending side.</p>
-  <h3>Authentication is now required</h3>
-  <p>Large mailbox providers expect mail to pass SPF or DKIM, aligned with the From domain under DMARC. Mail sent by a website through the web server's own mail function usually passes neither, which is why contact forms and order emails are the most common "missing email" reports.</p>
-  <h3>What this guide can't check</h3>
-  <p>Blocklists and sender reputation can't be read from a browser. The bounce text, the blocklist's own lookup page, and your host or email provider are the sources for those.</p>
-</div>

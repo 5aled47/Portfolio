@@ -172,29 +172,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How these are generated</h2>
-  <p>Every character or word is picked with your browser's cryptographically secure random number generator (<code>crypto.getRandomValues</code>), using rejection sampling so that each choice is exactly equally likely. Nothing is sent over the network, saved, or written to the page address. Close the tab and they are gone.</p>
-  <h3>Entropy, in plain terms</h3>
-  <p>Entropy in bits measures how many guesses an attacker who knows exactly how the password was made would need: each extra bit doubles it. A 20-character password using letters, digits and this page's 27 symbols (89 characters) has about 129 bits; a 5-word passphrase from this page's list of about 1,600 words has about 53 bits, and 7 words about 74. Passphrases are easier to type and remember; random passwords pack more strength per character and suit a password manager.</p>
-  <h3>Which symbols?</h3>
-  <p>The symbol set leaves out quotes, the backslash, the backtick, the comma and the space, because they break shell commands, config files such as wp-config.php and CSV exports.</p>
-  <h3>Password managers</h3>
-  <p>The safest habit is a different random password for every account, kept in a password manager, plus one strong passphrase you memorise to unlock it.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Generated in your browser with its secure random number generator. Passwords are never sent, stored or put in the page address; a copied link only carries the options.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B: Digital identity guidelines (authentication)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" target="_blank" rel="noopener">MDN: Crypto.getRandomValues()<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP: Authentication cheat sheet<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -220,7 +198,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/password-generator.js?v=54425f75d4" defer></script>
 </body>
 </html>

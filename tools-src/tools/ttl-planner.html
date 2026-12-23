@@ -44,11 +44,3 @@
   <p class="hint" id="f-lookup-st" role="status" aria-live="polite"></p>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Why lower the TTL first</h2>
-  <p>Every DNS answer carries a TTL (time to live): how many seconds resolvers may keep it before asking again. If a record has a TTL of 86400 (one day), some visitors will keep reaching the old server for up to a day after you change it. Lowering the TTL to 300 seconds well before the change means that, when you do switch, caches clear within five minutes.</p>
-  <p>The catch: the lower TTL only takes effect once the old, long TTL has run out of every cache. So you lower it at least one old TTL before the change, then wait.</p>
-  <h3>Things a TTL can't fix</h3>
-  <p>Name server changes are also cached at the parent zone (.com, .org, and so on), with a TTL set by the registry that you can't lower. Some resolvers and browsers also impose their own minimum cache times. Plan for the old setup to keep getting some traffic for a day or two whatever you do.</p>
-</div>

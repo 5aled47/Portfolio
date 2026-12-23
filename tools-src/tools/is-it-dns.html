@@ -11,11 +11,3 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Why "is it DNS?" comes first</h2>
-  <p>DNS is the first step of every visit and every email: if the name doesn't resolve, or resolves to the wrong place, nothing after it matters. It is also easy to rule out in a minute, which is why support engineers check it before anything else.</p>
-  <p>Equally, a lot of problems that look like DNS are not. Once a name resolves to the right address, an error page, a timeout or a certificate warning comes from the server, the CDN or the network path, and changing DNS records won't help.</p>
-  <h3>Caching is not "propagation"</h3>
-  <p>DNS changes are not pushed out to the world. Each resolver keeps the answer it fetched for as long as its TTL says, then asks again. That's why lowering the TTL a day before a planned change makes the switch fast.</p>
-</div>

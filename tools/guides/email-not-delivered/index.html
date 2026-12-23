@@ -122,27 +122,7 @@
   </ol>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Start with the evidence</h2>
-  <p>A bounce message is the most useful thing you can have: it is the receiving server explaining, in a standard code, why it refused the message. Without one, the message was either accepted and filtered (spam, quarantine), or it never left the sending side.</p>
-  <h3>Authentication is now required</h3>
-  <p>Large mailbox providers expect mail to pass SPF or DKIM, aligned with the From domain under DMARC. Mail sent by a website through the web server's own mail function usually passes neither, which is why contact forms and order emails are the most common "missing email" reports.</p>
-  <h3>What this guide can't check</h3>
-  <p>Blocklists and sender reputation can't be read from a browser. The bounce text, the blocklist's own lookup page, and your host or email provider are the sources for those.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Runs entirely in your browser; nothing you choose is sent anywhere.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc3463" target="_blank" rel="noopener">RFC 3463: Enhanced mail system status codes<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://support.google.com/mail/answer/81126" target="_blank" rel="noopener">Google: Email sender guidelines<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/" target="_blank" rel="noopener">Cloudflare: What are DMARC, DKIM and SPF?<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -168,7 +148,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/guide.js?v=725e37764e" defer></script>
 <script src="/assets/tools/email-not-delivered.js?v=c8a4ce800d" defer></script>
 </body>

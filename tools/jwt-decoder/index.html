@@ -132,27 +132,7 @@
 </form>
 <p class="note">Anyone who has a JWT can read its contents: the payload is only encoded, not encrypted. A valid, unexpired token also works as a password. Avoid pasting live production tokens into any website, this one included; this page doesn't send it anywhere, but your clipboard and screen are still exposed.</p>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How a JWT is built</h2>
-  <p>A signed JWT is three Base64URL parts separated by dots: a header (the algorithm, <code>alg</code>, and often a key ID, <code>kid</code>), a payload of claims, and a signature over the first two. Decoding the first two parts needs no key. Checking the signature does, so this tool does not verify it: a token shown here could have been forged or tampered with.</p>
-  <h3>The registered claims</h3>
-  <p><code>iss</code> is who issued the token, <code>sub</code> who it is about, <code>aud</code> who it is meant for. <code>exp</code>, <code>nbf</code> and <code>iat</code> are expiry, not-before and issued-at times in Unix seconds. Servers usually allow a minute or two of clock skew.</p>
-  <h3>Five parts instead of three</h3>
-  <p>A token with five parts is an encrypted JWT (JWE). Only its header is readable without the decryption key.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>Decoded entirely in your browser. The token is never sent anywhere and is not put in the page address.</p>
-      <p>A copied report link contains what you entered, except anything sensitive, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519: JSON Web Token (JWT)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc7515" target="_blank" rel="noopener">RFC 7515: JSON Web Signature (JWS)<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://www.rfc-editor.org/rfc/rfc8725" target="_blank" rel="noopener">RFC 8725: JWT best current practices<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -178,7 +158,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/jwt-decoder.js?v=70448ffe48" defer></script>
 </body>
 </html>

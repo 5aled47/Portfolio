@@ -45,14 +45,3 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>How SPF works</h2>
-  <p>SPF is one TXT record on your domain that starts with <code>v=spf1</code> and lists every server allowed to send email with your domain in the envelope sender (the Return-Path). Receivers compare the sending server's IP address with that list. A domain must have only one SPF record: to add a service, edit the existing record rather than publishing a second one.</p>
-  <h3>The 10-lookup limit</h3>
-  <p>Each <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code> and <code>exists</code> costs a DNS lookup, and so does every one of those inside the records you include. RFC 7208 caps the total at 10; past that, SPF fails with a permanent error. This page can only count the lookups in your own record, because it doesn't fetch the included records. After publishing, check the real total with the <a href="/tools/email-auth/">Email Authentication Checker</a>.</p>
-  <h3>~all or -all?</h3>
-  <p><code>~all</code> (soft fail) tells receivers that unlisted servers are probably not legitimate; <code>-all</code> (fail) says they are definitely not. With DMARC in place, both lead to the same DMARC result, so <code>~all</code> is a common, safe choice. Use <code>-all</code> once you are sure every sender is listed. Never use <code>+all</code>: it authorises the whole internet.</p>
-  <h3>Long records</h3>
-  <p>A single string inside a TXT record can hold at most 255 characters. Longer SPF records are published as several quoted strings in one record, which receivers join without adding spaces. Most DNS control panels split them for you; zone files need the quotes written out.</p>
-</div>

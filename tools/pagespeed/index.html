@@ -139,35 +139,7 @@
   </div>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
-
-<div class="tdoc">
-  <h2>Two kinds of results</h2>
-  <ul>
-    <li><strong>Real-user data (field data)</strong> comes from the Chrome User Experience Report: how the page actually performed for Chrome users over the last 28 days, at the 75th percentile. This is what Google uses for Core Web Vitals. Pages and sites with little traffic have none.</li>
-    <li><strong>Lighthouse (lab data)</strong> is a single test run by Google on a simulated device and network at the moment you click. It is repeatable and lists what to fix, but varies between runs and can differ from what real visitors see.</li>
-  </ul>
-  <h3>Core Web Vitals thresholds (75th percentile)</h3>
-  <ul>
-    <li><strong>Largest Contentful Paint (LCP):</strong> good at 2.5 s or less, poor above 4 s.</li>
-    <li><strong>Interaction to Next Paint (INP):</strong> good at 200 ms or less, poor above 500 ms.</li>
-    <li><strong>Cumulative Layout Shift (CLS):</strong> good at 0.1 or less, poor above 0.25.</li>
-  </ul>
-  <h3>When the hosting is the problem</h3>
-  <p>A slow "server response time" or Time to First Byte (TTFB) points at the server: no page cache, slow PHP or database, or a server far from visitors. Most other opportunities (image sizes, unused JavaScript, render-blocking CSS) are fixed in the site itself, not the hosting.</p>
-  <p>Google limits how many tests can run without an API key. If the tool says the limit is reached, run the same test on <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">pagespeed.web.dev<span class="sr-only"> (opens in a new tab)</span></a>.</p>
-</div>
   </div>
-  <section class="tool__about" aria-label="About this tool">
-    <div>
-      <h2>How it works and privacy</h2>
-      <p>The URL you enter is sent from your browser to Google's PageSpeed Insights API, which loads that page to test it. Nothing is stored by this site.</p>
-      <p>A copied report link contains what you entered, so opening it runs the same check again.</p>
-    </div>
-    <div>
-      <h2>Documentation</h2>
-      <ul><li><a href="https://developers.google.com/speed/docs/insights/v5/about" target="_blank" rel="noopener">Google: About PageSpeed Insights<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://web.dev/articles/vitals" target="_blank" rel="noopener">web.dev: Web Vitals<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li><li><a href="https://developer.chrome.com/docs/lighthouse/overview" target="_blank" rel="noopener">Chrome for Developers: Lighthouse overview<span class="sr-only"> (opens in a new tab)</span></a> <span aria-hidden="true">&#8599;</span></li></ul>
-    </div>
-  </section>
   <section class="related-tools" aria-labelledby="rel-h">
     <h2 id="rel-h">Related tools</h2>
     <ul class="tk-grid">
@@ -188,7 +160,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
+<script src="/assets/tools/core.js?v=84c1a34410" defer></script>
 <script src="/assets/tools/pagespeed.js?v=578a73b7d9" defer></script>
 </body>
 </html>

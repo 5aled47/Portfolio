@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>File Permissions (chmod) Calculator · Free tool · Khaled Barbar</title>
 <meta name="description" content="Convert between numeric and symbolic permissions, with safe defaults for web files.">
 <link rel="canonical" href="https://khaledbarbar.me/tools/chmod-calculator/">
@@ -77,10 +78,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/assets/blog/blog.css?v=abb5e7d7da">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=61a3779ea0">
@@ -215,7 +215,7 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script src="/assets/tools/core.js?v=898e83c0e9" defer></script>
+<script src="/assets/tools/core.js?v=6a3ce539e6" defer></script>
 <script src="/assets/tools/chmod-calculator.js?v=cc84228b27" defer></script>
 </body>
 </html>

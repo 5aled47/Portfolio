@@ -92,3 +92,22 @@ design; nothing secret is in the repo. The free plan allows 50 messages a month.
 - If messages stop arriving, check the Formspree dashboard first (submissions, spam folder, monthly limit).
 - Formspree may ask the owner to confirm the form or the email address once; it emails a link to do so.
 - To change provider, change only `ENDPOINT` and the success test in `contact.html`.
+
+## Security follow-ups (from the December 2026 security audit)
+
+Done in the repo: per-page Content-Security-Policy, `_headers` (HSTS, frame-ancestors, nosniff, Referrer-Policy,
+Permissions-Policy, COOP, CORP), self-hosted fonts, no inline scripts, escaped API data in the toolkit,
+internal files hidden by `_redirects`, `/.well-known/security.txt`. Still to do by hand:
+
+1. **Check the headers after each deploy:** `curl -sI https://khaledbarbar.me/` must show
+   `strict-transport-security`, `content-security-policy`, `x-frame-options`, `x-content-type-options`,
+   `referrer-policy`, `permissions-policy` and `cross-origin-opener-policy`. If they are missing, Sevalla is not
+   reading `_headers`: add them as a Cloudflare **Response Header Transform Rule** on the khaledbarbar.me zone
+   (Rules → Transform Rules → Modify Response Header), with the values in `_headers`.
+2. **Fix www:** `https://www.khaledbarbar.me` returns Cloudflare error 1000. In Cloudflare DNS, replace the www
+   A/AAAA records with `CNAME www → khaledbarbar.me` (proxied), then add a Redirect Rule
+   `www.khaledbarbar.me/*` → `https://khaledbarbar.me/${1}` (301). Or add www as a domain in Sevalla.
+3. **GitHub (Settings → Code security):** turn on Dependabot alerts and security updates (secret scanning and
+   push protection are already on). Settings → Branches: protect `main` against force-pushes and deletion.
+4. **Renew `/.well-known/security.txt`** before its `Expires` date (2027-12-31).
+5. **HSTS preload** is deliberately not requested. Only add `preload` once every subdomain serves HTTPS.

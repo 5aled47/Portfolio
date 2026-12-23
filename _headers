@@ -1,0 +1,15 @@
+# HTTP response headers for every URL (Netlify-style _headers file, read by Sevalla at each deployment).
+# Verify after a deploy: curl -sI https://khaledbarbar.me/ | grep -iE 'strict|content-security|x-frame|nosniff|referrer|permissions|cross-origin'
+#
+# The full Content-Security-Policy (script-src, connect-src...) is set per page in a <meta> tag, because the
+# tool pages need a wider connect-src than the rest. The header CSP below only carries what a <meta> tag
+# cannot (frame-ancestors) plus rules that are identical everywhere; browsers enforce both policies.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin

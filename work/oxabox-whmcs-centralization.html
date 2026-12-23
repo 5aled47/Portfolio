@@ -8,6 +8,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy: scripts, styles, fonts and images only from this site. Keep in sync with _headers and GIVE-THIS-TO-YOUR-AI.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>Oxabox case study: centralizing WHMCS operations · Khaled Barbar</title>
 <meta name="description" content="How Khaled Barbar, Operations Manager at Oxabox in 2021, centralized WHMCS operations spread across 11 different sources and saved approximately 10 hours of work per week.">
 <meta property="og:title" content="Eleven sources, one WHMCS operation · Khaled Barbar">
@@ -59,10 +61,9 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 
 <style>
@@ -263,7 +264,7 @@
     .cover .meta-row .sep{display:none;}
   }
 </style>
-<link rel="stylesheet" href="/assets/sitenav.css">
+<link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
 </head>
 <body>
 
@@ -453,40 +454,7 @@
 
 </main>
 
-<script>
-  /* reveal-on-scroll */
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.08});
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  /* build the right-side dot rail from every .page[data-label] */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var rail = document.querySelector('.rail');
-  var slides = [].slice.call(document.querySelectorAll('.page[data-label]'));
-  var dots = [];
-  slides.forEach(function(sec, i){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('data-label', sec.getAttribute('data-label'));
-    b.setAttribute('aria-label', 'Go to ' + sec.getAttribute('data-label'));
-    if(i === 0) b.setAttribute('aria-current', 'true');
-    b.addEventListener('click', function(){ sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
-    rail.appendChild(b);
-    dots.push(b);
-  });
-  /* active slide = the one crossing the middle of the viewport (works for any slide height) */
-  var spy = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        var idx = slides.indexOf(e.target);
-        dots.forEach(function(d){ d.removeAttribute('aria-current'); });
-        if(dots[idx]) dots[idx].setAttribute('aria-current', 'true');
-      }
-    });
-  }, {rootMargin:'-45% 0px -50% 0px'});
-  slides.forEach(function(s){ spy.observe(s); });
-</script>
+<script src="/assets/js/case-study.js?v=a7bc9d45f0"></script>
 
 
 </body>

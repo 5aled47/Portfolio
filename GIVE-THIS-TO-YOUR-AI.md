@@ -461,6 +461,30 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   Google. The owner may add a key restricted by HTTP referrer to `khaledbarbar.me`; never add any other secret.
 - **Accuracy.** Tools give technical advice: keep it correct and cite real documentation. Don't invent figures.
 
+## Security rules (keep these when editing)
+
+- **No inline JavaScript, no inline event handlers.** Every page has a Content-Security-Policy `<meta>` tag
+  (right after the viewport tag) with `script-src 'self'`: a `<script>` block or an `onclick=`/`onload=` in the
+  HTML will not run. Put scripts in `assets/js/` (hand-written pages), `assets/blog/` or `assets/tools/`.
+  JSON-LD blocks (`type="application/ld+json"`) are fine: they are data, not scripts.
+- **The policies.** Base (every page): `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self';
+  upgrade-insecure-requests`. `contact.html` adds `https://formspree.io` to connect-src and form-action. Tool pages
+  (generated) use `connect-src 'self' https:` because they call public APIs (DoH, RDAP, crt.sh, PageSpeed).
+  A new external service must be added to the right policy on purpose, never with a wildcard script source.
+- **HTTP headers** come from `_headers` (HSTS, frame-ancestors, nosniff, Referrer-Policy, Permissions-Policy,
+  COOP, CORP). Check them after any deploy with `curl -sI https://khaledbarbar.me/`.
+- **Fonts are self-hosted** in `assets/fonts/` (OFL licences included). Don't add Google Fonts or other CDNs back.
+- **Untrusted data is text.** Anything from a URL parameter, a form, pasted input, DNS, RDAP, crt.sh or any API
+  goes into the page through `textContent` or an escape function (`KT.esc` in the toolkit). Never build HTML
+  with it unescaped, and only put `http:`/`https:` URLs from outside data into `href`.
+- **Cache-busting.** Sevalla caches assets for 30 days. `npm run stamp` (also run by `npm run blog` and
+  `npm run tools`) adds `?v=<hash>` to every local CSS/JS URL. Run it after editing anything in `assets/`.
+- **Not public.** `_redirects` returns 404 for the repo docs, `package.json`, `resume-source/`, `screenshots/`,
+  `scripts/`, `blog-src/` and `tools-src/`. Add new internal files there.
+- **Secrets.** There are none in this repo and there must be none: the Formspree form ID and the (empty)
+  PageSpeed key slot are public by design. Security contact: `/.well-known/security.txt` (renew `Expires` yearly).
+
 ## Going live and updating
 
 - Hosting is **Sevalla**, connected to this repository, auto-deploying on every push to `main`.

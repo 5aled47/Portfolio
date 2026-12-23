@@ -6,6 +6,18 @@
 /scripts/*     /404.html    404!
 /tools-src/*   /404.html    404!
 
+# Repository files that are not part of the website: internal docs, the résumé source, README images
+# and the build manifest. Sevalla builds from the repository, so hiding these URLs changes nothing for it.
+/README.md                  /404.html    404!
+/AGENTS.md                  /404.html    404!
+/CLAUDE.md                  /404.html    404!
+/GIVE-THIS-TO-YOUR-AI.md    /404.html    404!
+/DEPLOYMENT-NOTES.md        /404.html    404!
+/BLOG-PUBLISHING.md         /404.html    404!
+/package.json               /404.html    404!
+/resume-source/*            /404.html    404!
+/screenshots/*              /404.html    404!
+
 # Any URL with no file gets the branded 404 page, with HTTP status 404.
 # Not forced, so it never hides a page or asset that exists.
 /*    /404.html    404

@@ -8,16 +8,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy: scripts, styles, fonts and images only from this site. Keep in sync with _headers and GIVE-THIS-TO-YOUR-AI.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex">
 <title>Page not found (404) · Khaled Barbar</title>
 <meta name="description" content="This page doesn't exist on Khaled Barbar's portfolio. Head back to the homepage, his experience, technical expertise or projects.">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <style>
   :root{
@@ -177,7 +178,7 @@
     .bubble{max-width:150px;top:-14px;}
   }
 </style>
-<link rel="stylesheet" href="/assets/sitenav.css">
+<link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -285,34 +286,6 @@
   </footer>
 </main>
 
-<script>
-(function(){
-  var ask = document.getElementById('ask'), answer = document.getElementById('answer'),
-      verdict = document.getElementById('verdict'), dismiss = document.getElementById('dismiss'),
-      bot = document.getElementById('bot'), bubble = document.getElementById('bubble');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer = null;
-  var IDLE = bubble.textContent;
-  function replay(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-
-  ask.addEventListener('click', function(){
-    clearTimeout(timer);
-    answer.hidden = false; verdict.hidden = true;
-    ask.setAttribute('aria-expanded', 'true');
-    bubble.textContent = 'Turn left, then right, then\u2026 wait.';
-    replay(answer, 'in'); replay(bot, 'react');
-    /* The verdict follows a beat later, so the joke lands; at once when motion is reduced. */
-    timer = setTimeout(function(){ verdict.hidden = false; replay(verdict, 'in'); }, calm ? 0 : 1100);
-  });
-  dismiss.addEventListener('click', function(){
-    clearTimeout(timer);
-    answer.hidden = true; verdict.hidden = true;
-    ask.setAttribute('aria-expanded', 'false');
-    bubble.textContent = IDLE;
-    bot.classList.remove('react');
-    ask.focus();
-  });
-})();
-</script>
+<script src="/assets/js/notfound.js?v=4a209f7d9a"></script>
 </body>
 </html>

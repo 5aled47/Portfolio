@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "build": "echo \"Static site: no build step. Publish the repository root.\"",
-    "blog": "node scripts/build-blog.mjs",
-    "tools": "node scripts/build-tools.mjs"
+    "blog": "node scripts/build-blog.mjs && node scripts/stamp-assets.mjs",
+    "tools": "node scripts/build-tools.mjs && node scripts/stamp-assets.mjs",
+    "stamp": "node scripts/stamp-assets.mjs"
   }
 }

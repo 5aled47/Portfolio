@@ -64,9 +64,9 @@
     var rows = [], checks = [];
     FIELD.forEach(function (f) {
       var m = le.metrics[f[0]]; if (!m) return;
-      var val = f[2] === 'cls' ? (m.percentile / 100).toFixed(2) : fmtMs(m.percentile), c = CAT[m.category] || ['info', m.category || ''];
+      var val = f[2] === 'cls' ? (m.percentile / 100).toFixed(2) : fmtMs(m.percentile), c = Object.prototype.hasOwnProperty.call(CAT, m.category) ? CAT[m.category] : ['info', String(m.category || '')];
       rows.push([f[1] + (f[3] ? ' <span class="badge badge--info">Core Web Vital</span>' : ''), { cls: 'num', html: val }, K.badge(c[0], c[1])]);
-      if (f[3]) checks.push({ status: c[0], title: label + ' ' + f[1].replace(/ \(.*/, '') + ': ' + val + ' (' + c[1].toLowerCase() + ')' });
+      if (f[3]) checks.push({ status: c[0], title: label + ' ' + f[1].replace(/ \(.*/, '') + ': ' + esc(val) + ' (' + esc(c[1].toLowerCase()) + ')' });
     });
     return { rows: rows, checks: checks, overall: le.overall_category };
   }

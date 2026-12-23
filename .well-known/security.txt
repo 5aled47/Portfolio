@@ -1,0 +1,6 @@
+# Security contact for khaledbarbar.me (RFC 9116). Please report problems privately.
+Contact: mailto:Barbar.Kh@outlook.com
+Contact: https://khaledbarbar.me/contact.html
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://khaledbarbar.me/.well-known/security.txt

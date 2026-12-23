@@ -175,8 +175,11 @@
   }
   function fillForm(form, p) {
     var any = false;
+    /* matched by comparing names (a URL key is never put inside a selector), and data-noshare fields are
+       never filled from the URL: they are not in shared links, so a link that sets one was crafted */
+    var fields = $$('input,select,textarea', form).filter(function (el) { return el.name && !el.hasAttribute('data-noshare'); });
     Object.keys(p).forEach(function (k) {
-      var els = $$('[name="' + k + '"]', form); if (!els.length) return;
+      var els = fields.filter(function (el) { return el.name === k; }); if (!els.length) return;
       any = true;
       els.forEach(function (el) {
         if (el.type === 'checkbox') el.checked = els.length > 1 ? p[k].split(',').indexOf(el.value) > -1 : p[k] === '1' || p[k] === el.value;

@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 <title>Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar</title>
 <meta name="description" content="Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. 34 tools, all in your browser.">
 <link rel="canonical" href="https://khaledbarbar.me/tools/">
@@ -215,10 +216,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="stylesheet" href="/assets/blog/blog.css?v=abb5e7d7da">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=61a3779ea0">
@@ -480,23 +480,6 @@
   <p>Missing a tool, or found something wrong in a result? <a href="/contact.html">Tell me about it.</a></p>
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
-<script>
-/* dashboard filter: hides cards (and empty sections) that don't match; Enter opens the best match.
-   Without JavaScript the form submits to /tools/ and every tool stays listed. */
-(function(){var form=document.getElementById('tk-find'),q=document.getElementById('tk-q'),x=document.getElementById('tk-clear'),n=document.getElementById('tk-none'),c=document.getElementById('tk-count'),all=34,t;
-function f(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-function words(){return f(q.value).split(/[\s,]+/).filter(Boolean);}
-function run(){clearTimeout(t);var w=words(),shown=0;
-document.querySelectorAll('.tk-sec').forEach(function(sec){var k=0;sec.querySelectorAll('.tk-card').forEach(function(el){var ok=w.every(function(x){return el.getAttribute('data-q').indexOf(x)>-1;});el.hidden=!ok;if(ok)k++;});sec.hidden=!k;shown+=k;});
-n.hidden=!!shown;x.hidden=!q.value;c.textContent=w.length?(shown?shown+(shown===1?' tool matches.':' tools match.'):'No tool matches.'):(all+' tools in 8 sections.');
-history.replaceState(null,'',location.pathname+(q.value.trim()?'?q='+encodeURIComponent(q.value.trim()):'')+location.hash);return w;}
-/* best match: a tool whose title contains every word, else the first visible card */
-function best(w){var cards=[].slice.call(document.querySelectorAll('.tk-card')).filter(function(el){return !el.hidden;});
-var top=cards.filter(function(el){var h=f(el.querySelector('h3').textContent);return w.every(function(x){return h.indexOf(x)>-1;});})[0]||cards[0];return top&&top.querySelector('h3 a');}
-q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(run,150);});
-form.addEventListener('submit',function(e){e.preventDefault();var w=run();if(!w.length)return;var a=best(w);if(a)location.href=a.href;});
-x.addEventListener('click',function(){q.value='';run();q.focus();});
-var p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run();}})();
-</script>
+<script src="/assets/tools/dashboard.js?v=33fe4523d6" defer></script>
 </body>
 </html>

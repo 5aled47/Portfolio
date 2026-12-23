@@ -78,7 +78,7 @@
       if (!base) return live.then(function (l) { unsupported(domain, n.host, trimmed, l); });
       K.busy(out, 'Asking the registry\u2019s RDAP service about ' + domain + '\u2026');
       return K.getJSON(base + 'domain/' + encodeURIComponent(domain), { headers: { accept: 'application/rdap+json' } }).then(function (d) {
-        var rel = (d.links || []).filter(function (l) { return l.rel === 'related' && /\/domain\//i.test(l.href || '') && (l.href || '').indexOf(base) !== 0; })[0];
+        var rel = (d.links || []).filter(function (l) { return l.rel === 'related' && /^https:\/\//i.test(l.href || '') && /\/domain\//i.test(l.href || '') && (l.href || '').indexOf(base) !== 0; })[0];
         var reg = rel ? K.getJSON(rel.href, { timeout: 8000, headers: { accept: 'application/rdap+json' } }).then(function (r) { return { ok: true, data: r, url: rel.href }; }, function (e) { return { ok: false, url: rel.href, error: e.message }; }) : Promise.resolve(null);
         return Promise.all([reg, live]).then(function (r) { render(domain, n.host, trimmed, base, d, r[0], r[1]); });
       }, function (e) {
@@ -132,7 +132,7 @@
     else {
       var same = live.join('|') === nsReg.join('|');
       checks.push(same ? { status: 'ok', title: 'Live name servers match the registry' }
-        : { status: 'warn', title: 'Live name servers differ from the registry', detail: 'Registry: ' + nsReg.join(', ') + '. Live: ' + live.join(', ') + '. Normal for a day or two after changing DNS provider; otherwise update the NS records in the zone to match.' });
+        : { status: 'warn', title: 'Live name servers differ from the registry', detail: 'Registry: ' + K.esc(nsReg.join(', ')) + '. Live: ' + K.esc(live.join(', ')) + '. Normal for a day or two after changing DNS provider; otherwise update the NS records in the zone to match.' });
       if (!same) { bump('warn'); actions.push('Make the NS records inside the zone (at the DNS provider) match the name servers set at the registrar.'); }
     }
 

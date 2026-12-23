@@ -21,6 +21,8 @@
   function fold(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   function norm(s) { return fold(s).replace(/[^a-z0-9+#]+/g, ' ').trim(); }
   function toks(s) { var n = norm(s); return n ? n.split(' ') : []; }
+  /* article links from the index must stay on this site: a path such as /blog/slug/, never //host or javascript: */
+  function localUrl(u) { u = String(u || ''); return /^\/(?![\/\\])/.test(u) ? u : '/blog/'; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   function load() {
@@ -90,12 +92,12 @@
 
   /* Keep in step with card() in tools/build-blog.mjs. */
   function card(p) {
-    var tags = p.tags.length ? '<ul class="tags">' + p.tags.map(function (t, i) { return '<li><a href="/blog/?tag=' + p.tagSlugs[i] + '">' + esc(t) + '</a></li>'; }).join('') + '</ul>' : '';
-    var img = p.cover ? '<img class="card__img" src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt) + '" width="' + p.cover.width + '" height="' + p.cover.height + '" loading="lazy" decoding="async">' : '';
+    var tags = p.tags.length ? '<ul class="tags">' + p.tags.map(function (t, i) { return '<li><a href="/blog/?tag=' + esc(p.tagSlugs[i]) + '">' + esc(t) + '</a></li>'; }).join('') + '</ul>' : '';
+    var img = p.cover ? '<img class="card__img" src="' + esc(p.cover.src) + '" alt="' + esc(p.cover.alt) + '" width="' + esc(p.cover.width) + '" height="' + esc(p.cover.height) + '" loading="lazy" decoding="async">' : '';
     return '<li><article class="card' + (p.cover ? ' card--img' : '') + '">' + img + '<div class="card__body">'
-      + '<p class="meta"><a class="cat" href="/blog/?category=' + p.category + '">' + esc(p.categoryName) + '</a><span class="sep" aria-hidden="true">&middot;</span>'
-      + '<time datetime="' + p.published + '">' + esc(p.date) + '</time><span class="sep" aria-hidden="true">&middot;</span><span>' + p.readingTime + ' min read</span></p>'
-      + '<h3 class="card__t"><a href="' + p.url + '">' + esc(p.title) + '</a></h3><p class="card__x">' + esc(p.excerpt) + '</p>' + tags + '</div></article></li>';
+      + '<p class="meta"><a class="cat" href="/blog/?category=' + esc(p.category) + '">' + esc(p.categoryName) + '</a><span class="sep" aria-hidden="true">&middot;</span>'
+      + '<time datetime="' + esc(p.published) + '">' + esc(p.date) + '</time><span class="sep" aria-hidden="true">&middot;</span><span>' + esc(p.readingTime) + ' min read</span></p>'
+      + '<h3 class="card__t"><a href="' + esc(localUrl(p.url)) + '">' + esc(p.title) + '</a></h3><p class="card__x">' + esc(p.excerpt) + '</p>' + tags + '</div></article></li>';
   }
   function pager(cur, total) {
     if (total <= 1) return '';
@@ -183,7 +185,7 @@
         return (!state.category || r.p.category === state.category) && (!state.tag || r.p.tagSlugs.indexOf(state.tag) > -1);
       }), top = res.slice(0, MAX_SUGG);
       list.innerHTML = top.map(function (r, i) {
-        return '<li class="sugg__opt" role="option" id="sugg-' + i + '" data-url="' + r.p.url + '" aria-selected="false">'
+        return '<li class="sugg__opt" role="option" id="sugg-' + i + '" data-url="' + esc(localUrl(r.p.url)) + '" aria-selected="false">'
           + '<span class="sugg__t">' + esc(r.p.title) + '</span>'
           + '<span class="sugg__m">' + esc(r.p.categoryName) + ' &middot; ' + esc(r.p.date) + ' &middot; <span class="sugg__why">' + r.why + '</span></span></li>';
       }).join('') + (res.length ? '<li class="sugg__opt sugg__all" role="option" id="sugg-all" data-all="1" aria-selected="false">View all results (' + res.length + ')</li>' : '');
@@ -200,7 +202,7 @@
   }
   function choose(o) {
     if (!o) return;
-    if (o.getAttribute('data-all')) submitQuery(); else location.href = o.getAttribute('data-url');
+    if (o.getAttribute('data-all')) submitQuery(); else location.href = localUrl(o.getAttribute('data-url'));
   }
   function clearSearch() {
     clearTimeout(timer); input.value = ''; clearBtn.hidden = true; open(false);

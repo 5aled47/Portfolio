@@ -627,6 +627,18 @@
   .impact{margin-top:38px;max-width:920px;}
   .impact__h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#b4b9c4;font-weight:600;margin-bottom:14px;font-family:var(--body);}
   .impact__grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  /* Keep the copy left of the diagram on wide screens: --clear is the room between the copy's left edge
+     and the diagram's first box (the art sits at right:2%, width min(46vw,640px); its boxes start ~15.6% in). */
+  @media (min-width:1201px){
+    .hero{--clear:calc(98vw - .844 * min(46vw,640px) - var(--nav-w) - 16px - 40px);}
+    .hero-sub{max-width:min(var(--clear),60ch);}
+    .hero-ctas{max-width:var(--clear);}
+    .impact{max-width:min(var(--clear),920px);}
+  }
+  /* Four cards in a row only where each gets enough room; otherwise a 2 x 2 grid. */
+  @media (min-width:1201px) and (max-width:1859px){
+    .impact__grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
   .metric{
     display:flex;flex-direction:column;gap:8px;padding:16px 18px 15px;
     border:1px solid #2c2f3b;border-radius:14px;background:rgba(14,15,20,.78);

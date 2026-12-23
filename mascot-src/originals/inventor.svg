@@ -1,5 +1,5 @@
 <!-- Bolt scene "inventor". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 570 425" width="570" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 0 568 425" width="568" height="425" role="img">
 <title>Bolt holding up a building block next to a stack of blocks and a laptop showing a bar chart.</title>
 <ellipse cx="330" cy="410" rx="260" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <rect x="300" y="318" width="280" height="16" rx="6" fill="#c4cfdb" stroke="#1a2230" stroke-width="4"/>

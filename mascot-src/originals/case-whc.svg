@@ -1,5 +1,5 @@
 <!-- Bolt scene "case-whc". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 425" width="600" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="61 0 512 425" width="512" height="425" role="img">
 <title>Bolt inspecting a team workflow with a magnifying glass: three people feed into two process steps that end in a check mark.</title>
 <ellipse cx="200" cy="410" rx="110" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <path d="M408 112 L444 166 M470 112 L470 166 M532 112 L496 166 M470 210 L470 246 M470 290 L470 320" fill="none" stroke="#8aa4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>

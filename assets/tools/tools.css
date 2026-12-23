@@ -203,7 +203,7 @@
 /* tools that show a result on page load (JSON "reserve": true): hold the space so nothing below jumps */
 .tool--reserve .out,.tool--reserve .out:empty{display:block;min-height:min(900px,calc(100vh - 140px));}
 /* dashboard and section headers carry one small Bolt illustration (assets/mascot.css) */
-.thead--bolt{display:flex;align-items:flex-end;gap:20px 36px;max-width:1060px;}
+.thead--bolt{display:flex;align-items:flex-start;gap:20px 36px;max-width:1060px;}
 .thead--bolt .thead__t{flex:1;min-width:0;max-width:860px;}
-.thead--bolt .bolt{flex:none;}
+.thead--bolt .bolt{flex:none;margin-top:8px;}
 @media (max-width:640px){.thead--bolt{flex-direction:column;align-items:flex-start;}.thead--bolt .bolt img{height:92px;}}

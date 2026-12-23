@@ -1,5 +1,5 @@
 <!-- Bolt scene "troubleshooter". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 425" width="600" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="57 0 541 425" width="541" height="425" role="img">
 <title>Bolt holding a magnifying glass over a network of technology icons: DNS, Linux, cloud, databases, websites and networking.</title>
 <ellipse cx="200" cy="410" rx="110" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <path d="M440 70 L380 172 M440 70 L542 132 M380 172 L500 228 M542 132 L500 228 M500 228 L556 330 M500 228 L428 318 M380 172 L428 318" fill="none" stroke="#8aa4ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>

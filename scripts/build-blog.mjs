@@ -259,22 +259,22 @@ ${n > 1 ? `<link rel="prev" href="${abs(pageUrl(n - 1))}">\n` : ''}${n < pages ?
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
 ${jsonld({ '@context': 'https://schema.org', '@type': n === 1 ? 'Blog' : 'CollectionPage', '@id': n === 1 ? BLOG_ID : `${canonical}#page`, url: canonical, name: n === 1 ? "Khaled Barbar's blog" : title, description: desc, inLanguage: 'en', author: PERSON, publisher: PERSON, isPartOf: n === 1 ? { '@id': `${SITE}/#website` } : { '@id': BLOG_ID } })}
-${FONTS}${empty ? '' : '\n<link rel="stylesheet" href="/assets/mascot.css">'}
+${FONTS}${empty ? '\n<link rel="stylesheet" href="/assets/mascot.css">' : ''}
 </head>
 <body class="blog-archive">
 ${topbar(n === 1 ? 'page' : 'true')}
 
 <main id="main" class="wrap">
-  <header class="bhead${empty ? '' : ' bhead--bolt'}">
+  <header class="bhead">
     <div class="bhead__t">
     <p class="eyebrow">Blog${n > 1 ? ` &middot; Page ${n} of ${pages}` : ''}</p>
     <h1>${esc(INTRO_TITLE)}</h1>
     <p class="lead">${esc(INTRO)}</p>
-    </div>${empty ? '' : '\n    ' + bolt('blog-intro', { eager: true })}
+    </div>
   </header>
 ${empty ? `
   <section class="empty" aria-labelledby="empty-h">
-    <img class="empty__bot" src="/assets/illustrations/bolt-delivered.svg" width="385" height="435" alt="Bolt, the site's robot mascot, giving a thumbs-up and holding an envelope with a green check mark.">
+    ${bolt('blog-empty', { eager: true })}
     <div>
       <h2 id="empty-h">Something worth reading is on its way.</h2>
       <p>I&rsquo;m working on the first batch of articles. In the meantime, feel free to explore my projects, technical experience and professional background.</p>

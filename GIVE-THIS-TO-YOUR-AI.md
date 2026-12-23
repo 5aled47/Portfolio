@@ -478,13 +478,17 @@ He is a supporting picture that appears where he adds something, never decoratio
   `mascot-src/originals/` (readable masters, not published), fills every `<!-- bolt:NAME --><!-- /bolt -->`
   marker in the hand-written pages, and re-stamps asset URLs. The blog and toolkit builders call `figure()`.
 - **Where he is:** homepage (guide above About, explorer in the career thread, operator after Experience,
-  troubleshooter at Technical Expertise, inventor at Projects, teammate at The Environment Where I Thrive,
-  stargazer at Beyond Work), the Challenge slide of each case study, the 404 page (`lost`), the Contact
-  page (its two original states), the blog empty state and, once articles exist, the blog header
-  (`researcher`), and the toolkit dashboard and each of the 8 section pages.
+  troubleshooter at Technical Expertise, inventor at Projects), the Challenge slide of each case study (Kinsta
+  "The symptom is where we start, not where we stop.", WHC "Good support should not depend on who answers the
+  conversation.", Oxabox "Map, standardize, centralize."), the 404 page (`lost`), the Contact page (its two
+  original states), the blog empty state only (`researcher` at a desk, "Good ideas take a little research.";
+  it disappears once an article is published), and the toolkit dashboard and each of its 8 section pages
+  (IP & Networking: network map, "Let's see how everything connects."; Utilities: digital toolkit).
 - **Where he is not:** the menu, header, footer, skill cards, testimonials (What People Say has none on
-  purpose), individual tools, every blog article, the résumé, buttons. A subject-specific scene in an
+  purpose), How I Work and Beyond Work (removed by the owner), individual tools, every blog article, the résumé, buttons. A subject-specific scene in an
   article is fine when it explains something; add it to scenes.mjs and place it with figure().
+- **Canvas:** each scene's viewBox is trimmed to the drawing plus a 14px margin (height 425), so the visible
+  robot, not empty canvas, is what gets aligned. Re-trim after redrawing a scene.
 - **Rules:** static (no animation; the 404 page's existing reactions are the only motion), lazy-loaded below
   the fold, width and height always set (no layout shift), meaningful alt text, captions short and human.
 

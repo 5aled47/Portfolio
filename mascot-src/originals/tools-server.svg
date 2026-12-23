@@ -1,5 +1,5 @@
 <!-- Bolt scene "tools-server". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 425" width="500" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 0 438 425" width="438" height="425" role="img">
 <title>Bolt turning a dial on a server rack fitted with sliders and status lights.</title>
 <ellipse cx="270" cy="410" rx="200" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <rect x="330" y="60" width="150" height="334" rx="14" fill="#e3e9f1" stroke="#1a2230" stroke-width="5"/>

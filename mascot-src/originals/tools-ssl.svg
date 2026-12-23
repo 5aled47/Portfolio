@@ -1,5 +1,5 @@
 <!-- Bolt scene "tools-ssl". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 0 440 425" width="440" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 0 375 425" width="375" height="425" role="img">
 <title>Bolt holding a blue shield with a check mark and a certificate with a gold seal.</title>
 <ellipse cx="210" cy="410" rx="130" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <path d="M180 305 L170 360 M222 305 L232 360" fill="none" stroke="#1a2230" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>

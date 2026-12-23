@@ -1,5 +1,5 @@
 <!-- Bolt scene "tools-wordpress". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 425" width="540" height="425" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="56 0 488 425" width="488" height="425" role="img">
 <title>Bolt adjusting a small website dashboard on an easel with a wrench.</title>
 <ellipse cx="300" cy="410" rx="230" ry="11" fill="#ffffff" fill-opacity="0.07"/>
 <path d="M384 290 L352 394 M450 290 L482 394" fill="none" stroke="#1a2230" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>

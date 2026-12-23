@@ -1,0 +1,55 @@
+<!-- Bolt scene "inventor". Generated from mascot-src/scenes.mjs: edit that, then npm run mascot. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 570 425" width="570" height="425" role="img">
+<title>Bolt holding up a building block next to a stack of blocks and a laptop showing a bar chart.</title>
+<ellipse cx="330" cy="410" rx="260" ry="11" fill="#ffffff" fill-opacity="0.07"/>
+<rect x="300" y="318" width="280" height="16" rx="6" fill="#c4cfdb" stroke="#1a2230" stroke-width="4"/>
+<rect x="318" y="334" width="12" height="58" rx="4" fill="#c4cfdb" stroke="#1a2230" stroke-width="4"/>
+<rect x="550" y="334" width="12" height="58" rx="4" fill="#c4cfdb" stroke="#1a2230" stroke-width="4"/>
+<rect x="318" y="266" width="52" height="52" rx="8" fill="#5b84ff" stroke="#1a2230" stroke-width="4"/>
+<rect x="376" y="266" width="52" height="52" rx="8" fill="#f5b25c" stroke="#1a2230" stroke-width="4"/>
+<rect x="346" y="214" width="52" height="52" rx="8" fill="#28e08c" stroke="#1a2230" stroke-width="4"/>
+<rect x="452" y="200" width="116" height="92" rx="12" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<rect x="464" y="212" width="92" height="70" rx="6" fill="#18233a" stroke="#1a2230" stroke-width="3"/>
+<rect x="476" y="252" width="14" height="26" rx="2" fill="#4fd8f0"/>
+<rect x="500" y="238" width="14" height="40" rx="2" fill="#f5b25c"/>
+<rect x="524" y="224" width="14" height="54" rx="2" fill="#28e08c"/>
+<path d="M440 304 L580 304 L568 292 L452 292 Z" fill="#e3e9f1" stroke="#1a2230" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M430 178.8 L433.2 186.8 L441.2 190 L433.2 193.2 L430 201.2 L426.8 193.2 L418.8 190 L426.8 186.8 Z" fill="#f5b25c" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M300 141.6 L302.4 147.6 L308.4 150 L302.4 152.4 L300 158.4 L297.6 152.4 L291.6 150 L297.6 147.6 Z" fill="#4fd8f0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 305 L170 360 M222 305 L232 360" fill="none" stroke="#1a2230" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 305 L170 360 M222 305 L232 360" fill="none" stroke="#ffffff" stroke-width="29" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="176" cy="334" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="3"/>
+<circle cx="226" cy="334" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="3"/>
+<ellipse cx="160" cy="376" rx="30" ry="17" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<ellipse cx="242" cy="376" rx="30" ry="17" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M152 250 Q96 244 86 176" fill="none" stroke="#1a2230" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152 250 Q96 244 86 176" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 250 Q286 290 308 292" fill="none" stroke="#1a2230" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 250 Q286 290 308 292" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="140" y="214" width="120" height="104" rx="42" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M150 280 Q200 312 250 280" fill="none" stroke="#e3e9f1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="262" r="19" fill="#3d82d1" stroke="#1a2230" stroke-width="4"/>
+<circle cx="194" cy="256" r="5" fill="#a8cbf6"/>
+<g transform="rotate(-4 200 214)">
+<path d="M165 64 L150 30 M235 64 L250 30" fill="none" stroke="#c4cfdb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="26" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="4"/>
+<circle cx="250" cy="26" r="10" fill="#3d82d1" stroke="#1a2230" stroke-width="4"/>
+<circle cx="106" cy="138" r="24" fill="#3d82d1" stroke="#1a2230" stroke-width="5"/>
+<circle cx="294" cy="138" r="24" fill="#3d82d1" stroke="#1a2230" stroke-width="5"/>
+<rect x="106" y="60" width="188" height="150" rx="60" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<path d="M120 170 Q200 214 280 170" fill="none" stroke="#e3e9f1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128" y="84" width="144" height="102" rx="42" fill="#18233a" stroke="#1a2230" stroke-width="4"/>
+<path d="M146 108 Q158 94 178 92" fill="none" stroke="#3b4a5c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(4 -2)">
+<path d="M158 132 Q171 114 184 132 M216 132 Q229 114 242 132" fill="none" stroke="#4fd8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
+<path d="M158 132 Q171 114 184 132 M216 132 Q229 114 242 132" fill="none" stroke="#4fd8f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M172 150 Q200 184 228 150 Z" fill="#4fd8f0" stroke="#4fd8f0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
+<path d="M172 150 Q200 184 228 150 Z" fill="#4fd8f0" stroke="#4fd8f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<circle cx="86" cy="176" r="19" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<circle cx="308" cy="292" r="19" fill="#ffffff" stroke="#1a2230" stroke-width="5"/>
+<g transform="rotate(-12 82 136)">
+<rect x="56" y="108" width="52" height="52" rx="8" fill="#f5b25c" stroke="#1a2230" stroke-width="4"/>
+</g>
+</svg>

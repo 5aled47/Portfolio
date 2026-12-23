@@ -5,6 +5,7 @@
 /blog-src/*    /404.html    404!
 /scripts/*     /404.html    404!
 /tools-src/*   /404.html    404!
+/mascot-src/*  /404.html    404!
 
 # Repository files that are not part of the website: internal docs, the résumé source, README images
 # and the build manifest. Sevalla builds from the repository, so hiding these URLs changes nothing for it.

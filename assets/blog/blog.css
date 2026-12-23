@@ -284,3 +284,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[
   .home{padding:8px 12px;font-size:13px;}
   .combo__go{display:none;}
 }
+/* archive header: a small Bolt (researcher) once articles exist; the empty state keeps its own Bolt */
+.bhead--bolt{display:flex;align-items:flex-end;gap:20px 36px;max-width:1060px;}
+.bhead--bolt .bhead__t{flex:1;min-width:0;max-width:820px;}
+.bhead--bolt .bolt{flex:none;}

@@ -464,6 +464,32 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   Google. The owner may add a key restricted by HTTP referrer to `khaledbarbar.me`; never add any other secret.
 - **Accuracy.** Tools give technical advice: keep it correct and cite real documentation. Don't invent figures.
 
+## Bolt, the mascot
+
+Bolt is the site's robot: white rounded body, dark navy visor with a cyan face, blue ears and antennae.
+He is a supporting picture that appears where he adds something, never decoration for its own sake.
+
+- **The character is code.** `mascot-src/bolt.mjs` draws him from the same shapes as the Contact-page
+  masters (`assets/illustrations/bolt-delivered.svg`, `bolt-failed.svg`, which stay as they are). Only the
+  pose, the face (`happy, warm, calm, focused, curious, confused, excited, wink`) and the props change.
+  Never draw a different robot, and never use generated or stock robot images.
+- **Scenes:** `mascot-src/scenes.mjs` (drawing + alt text). **Placements:** `mascot-src/placements.mjs`
+  (page, scene, caption, size, layout, alignment, visibility) and `figure()`, the one function that writes
+  the markup. Styles: `assets/mascot.css` (sized by height, so he is the same size in every scene).
+- **Build:** `npm run mascot` writes `assets/illustrations/bolt/<scene>.svg` (served) and
+  `mascot-src/originals/` (readable masters, not published), fills every `<!-- bolt:NAME --><!-- /bolt -->`
+  marker in the hand-written pages, and re-stamps asset URLs. The blog and toolkit builders call `figure()`.
+- **Where he is:** homepage (guide above About, explorer in the career thread, operator after Experience,
+  troubleshooter at Technical Expertise, inventor at Projects, teammate at The Environment Where I Thrive,
+  stargazer at Beyond Work), the Challenge slide of each case study, the 404 page (`lost`), the Contact
+  page (its two original states), the blog empty state and, once articles exist, the blog header
+  (`researcher`), and the toolkit dashboard and each of the 8 section pages.
+- **Where he is not:** the menu, header, footer, skill cards, testimonials (What People Say has none on
+  purpose), individual tools, every blog article, the résumé, buttons. A subject-specific scene in an
+  article is fine when it explains something; add it to scenes.mjs and place it with figure().
+- **Rules:** static (no animation; the 404 page's existing reactions are the only motion), lazy-loaded below
+  the fold, width and height always set (no layout shift), meaningful alt text, captions short and human.
+
 ## Security rules (keep these when editing)
 
 - **No inline JavaScript, no inline event handlers.** Every page has a Content-Security-Policy `<meta>` tag

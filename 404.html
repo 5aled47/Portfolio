@@ -2,7 +2,7 @@
 <!-- 404 page (Khaled Barbar portfolio). Sevalla serves it with status 404 for any URL that has no file,
      through the rule "/* /404.html 404" in _redirects. It can be served at ANY path (/work/typo.html,
      /a/b/c), so every link and asset here is root-absolute (/..., /assets/...), never relative.
-     The mascot is Bolt, the same file the Contact page uses: /assets/illustrations/bolt-failed.svg.
+     The mascot is Bolt (assets/illustrations/bolt/lost.svg, drawn from mascot-src/; same character as the Contact page).
      See "The 404 page" in GIVE-THIS-TO-YOUR-AI.md. -->
 <html lang="en">
 <head>
@@ -73,8 +73,7 @@
   .ghost{position:absolute;top:0;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:800;
     font-size:clamp(120px,17vw,210px);line-height:1;letter-spacing:-.05em;color:transparent;
     -webkit-text-stroke:2px rgba(91,132,255,.32);user-select:none;pointer-events:none;}
-  .map{position:absolute;left:0;bottom:22px;width:min(44%,210px);height:auto;transform:rotate(-8deg);opacity:.95;}
-  .bot{position:relative;width:min(300px,64%);margin-left:22%;}
+  .bot{position:relative;width:min(310px,70%);margin-left:auto;margin-right:auto;}
   .bot img{display:block;width:100%;height:auto;transform-origin:50% 92%;}
   .bubble{position:absolute;right:-4px;top:-8px;max-width:200px;background:var(--panel2);border:1px solid #333745;border-radius:16px;
     padding:10px 14px;font-size:14px;line-height:1.4;color:#e6e8ee;box-shadow:0 16px 40px -22px rgba(0,0,0,.9);}
@@ -163,8 +162,7 @@
     .hero{grid-template-columns:1fr;grid-template-areas:"intro" "stage" "story";}
     .stage{min-height:0;height:330px;margin-top:22px;}
     .ghost{font-size:150px;}
-    .bot{width:min(230px,58%);margin-left:30%;}
-    .map{width:min(38%,170px);}
+    .bot{width:min(240px,64%);}
     .bubble{max-width:170px;font-size:13px;right:0;}
   }
   @media (max-width:560px){
@@ -174,7 +172,7 @@
     .cta{width:100%;justify-content:center;}
     .stage{height:300px;}
     .ghost{font-size:128px;}
-    .bot{width:min(210px,60%);margin-left:34%;}
+    .bot{width:min(220px,66%);}
     .bubble{max-width:150px;top:-14px;}
   }
 </style>
@@ -204,19 +202,10 @@
 
     <div class="stage">
       <div class="ghost" aria-hidden="true">404</div>
-      <!-- A folded map with a route that loops back on itself. Decorative. -->
-      <svg class="map" viewBox="0 0 220 160" width="220" height="160" aria-hidden="true" focusable="false">
-        <path d="M10 22 L74 8 L146 22 L210 8 L210 138 L146 152 L74 138 L10 152 Z" fill="#171a22" stroke="#3a3f4d" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M74 8 L74 138 M146 22 L146 152" stroke="#2c2f3b" stroke-width="2"/>
-        <path d="M30 128 C 40 80, 90 120, 100 80 S 170 40, 150 90 S 60 110, 80 60 S 150 30, 180 52" fill="none" stroke="#5b84ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-        <circle cx="30" cy="128" r="6" fill="#28e08c"/>
-        <path d="M172 44 l16 16 M188 44 l-16 16" stroke="#ff8a7a" stroke-width="3.5" stroke-linecap="round"/>
-        <text x="186" y="104" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="28" fill="#ffb15c">?</text>
-      </svg>
       <div class="bot" id="bot">
         <p class="bubble" id="bubble">It&rsquo;s around here somewhere.</p>
-        <img src="/assets/illustrations/bolt-failed.svg" width="385" height="435" decoding="async"
-             alt="Bolt, the site's robot mascot, pressing a hand to its visor in confusion, a tangled scribble above its head.">
+        <img src="/assets/illustrations/bolt/lost.svg" width="400" height="425" decoding="async"
+             alt="Bolt, the site's robot mascot, confused, holding a folded map whose dotted route stops in the middle, with a fallen map pin and a question mark nearby.">
       </div>
     </div>
 

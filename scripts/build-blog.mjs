@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { figure as bolt } from '../mascot-src/placements.mjs';
 
 const ROOT = path.resolve(process.argv.includes('--root') ? process.argv[process.argv.indexOf('--root') + 1] : path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const SRC = path.join(ROOT, 'blog-src');
@@ -258,16 +259,18 @@ ${n > 1 ? `<link rel="prev" href="${abs(pageUrl(n - 1))}">\n` : ''}${n < pages ?
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
 
 ${jsonld({ '@context': 'https://schema.org', '@type': n === 1 ? 'Blog' : 'CollectionPage', '@id': n === 1 ? BLOG_ID : `${canonical}#page`, url: canonical, name: n === 1 ? "Khaled Barbar's blog" : title, description: desc, inLanguage: 'en', author: PERSON, publisher: PERSON, isPartOf: n === 1 ? { '@id': `${SITE}/#website` } : { '@id': BLOG_ID } })}
-${FONTS}
+${FONTS}${empty ? '' : '\n<link rel="stylesheet" href="/assets/mascot.css">'}
 </head>
 <body class="blog-archive">
 ${topbar(n === 1 ? 'page' : 'true')}
 
 <main id="main" class="wrap">
-  <header class="bhead">
+  <header class="bhead${empty ? '' : ' bhead--bolt'}">
+    <div class="bhead__t">
     <p class="eyebrow">Blog${n > 1 ? ` &middot; Page ${n} of ${pages}` : ''}</p>
     <h1>${esc(INTRO_TITLE)}</h1>
     <p class="lead">${esc(INTRO)}</p>
+    </div>${empty ? '' : '\n    ' + bolt('blog-intro', { eager: true })}
   </header>
 ${empty ? `
   <section class="empty" aria-labelledby="empty-h">

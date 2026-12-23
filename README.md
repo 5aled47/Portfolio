@@ -27,6 +27,7 @@ Live site: https://khaledbarbar.me/
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── blog/                               # GENERATED blog: archive, page/N/, one folder per article, search index, RSS
 ├── blog-src/                           # blog source: posts.json (metadata) + posts/<slug>.html (bodies)
+├── mascot-src/                     ← Bolt the mascot: character, scenes, placements (npm run mascot)
 ├── scripts/build-blog.mjs                # blog generator: `npm run blog` (Node, no dependencies)
 ├── BLOG-PUBLISHING.md                  # how to publish an article
 ├── tools/                              # GENERATED Hosting Toolkit: dashboard, sections, one folder per tool

@@ -1,7 +1,7 @@
 {
   "title": "JWT Decoder",
   "short": "Read a JSON Web Token's header and claims, with dates and expiry explained.",
-  "lead": "Paste a JSON Web Token to read its header and claims, with the issued, not-before and expiry times converted to dates. Decoded in your browser; the signature is not verified.",
+  "lead": "Paste a JSON Web Token to read its header and claims, with the issued, not-before and expiry times converted to dates. The signature is not verified.",
   "runs": "browser",
   "keywords": [
     "jwt",

@@ -1,15 +1,43 @@
 {
   "title": "Certificate and CSR Decoder",
   "short": "Paste a PEM certificate, chain or CSR to read its names, dates, issuer, key and fingerprints.",
-  "lead": "Paste a certificate, a chain or a certificate signing request (PEM) to read its subject, alternative names, validity dates, issuer, key type and size, and fingerprints, with checks for expiry, weak keys and chain order. It is decoded in your browser.",
+  "lead": "Paste a certificate, a chain or a certificate signing request (PEM) to read its subject, alternative names, validity dates, issuer, key type and size, and fingerprints, with checks for expiry, weak keys and chain order.",
   "runs": "browser",
   "noShare": true,
-  "keywords": ["ssl", "tls", "certificate", "decoder", "csr", "pem", "x509", "x.509", "san", "fingerprint", "chain", "intermediate", "openssl", "expiry"],
+  "keywords": [
+    "ssl",
+    "tls",
+    "certificate",
+    "decoder",
+    "csr",
+    "pem",
+    "x509",
+    "x.509",
+    "san",
+    "fingerprint",
+    "chain",
+    "intermediate",
+    "openssl",
+    "expiry"
+  ],
   "privacy": "Decoded entirely in your browser by this page's own script: the certificate or CSR is not uploaded anywhere and is never put in the share link.",
-  "related": ["certificate-search", "header-analyzer", "ssl-errors"],
+  "related": [
+    "certificate-search",
+    "header-analyzer",
+    "ssl-errors"
+  ],
   "docs": [
-    { "t": "RFC 5280: X.509 certificate and CRL profile", "u": "https://www.rfc-editor.org/rfc/rfc5280" },
-    { "t": "RFC 2986: PKCS #10 certificate request syntax", "u": "https://www.rfc-editor.org/rfc/rfc2986" },
-    { "t": "OpenSSL: x509 command", "u": "https://docs.openssl.org/master/man1/openssl-x509/" }
+    {
+      "t": "RFC 5280: X.509 certificate and CRL profile",
+      "u": "https://www.rfc-editor.org/rfc/rfc5280"
+    },
+    {
+      "t": "RFC 2986: PKCS #10 certificate request syntax",
+      "u": "https://www.rfc-editor.org/rfc/rfc2986"
+    },
+    {
+      "t": "OpenSSL: x509 command",
+      "u": "https://docs.openssl.org/master/man1/openssl-x509/"
+    }
   ]
 }

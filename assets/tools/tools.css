@@ -37,9 +37,6 @@
 .tk-card h3 a:focus-visible{outline:none;}
 .tk-card h3 a:focus-visible::after{outline:3px solid var(--pop);outline-offset:-3px;}
 .tk-card p{font-size:14.5px;line-height:1.5;color:#c3c7d0;flex:1;}
-.tk-card .where{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
-.tk-card .where::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none;}
-.tk-card .where--net::before{background:var(--pop);}
 .tk-none{margin-top:24px;color:#c3c7d0;}
 .tk-none[hidden]{display:none;}
 

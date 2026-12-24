@@ -1,15 +1,44 @@
 {
   "title": "IMAP Migration Command Builder",
   "short": "Build an imapsync command to copy a mailbox between servers, without typing passwords into a website.",
-  "lead": "Build an imapsync command to copy a mailbox from one server to another, with presets for common providers and a safe dry run first. This page can't run the migration itself (browsers can't open IMAP connections): you run the command on your own computer, and it reads the passwords from files you create there.",
+  "lead": "Build an imapsync command to copy a mailbox from one server to another, with presets for common providers and a safe dry run first. You run the command on your own computer, and it reads the passwords from files you create there.",
   "runs": "browser",
-  "keywords": ["imapsync", "imap migration", "mailbox migration", "email migration", "copy mailbox", "move email", "gmail", "microsoft 365", "office 365", "imap", "docker", "passfile"],
+  "keywords": [
+    "imapsync",
+    "imap migration",
+    "mailbox migration",
+    "email migration",
+    "copy mailbox",
+    "move email",
+    "gmail",
+    "microsoft 365",
+    "office 365",
+    "imap",
+    "docker",
+    "passfile"
+  ],
   "privacy": "Runs entirely in your browser and never asks for a password. Server names, usernames and options are kept in the page address so you can share or bookmark the command; passwords stay in files on your own computer.",
   "docs": [
-    { "t": "imapsync: official site and documentation", "u": "https://imapsync.lamiral.info/" },
-    { "t": "imapsync README: every option", "u": "https://imapsync.lamiral.info/README" },
-    { "t": "imapsync FAQ: Office 365", "u": "https://imapsync.lamiral.info/FAQ.d/FAQ.Office365.txt" },
-    { "t": "Docker Hub: gilleslamiral/imapsync", "u": "https://hub.docker.com/r/gilleslamiral/imapsync" }
+    {
+      "t": "imapsync: official site and documentation",
+      "u": "https://imapsync.lamiral.info/"
+    },
+    {
+      "t": "imapsync README: every option",
+      "u": "https://imapsync.lamiral.info/README"
+    },
+    {
+      "t": "imapsync FAQ: Office 365",
+      "u": "https://imapsync.lamiral.info/FAQ.d/FAQ.Office365.txt"
+    },
+    {
+      "t": "Docker Hub: gilleslamiral/imapsync",
+      "u": "https://hub.docker.com/r/gilleslamiral/imapsync"
+    }
   ],
-  "related": ["email-auth", "email-headers", "spf-builder"]
+  "related": [
+    "email-auth",
+    "email-headers",
+    "spf-builder"
+  ]
 }

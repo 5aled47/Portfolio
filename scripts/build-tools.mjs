@@ -60,13 +60,6 @@ if (errors.length) { console.error('Toolkit build stopped:\n - ' + errors.join('
 
 /* ---------------- shared pieces ---------------- */
 const NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>';
-const RUNS = {
-  browser: 'Runs in your browser',
-  dns: 'Uses public DNS (Cloudflare, Google)',
-  api: 'Uses a public API',
-  local: 'Runs in your browser'
-};
-const runsLabel = t => t.runsLabel || RUNS[t.runs] || RUNS.browser;
 /* One Bolt illustration per section landing page (mascot-src/placements.mjs); none on individual tools. */
 const SECTION_BOLT = { dns: 'tools-dns', email: 'tools-email', security: 'tools-ssl', ip: 'tools-ip', wordpress: 'tools-wordpress', server: 'tools-server', guides: 'tools-guides', utilities: 'tools-utilities' };
 /* Content-Security-Policy (meta). Tool pages call public HTTPS APIs (DNS-over-HTTPS, every registry's RDAP
@@ -133,7 +126,6 @@ const foot = `<footer class="bfoot">
 const card = t => `<li class="tk-card" data-q="${esc((t.title + ' ' + t.short + ' ' + (t.keywords || []).join(' ') + ' ' + t.section.name).toLowerCase())}">
   <h3><a href="${t.url}">${esc(t.title)}</a></h3>
   <p>${esc(t.short)}</p>
-  <span class="where${t.runs === 'dns' || t.runs === 'api' ? ' where--net' : ''}">${esc(runsLabel(t))}</span>
 </li>`;
 
 const PERSON = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Khaled Barbar', url: `${SITE}/` };
@@ -146,7 +138,7 @@ const live = sections.filter(s => s.items.length);
 
 /* dashboard */
 {
-  const desc = `Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. ${tools.length} tools, all in your browser.`;
+  const desc = `Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. ${tools.length} free tools.`;
   const html = `${head({ title: 'Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar', desc, url: '/tools/', mascot: true, ld: [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE}/tools/#page`, url: `${SITE}/tools/`, name: 'Hosting Toolkit', description: desc, inLanguage: 'en',
     author: PERSON, isPartOf: { '@id': `${SITE}/#website` },
@@ -160,7 +152,7 @@ ${topbar(true)}
     <div class="thead__t">
     <p class="eyebrow">Hosting Toolkit</p>
     <h1>Hosting tools for everyday troubleshooting.</h1>
-    <p class="lead">Free tools for the things that tend to break first: DNS, email authentication, certificates, WordPress and server settings. They run in your browser, and the ones that look things up only talk to public services.</p>
+    <p class="lead">Free tools for the things that tend to break first: DNS, email authentication, certificates, WordPress and server settings.</p>
     </div>
     ${bolt('tools-dashboard')}
   </header>
@@ -235,7 +227,7 @@ for (const t of tools) {
   const related = (t.related || s.items.filter(x => x !== t).map(x => x.id)).map(id => tools.find(x => x.id === id)).filter(Boolean).slice(0, 3);
   const ld = s.id === 'guides'
     ? { '@context': 'https://schema.org', '@type': 'HowTo', name: t.title, description: desc, url: SITE + t.url, inLanguage: 'en', author: PERSON, isPartOf: { '@id': `${SITE}/tools/#page` } }
-    : { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.title, description: desc, url: SITE + t.url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (runs in a web browser)', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: 'en', author: PERSON, isPartOf: { '@id': `${SITE}/tools/#page` } };
+    : { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.title, description: desc, url: SITE + t.url, applicationCategory: 'DeveloperApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: 'en', author: PERSON, isPartOf: { '@id': `${SITE}/tools/#page` } };
   const html = `${head({ title, desc, url: t.url, css: t.css, csp: CSP_TOOL, ld: [ld, crumbsLd([['Tools', '/tools/'], [s.name, `/tools/${s.id}/`], [t.title, t.url]])] })}
 <body class="tools tool tool--${t.id}${t.reserve ? ' tool--reserve' : ''}">
 ${topbar(false)}
@@ -248,7 +240,7 @@ ${topbar(false)}
     <p class="lead">${t.lead}</p>
   </header>
   ${tkNav(s.id)}
-  <noscript><p class="note">This tool needs JavaScript. Everything runs in your browser; nothing is installed.</p></noscript>
+  <noscript><p class="note">This tool needs JavaScript.</p></noscript>
   <div class="tool__body">
 ${t.body}
   </div>
@@ -279,7 +271,7 @@ const splice = (file, start, end, block) => {
 const lastmod = TODAY;
 const urls = ['/tools/', ...live.map(s => `/tools/${s.id}/`), ...tools.map(t => t.url)];
 splice('sitemap.xml', '<!-- tools:start -->', '<!-- tools:end -->', '\n' + urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n') + '\n  ');
-splice('llms.txt', '<!-- tools:start -->', '<!-- tools:end -->', `\n## Hosting Toolkit\n\n- Dashboard: ${SITE}/tools/ (free troubleshooting tools; they run in the visitor's browser)\n` +
+splice('llms.txt', '<!-- tools:start -->', '<!-- tools:end -->', `\n## Hosting Toolkit\n\n- Dashboard: ${SITE}/tools/ (free hosting troubleshooting tools)\n` +
   live.map(s => `- ${s.name}: ` + s.items.map(t => `[${t.title}](${SITE}${t.url})`).join(', ')).join('\n') + '\n');
 if (errors.length) { console.error('Toolkit build stopped:\n - ' + errors.join('\n - ')); process.exit(1); }
 

@@ -437,10 +437,14 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   chrome: menu, breadcrumb, h1, lead, section nav, related tools, footer,
   metadata (canonical, Open Graph with `assets/og/tools.jpg`, `WebApplication` or `HowTo` JSON-LD).
 - **Adding a tool:** add its id to a section in `tools-src/sections.json`; create `tools-src/tools/<id>.json`
-  (`title`, `short`, `lead`, `runs`: browser|dns|api|local, `keywords`, optional
+  (`title`, `short`, `lead`, `keywords`, optional
   `related`, `scripts`, `shareNote`) and `tools-src/tools/<id>.html` (the form and `<div class="out" id="out">`;
   no h1, and no explanatory text below the tool: the owner removed those sections); write `assets/tools/<id>.js` using `window.KT` from `core.js`; run `npm run tools`.
   Copy an existing tool (`dns-lookup` is the reference).
+- **No "where it runs" wording.** The owner removed every mention of where a tool works (in the browser,
+  public DNS, a public API, the scanning service) and every mention of Cloudflare Workers from the site: no
+  labels on cards, no such phrases in titles, descriptions, hints, notices, metadata or results. Keep it that
+  way. (`runs` in old tool JSON files is ignored.)
 - **Every tool gives:** a simple form, a plain result (`KT.report`: status, summary, checks) and a
   share bar. No "What this means", no "Recommended actions", no documentation links, no "How it works and
   privacy" box and no background text: the owner asked for the pages to stay lean. `explain`, `actions` and
@@ -463,7 +467,7 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   no `wp-cron`); every fetch goes through `safeFetch` (SSRF checks on every redirect hop); exposed files are
   judged by content signature, and their content is never returned or stored; an unknown version is never
   reported as vulnerable; a fingerprint is never called an installed plugin; never say a site is secure.
-  Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. WPScan's free API is
+  Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. Never name the Worker or Cloudflare on the page or in scan results. WPScan's free API is
   non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
 - **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and
   places it on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain). The owner

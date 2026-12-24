@@ -1,7 +1,7 @@
 {
   "title": "Email Header Analyzer",
   "short": "Paste a message's headers to see every hop, the delays between them and the SPF, DKIM and DMARC results.",
-  "lead": "Paste the full headers of an email to see the path it took, how long each hop held it, and how SPF, DKIM and DMARC were evaluated. The headers never leave your browser.",
+  "lead": "Paste the full headers of an email to see the path it took, how long each hop held it, and how SPF, DKIM and DMARC were evaluated.",
   "runs": "browser",
   "noShare": true,
   "keywords": [

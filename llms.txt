@@ -47,7 +47,7 @@ This file is a plain-language guide for AI agents and crawlers.
 <!-- tools:start -->
 ## Hosting Toolkit
 
-- Dashboard: https://khaledbarbar.me/tools/ (free troubleshooting tools; they run in the visitor's browser)
+- Dashboard: https://khaledbarbar.me/tools/ (free hosting troubleshooting tools)
 - DNS & Domains: [DNS Lookup](https://khaledbarbar.me/tools/dns-lookup/), [Domain Registration Lookup](https://khaledbarbar.me/tools/domain-lookup/), [DNS Change Planner](https://khaledbarbar.me/tools/ttl-planner/)
 - IP & Networking: [What Is My IP Address](https://khaledbarbar.me/tools/my-ip/), [Subnet Calculator](https://khaledbarbar.me/tools/subnet-calculator/)
 - Email & Deliverability: [Email Authentication Checker](https://khaledbarbar.me/tools/email-auth/), [SPF Record Builder](https://khaledbarbar.me/tools/spf-builder/), [DMARC Record Generator](https://khaledbarbar.me/tools/dmarc-generator/), [Email Header Analyzer](https://khaledbarbar.me/tools/email-headers/), [IMAP Migration Command Builder](https://khaledbarbar.me/tools/imapsync-builder/)

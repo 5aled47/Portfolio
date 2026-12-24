@@ -1,6 +1,5 @@
-/* WordPress Security Check: front end for the Cloudflare Worker in worker/ (see worker/README.md).
-   The browser cannot read other sites' files (CORS), so the checks run on the Worker; this page only
-   sends the address, shows progress, scores the findings and renders the report.
+/* WordPress Security Check: sends the address to the scanning service (worker/ in the repository),
+   shows progress, scores the findings and renders the report.
    Everything that came from the scanned site or an API is escaped before it is put in the page. */
 (function () {
   'use strict';

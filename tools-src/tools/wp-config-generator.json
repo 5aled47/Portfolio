@@ -1,16 +1,47 @@
 {
   "title": "wp-config.php Generator",
   "short": "A complete wp-config.php with fresh security keys, debug settings and hardening options.",
-  "lead": "Generate a complete wp-config.php: database settings, fresh security keys and salts, table prefix, debug logging and hardening options. Everything is generated in your browser.",
+  "lead": "Generate a complete wp-config.php: database settings, fresh security keys and salts, table prefix, debug logging and hardening options.",
   "runs": "browser",
-  "keywords": ["wp-config", "wp-config.php", "wordpress", "salts", "security keys", "auth key", "table prefix", "wp_debug", "debug log", "disallow_file_edit", "force_ssl_admin", "wp_memory_limit", "wp_home", "wp_siteurl"],
+  "keywords": [
+    "wp-config",
+    "wp-config.php",
+    "wordpress",
+    "salts",
+    "security keys",
+    "auth key",
+    "table prefix",
+    "wp_debug",
+    "debug log",
+    "disallow_file_edit",
+    "force_ssl_admin",
+    "wp_memory_limit",
+    "wp_home",
+    "wp_siteurl"
+  ],
   "privacy": "Everything is generated in your browser and nothing is sent anywhere. The security keys are made with your browser's cryptographic random generator and are never put in the page address; the database password is also kept out of shared links.",
   "noShare": true,
-  "related": ["wp-htaccess", "wp-cli-builder", "password-generator"],
+  "related": [
+    "wp-htaccess",
+    "wp-cli-builder",
+    "password-generator"
+  ],
   "docs": [
-    { "t": "WordPress: Editing wp-config.php", "u": "https://developer.wordpress.org/advanced-administration/wordpress/wp-config/" },
-    { "t": "WordPress: Debugging in WordPress", "u": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/" },
-    { "t": "WordPress: Hardening WordPress", "u": "https://developer.wordpress.org/advanced-administration/security/hardening/" },
-    { "t": "WordPress.org secret key service", "u": "https://api.wordpress.org/secret-key/1.1/salt/" }
+    {
+      "t": "WordPress: Editing wp-config.php",
+      "u": "https://developer.wordpress.org/advanced-administration/wordpress/wp-config/"
+    },
+    {
+      "t": "WordPress: Debugging in WordPress",
+      "u": "https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/"
+    },
+    {
+      "t": "WordPress: Hardening WordPress",
+      "u": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+    },
+    {
+      "t": "WordPress.org secret key service",
+      "u": "https://api.wordpress.org/secret-key/1.1/salt/"
+    }
   ]
 }

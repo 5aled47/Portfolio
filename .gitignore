@@ -13,3 +13,6 @@
 # Logs / scratch
 *.log
 node_modules/
+
+# Wrangler local cache (worker/)
+.wrangler/

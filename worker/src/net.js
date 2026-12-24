@@ -60,7 +60,7 @@ export function checkUrlShape(u) {
 }
 
 /* ---------- IP classification ---------- */
-function v4ToInt(ip) {
+export function v4ToInt(ip) {
   const p = ip.split('.');
   if (p.length !== 4) return null;
   let n = 0;
@@ -87,7 +87,7 @@ export function isPublicIPv4(ip) {
   return true;
 }
 
-function expand6(ip) {
+export function expand6(ip) {
   let s = ip.toLowerCase().split('%')[0];
   let tail4 = null;
   const m = s.match(/(\d+\.\d+\.\d+\.\d+)$/);

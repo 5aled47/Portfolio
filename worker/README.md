@@ -110,3 +110,13 @@ curl https://wp-security-check.khaled-barbar-8f7.workers.dev/v1/health   # "read
 `SCAN_TOKEN_KEY` is the only secret (at least 32 characters). Without it, every scan answers 503
 "not configured". `TEST_HOSTS` (a comma-separated list of workers.dev hosts allowed as targets) exists only
 for testing against a fixture Worker; it is not set in production.
+
+## IP diagnostics (`POST /v1/ip`)
+
+Used by https://khaledbarbar.me/tools/my-ip/. Body `{ "ip": "8.8.8.8", "reputation": true }`; an empty `ip`
+diagnoses the caller's own address (`CF-Connecting-IP`, with `request.cf` for location and network).
+Code in `src/ip.js`, tests in `test/ip.test.mjs`. Private and reserved addresses get no outside lookups.
+Sources: Team Cymru IP-to-ASN (DNS), RDAP (rdap.arin.net, then rdap.org), RIPEstat maxmind-geo-lite, reverse DNS,
+the published Cloudflare/Fastly/CloudFront/Google Cloud range lists and the Tor exit list (cached in memory for
+12 h / 1 h), and SpamCop over DNS only when `reputation` is true. At most 30 subrequests per call.
+Rate limits: 20 lookups per visitor per minute, 20,000 a day in total. Nothing is stored or logged.

@@ -13,8 +13,8 @@
   {
     "id": "ip",
     "name": "IP & Networking",
-    "short": "See your public IP address and where it is, and work out subnets and address ranges.",
-    "lead": "Find your public IP address, its country and approximate location on a map, and calculate the network, broadcast and usable range of any IPv4 subnet.",
+    "short": "See and diagnose IP addresses, and work out subnets and address ranges.",
+    "lead": "Find your public IP address, diagnose any IP (network, owner, reverse DNS, location, network type and blocklists), and calculate the network, broadcast and usable range of any IPv4 subnet.",
     "tools": [
       "my-ip",
       "subnet-calculator"

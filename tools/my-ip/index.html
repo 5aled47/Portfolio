@@ -5,11 +5,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>What Is My IP Address · Free tool · Khaled Barbar</title>
-<meta name="description" content="Your public IP address, country and approximate location, read from this site's own CDN.">
+<title>What Is My IP &amp; IP Diagnostics · Free tool · Khaled Barbar</title>
+<meta name="description" content="Your public IP address, plus network, owner, reverse DNS, location, network type and blocklist checks for any IP.">
 <link rel="canonical" href="https://khaledbarbar.me/tools/my-ip/">
-<meta property="og:title" content="What Is My IP Address · Free tool · Khaled Barbar">
-<meta property="og:description" content="Your public IP address, country and approximate location, read from this site's own CDN.">
+<meta property="og:title" content="What Is My IP &amp; IP Diagnostics · Free tool · Khaled Barbar">
+<meta property="og:description" content="Your public IP address, plus network, owner, reverse DNS, location, network type and blocklist checks for any IP.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Khaled Barbar">
 <meta property="og:url" content="https://khaledbarbar.me/tools/my-ip/">
@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Share card: Khaled Barbar's Hosting Toolkit.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What Is My IP Address · Free tool · Khaled Barbar">
-<meta name="twitter:description" content="Your public IP address, country and approximate location, read from this site's own CDN.">
+<meta name="twitter:title" content="What Is My IP &amp; IP Diagnostics · Free tool · Khaled Barbar">
+<meta name="twitter:description" content="Your public IP address, plus network, owner, reverse DNS, location, network type and blocklist checks for any IP.">
 <meta name="twitter:image" content="https://khaledbarbar.me/assets/og/tools.jpg">
 
 <!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
@@ -28,8 +28,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "What Is My IP Address",
-  "description": "Your public IP address, country and approximate location, read from this site's own CDN.",
+  "name": "What Is My IP & IP Diagnostics",
+  "description": "Your public IP address, plus network, owner, reverse DNS, location, network type and blocklist checks for any IP.",
   "url": "https://khaledbarbar.me/tools/my-ip/",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any",
@@ -72,7 +72,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "What Is My IP Address",
+      "name": "What Is My IP & IP Diagnostics",
       "item": "https://khaledbarbar.me/tools/my-ip/"
     }
   ]
@@ -84,7 +84,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=59abbf599a">
 <link rel="stylesheet" href="/assets/blog/blog.css?v=fd22fc39f1">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=473c7af1e4">
-<link rel="stylesheet" href="/assets/tools/my-ip.css?v=10d7edae72">
+<link rel="stylesheet" href="/assets/tools/my-ip.css?v=ef201cbbd7">
 <link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
 </head>
 <body class="tools tool tool--my-ip tool--reserve">
@@ -100,11 +100,11 @@
 </nav>
 
 <main id="main" class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/tools/">Tools</a></li><li><a href="/tools/ip/">IP &amp; Networking</a></li><li><span aria-current="page">What Is My IP Address</span></li></ol></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/tools/">Tools</a></li><li><a href="/tools/ip/">IP &amp; Networking</a></li><li><span aria-current="page">What Is My IP &amp; IP Diagnostics</span></li></ol></nav>
   <header class="thead">
     <p class="eyebrow"><a href="/tools/ip/">IP &amp; Networking</a></p>
-    <h1>What Is My IP Address</h1>
-    <p class="lead">Your public IP address as websites see it, your country and the approximate area you connect from, read from this site's own CDN. Nothing is sent to a third-party lookup service.</p>
+    <h1>What Is My IP &amp; IP Diagnostics</h1>
+    <p class="lead">See your public IP address instantly, then diagnose it or any other IPv4 or IPv6 address: network (ASN) and provider, registered owner and abuse contact, reverse DNS, approximate location, hosting, CDN or home-network classification, and Tor and blocklist status.</p>
   </header>
   <nav class="tk-nav" aria-label="Toolkit sections"><ul>
   <li><a href="/tools/">Dashboard</a></li>
@@ -120,11 +120,19 @@
   <noscript><p class="note">This tool needs JavaScript.</p></noscript>
   <div class="tool__body">
 <form class="tform" id="tool-form" novalidate>
-  <p class="hint">Your address is read when the page loads. Nothing is sent to a lookup service, and nothing is stored or shared.</p>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-ip">IP address</label>
+      <input id="f-ip" name="ip" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave empty for your own address" aria-describedby="f-ip-hint">
+      <span class="hint" id="f-ip-hint">An IPv4 or IPv6 address, such as 8.8.8.8 or 2606:4700:4700::1111. Leave it empty to diagnose your own.</span>
+    </div>
+  </div>
+  <label class="opt"><input type="checkbox" name="rep" value="1"> Also check the SpamCop blocklist</label>
   <div class="tform__actions">
-    <button class="btn btn--main" type="submit">Check again</button>
+    <button class="btn btn--main" type="submit">Run diagnostics</button>
     <p class="err" role="alert"></p>
   </div>
+  <p class="hint">Your own address is shown as soon as the page loads, without any lookup. Diagnostics look the address up in public registries: Team Cymru (network), RDAP (owner), RIPEstat (location of other addresses), reverse DNS and, if ticked, SpamCop. Nothing is stored.</p>
 </form>
 <div class="out" id="out" aria-live="polite"></div>
   </div>
@@ -152,6 +160,6 @@
 </footer>
 <script src="/assets/tools/core.js?v=bd5750867c" defer></script>
 <script src="/assets/tools/my-ip-data.js?v=3d47d97a19" defer></script>
-<script src="/assets/tools/my-ip.js?v=7d8b8a0600" defer></script>
+<script src="/assets/tools/my-ip.js?v=57586fa027" defer></script>
 </body>
 </html>

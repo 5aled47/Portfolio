@@ -477,9 +477,16 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   as – or "not identified", never as 0.
   Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. Never name the Worker or Cloudflare on the page or in scan results. WPScan's free API is
   non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
-- **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and
-  places it on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain). The owner
-  chose no third-party IP lookup: don't add one (so no ISP or VPN detection). It only works on the live domain.
+- **What is my IP & IP Diagnostics** shows the visitor's address on load from `/cdn-cgi/trace` (the site's own
+  edge, no lookup) on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain).
+  "Run diagnostics" calls `POST /v1/ip` on the toolkit API (`worker/src/ip.js`, same Worker as the scanner, own
+  rate limits): network/ASN (Team Cymru over DNS), owner and abuse contact (RDAP, organisations only, never
+  people's names), reverse DNS with forward check, location (the edge's own data for the visitor; MaxMind
+  GeoLite2 via RIPEstat for other IPs), network type (published Cloudflare/Fastly/CloudFront/Google Cloud
+  lists, then a known-ASN table, then labelled guesses), the Tor exit list (downloaded whole), and SpamCop only
+  when ticked. Lookups are a visible step, never automatic for the visitor's own address; the owner approved
+  this. Keep the "What this can and can't tell you" box: no VPN verdicts, Spamhaus is not queried (it refuses
+  public resolvers; it would need a DQS key). Another IP goes in the link (`?ip=`); the visitor's own never does.
 - **Sections.** DNS & Domains, IP & Networking (What is my IP, Subnet Calculator), Email & Deliverability,
   SSL & Security, WordPress, Server Configuration, Troubleshooting Guides, Utilities. The owner removed the
   Performance section (PageSpeed, Cache-Control) and the PHP-FPM calculator: don't bring them back unasked.

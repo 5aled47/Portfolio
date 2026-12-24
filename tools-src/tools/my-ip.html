@@ -1,8 +1,16 @@
 <form class="tform" id="tool-form" novalidate>
-  <p class="hint">Your address is read when the page loads. Nothing is sent to a lookup service, and nothing is stored or shared.</p>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-ip">IP address</label>
+      <input id="f-ip" name="ip" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave empty for your own address" aria-describedby="f-ip-hint">
+      <span class="hint" id="f-ip-hint">An IPv4 or IPv6 address, such as 8.8.8.8 or 2606:4700:4700::1111. Leave it empty to diagnose your own.</span>
+    </div>
+  </div>
+  <label class="opt"><input type="checkbox" name="rep" value="1"> Also check the SpamCop blocklist</label>
   <div class="tform__actions">
-    <button class="btn btn--main" type="submit">Check again</button>
+    <button class="btn btn--main" type="submit">Run diagnostics</button>
     <p class="err" role="alert"></p>
   </div>
+  <p class="hint">Your own address is shown as soon as the page loads, without any lookup. Diagnostics look the address up in public registries: Team Cymru (network), RDAP (owner), RIPEstat (location of other addresses), reverse DNS and, if ticked, SpamCop. Nothing is stored.</p>
 </form>
 <div class="out" id="out" aria-live="polite"></div>

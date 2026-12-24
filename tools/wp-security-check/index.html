@@ -84,7 +84,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=59abbf599a">
 <link rel="stylesheet" href="/assets/blog/blog.css?v=fd22fc39f1">
 <link rel="stylesheet" href="/assets/tools/tools.css?v=2b69d23b04">
-<link rel="stylesheet" href="/assets/tools/wp-security-check.css?v=c6be090f8e">
+<link rel="stylesheet" href="/assets/tools/wp-security-check.css?v=20050544fc">
 <link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
 </head>
 <body class="tools tool tool--wp-security-check">
@@ -124,7 +124,7 @@
     <div class="field field--grow">
       <label for="f-url">WordPress site address</label>
       <input id="f-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://example.com" required aria-describedby="f-url-hint" maxlength="300">
-      <span class="hint" id="f-url-hint">The home page address. A scan sends about 50 ordinary, read-only requests to the site over a minute or so.</span>
+      <span class="hint" id="f-url-hint">The home page address. A scan sends about 70 ordinary, read-only requests to the site over a minute or so.</span>
     </div>
   </div>
   <label class="opt wps-consent"><input type="checkbox" name="consent" data-noshare required> I own this site or have permission to test it.</label>
@@ -132,7 +132,7 @@
     <button class="btn btn--main" type="submit">Scan site</button>
     <p class="err" role="alert"></p>
   </div>
-  <p class="hint wps-note">Passive checks only: no logins, no password guessing, no exploits, nothing is changed on the site. Results are not stored; the scanned address is not logged.</p>
+  <p class="hint wps-note">Passive checks only: no logins, no password guessing, no exploits, nothing is changed on the site. The address is sent only in the scan request, never in this page’s address, so it stays out of your browser history and this site’s logs. The scanning service keeps no results and does not record the address; its hosting provider handles basic request data, such as your IP address, to deliver and protect the service.</p>
 </form>
 <div class="wps-progress" id="wps-progress" hidden>
   <h2 class="sr-only" id="wps-progress-h">Scan progress</h2>
@@ -164,6 +164,7 @@
   <p class="bfoot__small"><a href="/tools/">Hosting Toolkit</a><span aria-hidden="true">&middot;</span><a href="/blog/">Blog</a><span aria-hidden="true">&middot;</span><a href="/">Portfolio</a><span aria-hidden="true">&middot;</span>Khaled Barbar</p>
 </footer>
 <script src="/assets/tools/core.js?v=bd5750867c" defer></script>
-<script src="/assets/tools/wp-security-check.js?v=677333fa2e" defer></script>
+<script src="/assets/tools/wp-security-score.js?v=dd305d967d" defer></script>
+<script src="/assets/tools/wp-security-check.js?v=1c7fd7c308" defer></script>
 </body>
 </html>

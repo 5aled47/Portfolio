@@ -12,6 +12,10 @@ export const DNS = {
   'mixed-records.example-site.com': { A: ['93.184.216.41', '127.0.0.1'] },
   'v6private.example-site.com': { AAAA: ['::ffff:192.168.1.10'] },
   'metadata.example-site.com': { A: ['169.254.169.254'] },
+  'waf.example-site.com': { A: ['93.184.216.42'] },
+  'denyonly.example-site.com': { A: ['93.184.216.43'] },
+  'ratelimit.example-site.com': { A: ['93.184.216.44'] },
+  'challenge.example-site.com': { A: ['93.184.216.45'] },
   'example-site.com': { MX: ['10 mx.example-site.com.'], TXT: ['"v=spf1 include:_spf.google.com ?all"'], CAA: [] }
 };
 
@@ -59,6 +63,22 @@ export function makeFetch(extra = {}) {
       let n = 0;
       return new Response(new ReadableStream({ pull(c) { if (n++ > 200) c.close(); else c.enqueue(chunk); } }), { status: 200, headers: { 'content-type': 'text/html' } });
     }
+    /* a firewall that blocks the scanner on every path but the home page */
+    if (host === 'waf.example-site.com') {
+      if (p === '/') return resp(200, HIDDEN_HOME.replace(/hidden\./g, 'waf.'), { 'content-type': 'text/html' });
+      return resp(403, '<html><head><title>403 Forbidden</title></head><body>nginx</body></html>', { 'content-type': 'text/html' });
+    }
+    /* a server that 404s unknown paths but denies dotfiles and backups */
+    if (host === 'denyonly.example-site.com') {
+      if (p === '/') return resp(200, HIDDEN_HOME.replace(/hidden\./g, 'denyonly.'), { 'content-type': 'text/html' });
+      if (/^\/(\.|wp-config|backup|xmlrpc)/.test(u.pathname)) return resp(403, 'Forbidden');
+      return resp(404, 'not found');
+    }
+    if (host === 'ratelimit.example-site.com') {
+      if (p === '/') return resp(200, HIDDEN_HOME.replace(/hidden\./g, 'ratelimit.'), { 'content-type': 'text/html' });
+      return resp(429, 'Too Many Requests', { 'retry-after': '60' });
+    }
+    if (host === 'challenge.example-site.com') return resp(403, '<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>cf-chl-</body></html>', { 'content-type': 'text/html', 'cf-mitigated': 'challenge' });
     if (host === 'evil-redirect.example-site.com') return resp(302, '', { location: 'https://internal.example-site.com/admin' });
     if (host === 'soft404.example-site.com') return resp(200, SOFT, { 'content-type': 'text/html' });
     if (host === 'static.example-site.com') return resp(200, '<!doctype html><title>Static</title><p>No CMS here</p>', { 'content-type': 'text/html', 'strict-transport-security': 'max-age=31536000', 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'self'", 'referrer-policy': 'no-referrer', 'permissions-policy': 'camera=()' });
@@ -98,7 +118,7 @@ export function makeFetch(extra = {}) {
       const slug = u.searchParams.get('request[slug]');
       if (slug === 'contact-form-7') return resp(200, JSON.stringify({ name: 'Contact Form 7', version: '6.2.5', last_updated: '2026-11-20 3:00pm GMT', tested: '6.9', requires_php: '7.4' }));
       if (slug === 'abandoned-plugin') return resp(200, JSON.stringify({ error: 'closed', name: 'Abandoned', closed: true, closed_date: '2024-01-01', reason_text: 'Security Issue' }));
-      if (slug === 'old-plugin') return resp(200, JSON.stringify({ name: 'Old', version: '1.0', last_updated: '2020-01-01 1:00pm GMT' }));
+      if (slug === 'old-plugin') return resp(200, JSON.stringify({ name: 'Old', version: '1.0', last_updated: '2020-01-01 1:00pm GMT', tested: '5.4' }));
       return resp(200, JSON.stringify({ error: 'Plugin not found.' }));
     }
     if (u.hostname === 'www.wpvulnerability.net') {

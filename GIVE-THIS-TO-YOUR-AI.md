@@ -461,12 +461,16 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 - **Exception: the WordPress Security Check** (`/tools/wp-security-check/`) is the one tool with a server side,
   a Cloudflare Worker in `worker/` (see `worker/README.md`), at
   `https://wp-security-check.khaled-barbar-8f7.workers.dev`. Sevalla does not deploy it: after editing `worker/`,
-  run its tests (`node --test worker/test/scanner.test.mjs`) and deploy with Wrangler from `worker/`. The page
+  run its tests (`node --test worker/test/scanner.test.mjs worker/test/score.test.mjs`) and deploy with Wrangler from `worker/`. The page
   (`assets/tools/wp-security-check.js`) only calls the Worker and renders the report. Rules that must hold:
   passive checks only (no logins, password guessing, exploits, POST except the one XML-RPC `system.listMethods`,
   no `wp-cron`); every fetch goes through `safeFetch` (SSRF checks on every redirect hop); exposed files are
   judged by content signature, and their content is never returned or stored; an unknown version is never
-  reported as vulnerable; a fingerprint is never called an installed plugin; never say a site is secure.
+  reported as vulnerable; a fingerprint is never called an installed plugin; never say a site is secure;
+  a refusal (401/403 also given to a random address, 429, firewall challenge) is "not verified", never "passed";
+  a vulnerability is a confirmed issue only with a high or confirmed version (a `?ver=` hint gives a warning);
+  neutral facts use the `info` status, missing hardening the `warning` status. The scores live in
+  `assets/tools/wp-security-score.js`. The target address is never written to the page URL.
   Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. Never name the Worker or Cloudflare on the page or in scan results. WPScan's free API is
   non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
 - **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and

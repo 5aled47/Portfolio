@@ -119,8 +119,15 @@ tests and full notes: `worker/README.md`.
 - **Secret:** `SCAN_TOKEN_KEY` (random, set with `wrangler secret put`; never commit it). To rotate it:
   `openssl rand -hex 32 | npx wrangler@4 secret put SCAN_TOKEN_KEY` from `worker/`. Scans in progress then
   have to be restarted; nothing else changes.
-- **Deploy after editing `worker/`:** run `node --test worker/test/scanner.test.mjs`, then
+- **Deploy after editing `worker/`:** run `node --test worker/test/scanner.test.mjs worker/test/score.test.mjs`, then
   `npx wrangler@4 deploy` from `worker/` with a Cloudflare API token that has **Workers Scripts: Edit**.
+- **Staging:** `wp-security-check-staging` (same code, its own `SCAN_TOKEN_KEY`, also allows
+  `http://127.0.0.1:8790` and two test-fixture Workers) is for end-to-end tests before production. It can be
+  deleted when not needed (Workers & Pages → wp-security-check-staging → Settings → Delete).
+- **Release order (page and Worker change together):** deploy the Worker first
+  (`npx wrangler@4 deploy` from `worker/`, then check `/v1/health` shows the new version), then merge to `main`
+  so Sevalla publishes the page. Scanner 2.0 added a `surface` step: a 2.0 page against a 1.x Worker loses the
+  login, REST and XML-RPC checks, so never publish the page first.
 - **Unused secret:** the Worker still holds `WPSCAN_API_TOKEN` from the first set-up. WPScan's free API is
   non-commercial and is not used; delete it in Cloudflare (Workers & Pages → wp-security-check → Settings →
   Variables and Secrets) and, if you no longer need it, revoke the token at wpscan.com.

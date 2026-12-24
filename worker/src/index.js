@@ -1,7 +1,8 @@
 /* WordPress Security Check: Cloudflare Worker API for https://khaledbarbar.me/tools/wp-security-check/
-   A scan is five calls, so each stays inside the Free plan's 50-subrequest and CPU limits:
+   A scan is six calls, so each stays inside the Free plan's 50-subrequest and CPU limits:
      POST /v1/scan/start       {url, consent:true}      -> detection, headers, HTTPS; returns a signed token
-     POST /v1/scan/exposure    {token}                  -> well-known files, REST users, login, XML-RPC
+     POST /v1/scan/exposure    {token}                  -> well-known sensitive files (content signatures + baseline)
+     POST /v1/scan/surface     {token}                  -> REST users, author archives, login page, XML-RPC, readme
      POST /v1/scan/components  {token, components}      -> plugin/theme version fingerprints
      POST /v1/scan/intel       {token, wordpress, components} -> vulnerabilities and maintenance (no target requests)
      POST /v1/scan/dns         {token}                  -> DNS, email domain, www redirect
@@ -11,7 +12,7 @@
 import { parseTarget, makeCtx, ScanError, setTestHosts } from './net.js';
 import { overLimit } from './limiter.js';
 import { discover } from './discover.js';
-import { exposure } from './exposure.js';
+import { exposure, surface } from './exposure.js';
 import { components } from './components.js';
 import { intel } from './intel.js';
 import { dnsChecks } from './dns.js';
@@ -19,11 +20,13 @@ import { publicError } from './findings.js';
 
 const TOKEN_TTL = 15 * 60;
 const MAX_BODY = 32 * 1024;
-export const VERSION = '1.0.0';
+export const VERSION = '2.0.0';
 export { Limiter } from './limiter.js';
 const LIMIT_MSG = {
   start: 'Too many scans from your connection. Wait a minute and try again.',
   target: 'This site was scanned moments ago. Wait a minute before scanning it again.',
+  targetHour: 'This site has been scanned many times in the last hour. Try again later.',
+  tokenStep: 'This scan has already run that step. Start a new scan.',
   step: 'Too many requests. Wait a minute and try again.',
   daily: 'The scanner has reached its daily limit. Please try again tomorrow.'
 };
@@ -97,27 +100,31 @@ export default {
       if (step === 'start') {
         if (body.consent !== true) return fail('consent', 'Confirm that you own the site or have permission to test it.', 400, cors);
         const target = parseTarget(body.url);
-        const refused = await overLimit(env, [{ rule: 'start', key: await ipKey(env, ip) }, { rule: 'target', key: target.hostname }, { rule: 'daily', key: 'all' }]);
-        if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, { ...cors, 'retry-after': refused === 'daily' ? '3600' : '60' });
+        const refused = await overLimit(env, [{ rule: 'start', key: await ipKey(env, ip) }, { rule: 'target', key: target.hostname }, { rule: 'targetHour', key: target.hostname }, { rule: 'daily', key: 'all' }]);
+        if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, { ...cors, 'retry-after': refused === 'daily' || refused === 'targetHour' ? '3600' : '60' });
         const ctx = makeCtx({ budget: 44 });
         const r = await discover(ctx, target);
         const token = await signToken(env, { h: r.target.host, b: r.target.base, r: r.target.restRoot, w: !!r.wordpress.detected, e: Math.floor(Date.now() / 1000) + TOKEN_TTL });
-        return json({ ...r, token, step, requests: ctx.used }, 200, cors);
+        return json({ ...r, token, step, requests: ctx.used, scanner: VERSION }, 200, cors);
       }
-      if (!['exposure', 'components', 'intel', 'dns'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
+      if (!['exposure', 'surface', 'components', 'intel', 'dns'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
       if (await overLimit(env, [{ rule: 'step', key: await ipKey(env, ip) }])) return fail('rate_limited', LIMIT_MSG.step, 429, { ...cors, 'retry-after': '60' });
       const t = await readToken(env, body.token);
+      const sig = String(body.token).split('.').pop().slice(0, 32);
+      const again = await overLimit(env, [{ rule: 'tokenStep', key: step + '.' + sig }]);
+      if (again) return fail('rate_limited', LIMIT_MSG.tokenStep, 429, cors);
       const tgt = { host: t.h, base: t.b, restRoot: t.r, wp: t.w };
       const ctx = makeCtx({ budget: 46 });
       let r;
       if (step === 'exposure') r = t.w ? await exposure(ctx, tgt) : { checks: [] };
+      else if (step === 'surface') r = t.w ? await surface(ctx, tgt) : { checks: [] };
       else if (step === 'components') r = t.w ? await components(ctx, tgt, body.components) : { components: [] };
       else if (step === 'intel') r = await intel(ctx, { wordpressDetected: t.w, wordpress: body.wordpress, components: t.w ? body.components : [], includeCore: body.includeCore !== false });
       else r = await dnsChecks(ctx, tgt);
       return json({ ...r, step, requests: ctx.used }, 200, cors);
     } catch (e) {
       const known = e instanceof ScanError;
-      const status = !known ? 500 : ['invalid_url', 'blocked_target', 'consent', 'bad_token'].includes(e.code) ? 400 : e.code === 'config' ? 503 : 502;
+      const status = !known ? 500 : ['invalid_url', 'blocked_target', 'consent', 'bad_token'].includes(e.code) ? 400 : e.code === 'config' ? 503 : e.code === 'target_blocked' ? 422 : 502;
       if (!known) console.error('scan step failed', step, e && e.name);   // no URL, no message body
       return fail(known ? e.code : 'internal', known ? e.message : publicError(e), status, cors);
     }

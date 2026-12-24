@@ -14,21 +14,41 @@ uploads, nothing changed on the target. The only POST it sends to a target is on
 | Step (POST `/v1/scan/<step>`) | Work | Requests to the target |
 |---|---|---|
 | `start` `{url, consent:true}` | Validates the address, finds WordPress, its version, plugins, themes, front-end libraries, HTTPS, headers, cookies, CORS, information disclosure. Returns a signed token. | about 5 |
-| `exposure` `{token}` | 18 sensitive files (wp-config backups, `.env`, `.git`, `debug.log`, `error_log`, `phpinfo`, SQL dumps, archives, `server-status`, phpMyAdmin, `install.php`), directory listings, REST and `?author=` user enumeration, anonymous access to settings and plugin endpoints, login page, registration, XML-RPC, readme. | about 40 |
-| `components` `{token, components}` | Reads `readme.txt` / `style.css` of up to 16 detected plugins and themes for their exact version. | up to 16 |
+| `exposure` `{token}` | One baseline request for a random address, then 31 sensitive paths (wp-config backups and editor copies, `.env` variants, `.git`, `.svn`, `debug.log` in two places, `error_log`, `phpinfo`, SQL dumps, ZIP/TAR archives including `<domain>.zip`, `server-status`, phpMyAdmin, Adminer, `install.php`), directory listings. | about 32 |
+| `surface` `{token}` | Baseline, REST and `?author=` user enumeration, anonymous access to settings and plugin endpoints, login page (observations only), registration, XML-RPC, readme. | about 10 |
+| `components` `{token, components}` | Reads `readme.txt` / `style.css` of up to 16 detected plugins and themes for their version. | up to 16 |
 | `intel` `{token, wordpress, components, includeCore}` | WordPress.org status (latest, closed, last update) and known vulnerabilities, matched to the affected version range. Up to 20 components per call. | none |
 | `dns` `{token}` | A/AAAA, CAA, DNSSEC, www/non-www, and (separately) MX, SPF, DMARC, DKIM. | 1 or 2 |
 
-Every check returns `{id, category, title, status: pass|issue|not_verified|na|error, severity:
-critical|high|medium|low|info, confidence, suspected, url, method, evidence, description, why, remediation,
-fixedVersion, references}`. The page computes the score and the completeness.
+Every check returns `{id, category, title, status, severity, confidence, url, method, evidence, description,
+why, remediation, fixedVersion, references}` (see `src/findings.js`):
 
-Classification rules: a default login page is informational; outdated is not vulnerable; a plugin closed on
-WordPress.org is reported as such, not as vulnerable; a fingerprint is never called an installed plugin; an
-unknown version is "not verified", never vulnerable; a vulnerability counts only when the detected version is
-inside its affected range; missing headers are rated by context (HSTS medium, the rest low or informational).
-Exposed files are judged by content signature (a `wp-config` backup must start with `<?php` and define two
-database constants; a soft 404 page never counts). Their content is never returned or stored.
+- **status:** `pass` (verified), `issue` (evidence confirms a problem), `warning` (risky configuration,
+  missing hardening, maintenance, or an unconfirmed vulnerability match), `info` (neutral observation, never
+  scored), `not_verified` (blocked, challenged, rate-limited, version unknown), `na`, `error`.
+- **confidence:** `confirmed`, `high`, `possible`, `unknown`, `not_detected`. Component detection: `high` when
+  its files load from the site or it prints its own marker, `confirmed` when its `readme.txt`/`style.css` is
+  also read, `possible` for a REST namespace or files on another host. Component version: `possible` from a
+  single `?ver=`, `unknown` when `?ver=` values disagree, `high` from its own file or marker, `confirmed` when
+  two sources agree. Core version: generator tag `high`, plus the RSS feed `confirmed`, `?ver=` only `possible`.
+- **Refusals are never passes.** 429, a firewall or bot-challenge page, or a 401/403 that the random baseline
+  address also gets, all give `not_verified`. A 401/403 on a sensitive path while the baseline gets a normal
+  404 is a deliberate denial: `pass` ("access refused"). A challenge on the home page stops the scan
+  (`target_blocked`, HTTP 422).
+
+The page computes the scores (`assets/tools/wp-security-score.js`, tested by `test/score.test.mjs`): external
+posture, known-vulnerability exposure, scan coverage, and a separate DNS and email score.
+
+Classification rules: a default login page, XML-RPC availability, the REST index and a disclosed version are
+observations; MFA, password policy and login limits are never reported as missing (they can't be seen from
+outside); outdated or closed components are warnings, not vulnerabilities; an unknown version is "not
+verified"; a vulnerability is an `issue` only when a `high`/`confirmed` version is inside its affected range;
+with a `possible` version it is a `warning` ("possibly affected"), and no match is `not_verified`, never
+`pass`; "no known matching vulnerability" is never phrased as "secure"; missing headers are warnings rated
+by context (HSTS medium, CSP and framing low, Referrer-Policy and Permissions-Policy observations).
+Exposed files are judged by content signature or magic bytes (a `wp-config` backup must start with `<?php`, not be
+HTML, and define two database constants; a soft 404 page never counts). Bodies are read with small ranged requests
+(24 KB, or 4 bytes for archives) and never returned or stored.
 
 ## Vulnerability data
 

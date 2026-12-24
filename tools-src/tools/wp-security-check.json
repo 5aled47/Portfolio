@@ -24,5 +24,8 @@
     "header-analyzer",
     "security-headers",
     "wp-htaccess"
+  ],
+  "scripts": [
+    "/assets/tools/wp-security-score.js"
   ]
 }

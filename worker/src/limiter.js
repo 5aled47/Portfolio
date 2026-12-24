@@ -3,10 +3,12 @@
    one, so it gave no protection. A single Durable Object handles requests one at a time, so its fixed-window
    counters are exact. Counts live in memory only (no storage writes, nothing about visitors kept): if
    Cloudflare evicts the idle object the windows restart, which only ever errs towards allowing a scan.
-   Keys are "start:<ip hash>", "target:<host>" and "step:<ip hash>"; IPs are hashed before they get here. */
+   Keys are "start:<ip hash>", "target:<host>", "targetHour:<host>", "step:<ip hash>" and "tokenStep:<step>.<token signature>"; IPs are hashed before they get here. */
 export const LIMITS = {
   start: { limit: 4, period: 60 },     // new scans per visitor per minute
   target: { limit: 2, period: 60 },    // new scans of the same site per minute
+  targetHour: { limit: 10, period: 3600 }, // and per hour: the scanner can't be used to hammer one site
+  tokenStep: { limit: 2, period: 900 },    // each step at most twice per scan token (a retry), so a token can't be replayed as a proxy
   step: { limit: 30, period: 60 },     // follow-up steps per visitor per minute (a scan uses 4 or 5)
   daily: { limit: 3000, period: 86400 } // all new scans per day: stays far below the Free plan's 100,000 requests
 };

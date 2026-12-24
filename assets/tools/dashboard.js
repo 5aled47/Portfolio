@@ -20,6 +20,7 @@
       });
       sec.hidden = !k; shown += k;
     });
+    var feat = document.getElementById('featured'); if (feat) feat.hidden = !!w.length;   /* featured cards repeat section cards: hidden while searching */
     n.hidden = !!shown; x.hidden = !q.value;
     c.textContent = w.length ? (shown ? shown + (shown === 1 ? ' tool matches.' : ' tools match.') : 'No tool matches.') : initial;
     history.replaceState(null, '', location.pathname + (q.value.trim() ? '?q=' + encodeURIComponent(q.value.trim()) : '') + location.hash);

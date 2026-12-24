@@ -128,6 +128,18 @@ const card = t => `<li class="tk-card" data-q="${esc((t.title + ' ' + t.short + 
   <p>${esc(t.short)}</p>
 </li>`;
 
+/* tools shown in the "Featured" row at the top of the dashboard (they also stay in their own section) */
+const FEATURED = [
+  { id: 'wp-security-check', cta: 'Scan a WordPress site', line: 'Plugins, themes and core matched against known vulnerabilities, exposed backups and logs, login and XML-RPC exposure, headers and DNS, with a score, a coverage figure and a fix for each finding.' },
+  { id: 'ssl-checker', cta: 'Check a certificate', line: 'A live test of the certificate a site serves: trust on each platform, hostname, missing intermediates, expiry, TLS versions and client compatibility, with the likely cause and fix for each problem.' }
+];
+const featCard = (t, f) => `<li class="tk-fcard">
+  <p class="tk-fcard__e">${esc(t.section.name)}</p>
+  <h3><a href="${t.url}">${esc(t.title)}</a></h3>
+  <p>${esc(f.line)}</p>
+  <span class="tk-fcard__go" aria-hidden="true">${esc(f.cta)} →</span>
+</li>`;
+
 const PERSON = { '@type': 'Person', '@id': `${SITE}/#person`, name: 'Khaled Barbar', url: `${SITE}/` };
 const crumbsLd = list => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c[0], item: SITE + c[1] })) });
 const crumbs = list => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${list.map((c, i) => i === list.length - 1 ? `<li><span aria-current="page">${esc(c[0])}</span></li>` : `<li><a href="${c[1]}">${esc(c[0])}</a></li>`).join('')}</ol></nav>`;
@@ -168,6 +180,12 @@ ${topbar(true)}
     <p class="search__hint" id="tk-count" role="status" aria-live="polite">${tools.length} tools in ${live.length} sections.</p>
     <p class="search__hint" id="tk-hint">The list filters as you type. Press Enter to open the best match.</p>
   </form>
+  <section class="tk-feat" id="featured" aria-labelledby="h-feat">
+    <div class="tk-sec__h"><h2 id="h-feat">Featured</h2><p>Live checks that go further than a lookup.</p></div>
+    <ul class="tk-fgrid">
+${FEATURED.map(f => { const t = tools.find(x => x.id === f.id); if (!t) { errors.push(`featured tool ${f.id} does not exist`); return ''; } return featCard(t, f); }).join('\n')}
+    </ul>
+  </section>
 ${live.map(s => `  <section class="tk-sec" id="${s.id}" aria-labelledby="h-${s.id}">
     <div class="tk-sec__h"><h2 id="h-${s.id}"><a href="/tools/${s.id}/">${esc(s.name)}</a></h2><p>${esc(s.short)}</p></div>
     <ul class="tk-grid">

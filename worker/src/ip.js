@@ -67,7 +67,7 @@ async function cached(ctx, key, ttl, load) {
 }
 async function getText(ctx, url, max = 400000) {
   ctx.spend(1);
-  const r = await ctx.fetchImpl(url, { headers: { 'user-agent': UA, accept: 'application/json, text/plain' }, redirect: 'follow', signal: AbortSignal.timeout(7000) });
+  const r = await ctx.fetchImpl(url, { headers: { 'user-agent': UA, accept: 'application/rdap+json, application/json, text/plain' }, redirect: 'follow', signal: AbortSignal.timeout(6000) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const t = await r.text();
   if (t.length > max) throw new Error('too large');
@@ -179,6 +179,7 @@ function vcardName(ent) {
   if (!Array.isArray(v)) return null;
   const fn = v.find(x => x[0] === 'fn'); return fn ? String(fn[3]).trim() : null;
 }
+const RDAP = ['https://rdap.arin.net/registry/ip/', 'https://rdap.db.ripe.net/ip/', 'https://rdap.apnic.net/ip/', 'https://rdap.org/ip/', 'https://rdap.lacnic.net/rdap/ip/'];
 function vcardKind(ent) {
   const v = ent && ent.vcardArray && ent.vcardArray[1];
   const k = Array.isArray(v) && v.find(x => x[0] === 'kind'); return k ? String(k[3]).toLowerCase() : '';
@@ -189,9 +190,14 @@ function vcardEmail(ent) {
   const e = v.find(x => x[0] === 'email'); return e ? String(e[3]).trim().toLowerCase() : null;
 }
 export async function owner(ctx, p) {
-  let j;   /* ARIN's RDAP redirects to the right registry; rdap.org (the public bootstrap service) is the fallback */
-  try { j = await getJSON(ctx, 'https://rdap.arin.net/registry/ip/' + encodeURIComponent(p.ip), 300000); }
-  catch { j = await getJSON(ctx, 'https://rdap.org/ip/' + encodeURIComponent(p.ip), 300000); }
+  /* Every regional registry redirects to the one that holds the address. Requests from shared cloud addresses
+     are sometimes throttled, so each registry is tried in turn (and rdap.org, the public bootstrap service). */
+  let j, last;
+  for (const base of RDAP) {
+    try { j = await getJSON(ctx, base + encodeURIComponent(p.ip), 300000); if (j && (j.startAddress || j.handle)) break; j = null; }
+    catch (e) { if (e instanceof ScanError) throw e; last = e; }
+  }
+  if (!j) throw last || new Error('no RDAP answer');
   const ents = []; (function walk(list) { (list || []).forEach(e => { ents.push(e); walk(e.entities); }); })(j.entities);
   /* the organisation that holds the range; individual contacts (people's names, maintainer handles) are never shown */
   const regs = ents.filter(e => (e.roles || []).includes('registrant'));
@@ -205,7 +211,9 @@ export async function owner(ctx, p) {
 }
 
 export async function geoOther(ctx, p) {
-  const j = await getJSON(ctx, 'https://stat.ripe.net/data/maxmind-geo-lite/data.json?sourceapp=khaledbarbar-toolkit&resource=' + encodeURIComponent(p.ip), 100000);
+  const url = 'https://stat.ripe.net/data/maxmind-geo-lite/data.json?sourceapp=khaledbarbar-toolkit&resource=' + encodeURIComponent(p.ip);
+  let j;
+  try { j = await getJSON(ctx, url, 100000); } catch (e) { if (e instanceof ScanError) throw e; j = await getJSON(ctx, url, 100000); }   /* one retry */
   const loc = (((j.data || {}).located_resources || [])[0] || {}).locations || [];
   const best = loc.sort((a, b) => (b.covered_percentage || 0) - (a.covered_percentage || 0))[0];
   if (!best) return null;

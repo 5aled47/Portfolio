@@ -29,7 +29,7 @@ function net(opts = {}) {
     if (url.includes('torbulkexitlist')) return T('171.25.193.25\n185.220.101.1\n');
     if (url.includes('rdap.arin.net')) return opts.rdapDown ? T('x', 500) : J({ name: 'NET-TEST', handle: 'NET-1', startAddress: '203.0.0.0', endAddress: '203.0.0.255', country: 'CA', port43: 'whois.arin.net',
       entities: [{ roles: ['registrant'], vcardArray: ['vcard', [['fn', {}, 'text', 'Example Networks Inc.']]], entities: [{ roles: ['abuse'], vcardArray: ['vcard', [['email', {}, 'text', 'Abuse@Example.net']]] }] }] });
-    if (url.includes('rdap.org')) return T('x', 500);
+    if (url.includes('rdap.org') || url.includes('rdap.db.ripe.net') || url.includes('rdap.apnic.net') || url.includes('rdap.lacnic.net')) return opts.rdapRipeOk && url.includes('ripe') ? J({ name: 'RIPE-NET', startAddress: '203.0.0.0', endAddress: '203.0.0.255', entities: [] }) : T('x', 500);
     if (url.includes('stat.ripe.net')) return J({ data: { located_resources: [{ locations: [{ country: 'CA', city: 'Montreal', latitude: 45.5, longitude: -73.6, covered_percentage: 100 }] }] } });
     throw new Error('unexpected request ' + url);
   };
@@ -94,6 +94,12 @@ test('a failing source is reported, not fatal; RDAP falls back', async () => {
   const r = await diagnose(ctxOf(net({ rdapDown: true, gcpDown: true })), { ip: '34.120.0.5' });
   assert.ok(r.errors.includes('registration (RDAP)'));
   assert.notEqual(r.classification, null);
+});
+
+test('RDAP falls through to the next registry when one fails', async () => {
+  const f = net({ rdapDown: true, rdapRipeOk: true });
+  const r = await diagnose(ctxOf(f), { ip: '203.0.0.10' });
+  assert.equal(r.owner.name, 'RIPE-NET'); assert.ok(!r.errors.includes('registration (RDAP)'));
 });
 
 test('own address: Cloudflare location, connection details', async () => {

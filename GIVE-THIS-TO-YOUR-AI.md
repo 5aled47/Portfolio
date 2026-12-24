@@ -450,10 +450,21 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   (passwords, pasted headers, tokens, certificates) never go in the URL. Nothing is stored: there is no database.
 - **Static limits.** Everything runs in the visitor's browser. The only outside services are public ones that
   allow browser requests: Cloudflare and Google DNS-over-HTTPS, IANA/registry RDAP and crt.sh.
-  Browsers can't follow another site's redirects, read its certificate, fetch its headers or
+  (The WordPress Security Check is the exception, below.) Browsers can't follow another site's redirects, read its certificate, fetch its headers or
   open IMAP/SMTP connections, so the redirect checker, live SSL checker, header scanner, blocklist and SMTP tests
   and an IMAP sync need a server-side function and were deliberately not built. Where a tool can only do part of a
   job (header analyzer works on pasted headers; IMAP tool builds an imapsync command), it says so.
+- **Exception: the WordPress Security Check** (`/tools/wp-security-check/`) is the one tool with a server side,
+  a Cloudflare Worker in `worker/` (see `worker/README.md`), at
+  `https://wp-security-check.khaled-barbar-8f7.workers.dev`. Sevalla does not deploy it: after editing `worker/`,
+  run its tests (`node --test worker/test/scanner.test.mjs`) and deploy with Wrangler from `worker/`. The page
+  (`assets/tools/wp-security-check.js`) only calls the Worker and renders the report. Rules that must hold:
+  passive checks only (no logins, password guessing, exploits, POST except the one XML-RPC `system.listMethods`,
+  no `wp-cron`); every fetch goes through `safeFetch` (SSRF checks on every redirect hop); exposed files are
+  judged by content signature, and their content is never returned or stored; an unknown version is never
+  reported as vulnerable; a fingerprint is never called an installed plugin; never say a site is secure.
+  Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. WPScan's free API is
+  non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
 - **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and
   places it on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain). The owner
   chose no third-party IP lookup: don't add one (so no ISP or VPN detection). It only works on the live domain.

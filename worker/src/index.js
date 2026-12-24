@@ -1,0 +1,125 @@
+/* WordPress Security Check: Cloudflare Worker API for https://khaledbarbar.me/tools/wp-security-check/
+   A scan is five calls, so each stays inside the Free plan's 50-subrequest and CPU limits:
+     POST /v1/scan/start       {url, consent:true}      -> detection, headers, HTTPS; returns a signed token
+     POST /v1/scan/exposure    {token}                  -> well-known files, REST users, login, XML-RPC
+     POST /v1/scan/components  {token, components}      -> plugin/theme version fingerprints
+     POST /v1/scan/intel       {token, wordpress, components} -> vulnerabilities and maintenance (no target requests)
+     POST /v1/scan/dns         {token}                  -> DNS, email domain, www redirect
+   The token is an HMAC-signed record of the validated target, so later steps can only touch the site that
+   passed validation in /start, and only for 15 minutes. (It is not tied to the visitor's IP address: browsers
+   switch between IPv4 and IPv6 and mobile networks mid-scan.) Nothing is stored and URLs are not logged. */
+import { parseTarget, makeCtx, ScanError, setTestHosts } from './net.js';
+import { overLimit } from './limiter.js';
+import { discover } from './discover.js';
+import { exposure } from './exposure.js';
+import { components } from './components.js';
+import { intel } from './intel.js';
+import { dnsChecks } from './dns.js';
+import { publicError } from './findings.js';
+
+const TOKEN_TTL = 15 * 60;
+const MAX_BODY = 32 * 1024;
+export const VERSION = '1.0.0';
+export { Limiter } from './limiter.js';
+const LIMIT_MSG = {
+  start: 'Too many scans from your connection. Wait a minute and try again.',
+  target: 'This site was scanned moments ago. Wait a minute before scanning it again.',
+  step: 'Too many requests. Wait a minute and try again.',
+  daily: 'The scanner has reached its daily limit. Please try again tomorrow.'
+};
+
+function corsHeaders(req, env) {
+  const origin = req.headers.get('origin') || '';
+  const allowed = String(env.ALLOWED_ORIGINS || 'https://khaledbarbar.me').split(',').map(s => s.trim()).filter(Boolean);
+  const h = { 'vary': 'Origin', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'", 'referrer-policy': 'no-referrer' };
+  if (allowed.includes(origin)) Object.assign(h, { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '600' });
+  return h;
+}
+const json = (data, status, headers) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...headers } });
+const fail = (code, message, status, headers) => json({ error: { code, message } }, status, headers);
+
+/* ---------- signed tokens ---------- */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const fromB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function hmacKey(env) {
+  if (!env.SCAN_TOKEN_KEY || env.SCAN_TOKEN_KEY.length < 32) throw new ScanError('config', 'The scanner is not configured yet.');
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(env.SCAN_TOKEN_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+export async function signToken(env, payload) {
+  const body = new TextEncoder().encode(JSON.stringify(payload));
+  const sig = await crypto.subtle.sign('HMAC', await hmacKey(env), body);
+  return b64u(body) + '.' + b64u(sig);
+}
+export async function readToken(env, token) {
+  if (typeof token !== 'string' || token.length > 2048 || !token.includes('.')) throw new ScanError('bad_token', 'This scan has expired. Start a new scan.');
+  const [p, s] = token.split('.');
+  let body, sig;
+  try { body = fromB64u(p); sig = fromB64u(s); } catch { throw new ScanError('bad_token', 'This scan has expired. Start a new scan.'); }
+  const ok = await crypto.subtle.verify('HMAC', await hmacKey(env), sig, body);
+  if (!ok) throw new ScanError('bad_token', 'This scan has expired. Start a new scan.');
+  const t = JSON.parse(new TextDecoder().decode(body));
+  if (!t.e || t.e < Date.now() / 1000) throw new ScanError('bad_token', 'This scan has expired. Start a new scan.');
+  return t;
+}
+
+/* ---------- rate limiting (Durable Object in limiter.js; absent in most local tests) ---------- */
+/* visitor IPs are hashed with the secret key before they are used as counter names */
+async function ipKey(env, ip) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.SCAN_TOKEN_KEY + '|' + ip));
+  return [...new Uint8Array(d).slice(0, 8)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+export default {
+  async fetch(req, env, execCtx) {
+    setTestHosts(env.TEST_HOSTS);
+    const cors = corsHeaders(req, env);
+    const url = new URL(req.url);
+    if (req.method === 'OPTIONS') return new Response(null, { status: cors['access-control-allow-origin'] ? 204 : 403, headers: cors });
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/v1/health')) {
+      return json({ service: 'WordPress Security Check API', version: VERSION, ready: !!(env.SCAN_TOKEN_KEY && env.SCAN_TOKEN_KEY.length >= 32), docs: 'https://khaledbarbar.me/tools/wp-security-check/' }, 200, cors);
+    }
+    if (req.method !== 'POST' || !url.pathname.startsWith('/v1/scan/')) return fail('not_found', 'Not found.', 404, cors);
+    if (!cors['access-control-allow-origin']) return fail('forbidden_origin', 'This API only answers the scanner on khaledbarbar.me.', 403, cors);
+    if (!env.SCAN_TOKEN_KEY || env.SCAN_TOKEN_KEY.length < 32) return fail('config', 'The scanner is not configured yet.', 503, cors);
+    const ip = req.headers.get('cf-connecting-ip') || 'local';
+    const step = url.pathname.slice('/v1/scan/'.length);
+
+    let body;
+    try {
+      const len = Number(req.headers.get('content-length') || 0);
+      if (len > MAX_BODY) return fail('too_large', 'Request too large.', 413, cors);
+      const text = await req.text();
+      if (text.length > MAX_BODY) return fail('too_large', 'Request too large.', 413, cors);
+      body = JSON.parse(text || '{}');
+    } catch { return fail('bad_request', 'The request was not valid JSON.', 400, cors); }
+
+    try {
+      if (step === 'start') {
+        if (body.consent !== true) return fail('consent', 'Confirm that you own the site or have permission to test it.', 400, cors);
+        const target = parseTarget(body.url);
+        const refused = await overLimit(env, [{ rule: 'start', key: await ipKey(env, ip) }, { rule: 'target', key: target.hostname }, { rule: 'daily', key: 'all' }]);
+        if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, { ...cors, 'retry-after': refused === 'daily' ? '3600' : '60' });
+        const ctx = makeCtx({ budget: 44 });
+        const r = await discover(ctx, target);
+        const token = await signToken(env, { h: r.target.host, b: r.target.base, r: r.target.restRoot, w: !!r.wordpress.detected, e: Math.floor(Date.now() / 1000) + TOKEN_TTL });
+        return json({ ...r, token, step, requests: ctx.used }, 200, cors);
+      }
+      if (!['exposure', 'components', 'intel', 'dns'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
+      if (await overLimit(env, [{ rule: 'step', key: await ipKey(env, ip) }])) return fail('rate_limited', LIMIT_MSG.step, 429, { ...cors, 'retry-after': '60' });
+      const t = await readToken(env, body.token);
+      const tgt = { host: t.h, base: t.b, restRoot: t.r, wp: t.w };
+      const ctx = makeCtx({ budget: 46 });
+      let r;
+      if (step === 'exposure') r = t.w ? await exposure(ctx, tgt) : { checks: [] };
+      else if (step === 'components') r = t.w ? await components(ctx, tgt, body.components) : { components: [] };
+      else if (step === 'intel') r = await intel(ctx, { wordpressDetected: t.w, wordpress: body.wordpress, components: t.w ? body.components : [], includeCore: body.includeCore !== false });
+      else r = await dnsChecks(ctx, tgt);
+      return json({ ...r, step, requests: ctx.used }, 200, cors);
+    } catch (e) {
+      const known = e instanceof ScanError;
+      const status = !known ? 500 : ['invalid_url', 'blocked_target', 'consent', 'bad_token'].includes(e.code) ? 400 : e.code === 'config' ? 503 : 502;
+      if (!known) console.error('scan step failed', step, e && e.name);   // no URL, no message body
+      return fail(known ? e.code : 'internal', known ? e.message : publicError(e), status, cors);
+    }
+  }
+};

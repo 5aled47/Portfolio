@@ -1,0 +1,29 @@
+# Cloudflare Worker for the WordPress Security Check (https://khaledbarbar.me/tools/wp-security-check/).
+# Deploy from this folder:  npx wrangler@4 deploy
+# Secret (never commit it):  openssl rand -hex 32 | npx wrangler@4 secret put SCAN_TOKEN_KEY
+name = "wp-security-check"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# Requests to hostnames on this Cloudflare account go out over the public internet like any other site.
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
+preview_urls = false
+
+[vars]
+# Browsers on other origins get no CORS headers. This is not authentication (anyone can call the API
+# directly); the rate limits and the signed scan tokens are what limit abuse.
+ALLOWED_ORIGINS = "https://khaledbarbar.me"
+
+# Rate limiting: one Durable Object (src/limiter.js) counts scans per visitor, per site and per day.
+# (The Workers Rate Limiting binding was tried first: on this account it never refused a request.)
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limiter"]
+
+# No request logging: scanned URLs are not stored anywhere.
+[observability]
+enabled = false

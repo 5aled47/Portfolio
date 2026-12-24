@@ -48,9 +48,10 @@
   {
     "id": "wordpress",
     "name": "WordPress",
-    "short": "Generate wp-config.php and .htaccess files and build WP-CLI commands.",
-    "lead": "Generate a wp-config.php with fresh security keys, build the .htaccess rules WordPress needs, and put together WP-CLI commands for the jobs that come up most in support.",
+    "short": "Scan a WordPress site for known vulnerabilities and exposures, and build wp-config.php, .htaccess and WP-CLI commands.",
+    "lead": "Check a WordPress site from the outside for vulnerable plugins, exposed files and weak settings, generate a wp-config.php with fresh security keys, build the .htaccess rules WordPress needs, and put together WP-CLI commands for the jobs that come up most in support.",
     "tools": [
+      "wp-security-check",
       "wp-config-generator",
       "wp-htaccess",
       "wp-cli-builder"

@@ -108,3 +108,23 @@ internal files hidden by `_redirects`, `/.well-known/security.txt`. Still to do 
    push protection are already on). Settings → Branches: protect `main` against force-pushes and deletion.
 4. **Renew `/.well-known/security.txt`** before its `Expires` date (2027-12-31).
 5. **HSTS preload** is deliberately not requested. Only add `preload` once every subdomain serves HTTPS.
+
+## WordPress Security Check (Cloudflare Worker)
+
+The scanner at `/tools/wp-security-check/` calls a Cloudflare Worker that Sevalla does not deploy. Code,
+tests and full notes: `worker/README.md`.
+
+- **Live:** `https://wp-security-check.khaled-barbar-8f7.workers.dev` (Cloudflare account
+  "Khaled.barbar@hotmail.fr's Account", Workers Free plan). `GET /v1/health` must show `"ready": true`.
+- **Secret:** `SCAN_TOKEN_KEY` (random, set with `wrangler secret put`; never commit it). To rotate it:
+  `openssl rand -hex 32 | npx wrangler@4 secret put SCAN_TOKEN_KEY` from `worker/`. Scans in progress then
+  have to be restarted; nothing else changes.
+- **Deploy after editing `worker/`:** run `node --test worker/test/scanner.test.mjs`, then
+  `npx wrangler@4 deploy` from `worker/` with a Cloudflare API token that has **Workers Scripts: Edit**.
+- **Unused secret:** the Worker still holds `WPSCAN_API_TOKEN` from the first set-up. WPScan's free API is
+  non-commercial and is not used; delete it in Cloudflare (Workers & Pages → wp-security-check → Settings →
+  Variables and Secrets) and, if you no longer need it, revoke the token at wpscan.com.
+- **Optional:** a custom domain such as `scan.khaledbarbar.me` (Worker → Settings → Domains & Routes). If you add
+  one, update `API` in `assets/tools/wp-security-check.js` and `connect-src` stays as is (`https:` is allowed).
+- **Usage to watch:** Workers & Pages → wp-security-check → Metrics. The Worker stops new scans at 3,000 a day.
+  If WPVulnerability ever asks for it, its sponsorship threshold is 5,000 calls a day.

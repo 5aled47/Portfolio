@@ -1,0 +1,29 @@
+{
+  "title": "WordPress Security Check",
+  "short": "Scan a WordPress site from the outside: plugins, themes, known vulnerabilities, exposed files, login and headers.",
+  "lead": "An external, read-only security check of a WordPress site you own or may test: WordPress and plugin versions matched against known vulnerabilities, exposed backups and logs, public user lists, login and XML-RPC exposure, HTTPS, security headers and DNS.",
+  "runs": "api",
+  "runsLabel": "Uses a Cloudflare Worker",
+  "keywords": [
+    "wordpress security",
+    "wordpress scanner",
+    "wp scan",
+    "vulnerability",
+    "plugin vulnerability",
+    "cve",
+    "wp-config",
+    "xmlrpc",
+    "user enumeration",
+    "wp-login",
+    "debug.log",
+    "security headers",
+    "outdated plugins",
+    "wordfence",
+    "wpscan"
+  ],
+  "related": [
+    "header-analyzer",
+    "security-headers",
+    "wp-htaccess"
+  ]
+}

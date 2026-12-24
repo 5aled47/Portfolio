@@ -1,0 +1,30 @@
+/* SSL / TLS Checker */
+.ssl-note{margin-top:12px;max-width:72ch;}
+.ssl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;}
+.ssl-fact{border:1px solid var(--line);border-radius:14px;background:#0f1117;padding:12px 14px;min-width:0;}
+.ssl-fact p{margin:0;max-width:none;}
+.ssl-fact__l{font-size:12.5px;color:var(--muted);}
+.ssl-fact__v{margin-top:4px !important;font-family:var(--display);font-size:20px;line-height:1.15;color:var(--ink);overflow-wrap:anywhere;}
+.ssl-fact__v b{font-weight:800;}
+.ssl-fact__n{margin-top:4px !important;font-size:12.5px;color:#c3c7d0;overflow-wrap:anywhere;}
+.ssl-grade{font-size:30px;}
+.ssl-grade--ok{color:#7ef0bc;}
+.ssl-grade--warn{color:#ffcf96;}
+.ssl-grade--fail{color:#ff8a98;}
+.ssl-chain{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:0;}
+.ssl-chain__c{position:relative;border:1px solid var(--line);border-left:4px solid #7ef0bc;border-radius:12px;background:#0f1117;padding:10px 14px;}
+.ssl-chain__c + .ssl-chain__c{margin-top:18px !important;}
+.ssl-chain__c + .ssl-chain__c::before{content:"";position:absolute;left:22px;top:-19px;height:18px;border-left:2px dotted #5a6070;}
+.ssl-chain__c.is-bad{border-left-color:#ff5a6e;}
+.ssl-chain__c.is-missing{border-style:dashed;border-left:4px dashed #ff8a5c;background:transparent;}
+.ssl-chain__c.is-store{border-left-color:#5b84ff;}
+.ssl-chain__c p{margin:0;max-width:none;}
+.ssl-chain__r{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+.ssl-chain__n{font-weight:700;color:var(--ink);margin-top:2px !important;overflow-wrap:anywhere;}
+.ssl-chain__m{font-size:13px;color:#c3c7d0;margin-top:2px !important;}
+.ssl-chain__m b{color:#ff8a98;}
+.ssl-names{display:flex;flex-wrap:wrap;gap:6px;}
+.ssl-names code{overflow-wrap:anywhere;}
+.ssl-credit{margin-top:18px;font-size:13px;color:var(--muted);}
+@media (max-width:820px){.ssl-facts{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media print{.ssl-fact,.ssl-chain__c{background:#fff !important;color:#000 !important;}.ssl-fact__v,.ssl-chain__n{color:#000 !important;}}

@@ -1,0 +1,8 @@
+{
+  "title": "SSL / TLS Checker",
+  "short": "Live check of a site's certificate: trust, hostname, chain, expiry, TLS versions and browser compatibility.",
+  "lead": "Connect to a website the way a browser does and check the certificate it serves right now: whether it is trusted, covers the hostname and sends a complete chain, when it expires, which TLS versions it offers and which clients can connect.",
+  "runs": "api",
+  "keywords": ["ssl", "tls", "ssl checker", "ssl test", "certificate", "certificate chain", "intermediate certificate", "missing intermediate", "hostname mismatch", "expired certificate", "self-signed", "https", "tls 1.3", "hsts", "cipher", "ssl grade"],
+  "related": ["ssl-errors", "certificate-decoder", "header-analyzer"]
+}

@@ -356,7 +356,7 @@ export async function discover(ctx, target) {
   /* HTTPS */
   if (https) checks.push(pass('https', 'https', 'Served over HTTPS with a trusted certificate', { url: final.toString(), description: 'The scanner\u2019s HTTPS connection accepted the certificate, so it is trusted and within its validity dates today.' }));
   else checks.push(issue('https', 'https', tlsError ? 'HTTPS does not work' : 'Site is not served over HTTPS', 'high', { url: final.toString(), evidence: tlsError ? [tlsError.message] : ['Final address uses http://'], description: 'Visitors reach the site over plain HTTP.', why: 'Passwords, cookies and form data travel unencrypted and can be read or changed on the network.', remediation: 'Install a certificate (most hosts offer free Let\u2019s Encrypt certificates), then redirect HTTP to HTTPS and update the WordPress Address and Site Address.', references: [REF.hardening] }));
-  checks.push(notVerified('tls-details', 'https', 'Certificate expiry date and TLS versions', { description: 'This scan can tell that the certificate is trusted, but cannot read its expiry date or test which TLS versions the server accepts.', remediation: 'Use the Hosting Toolkit\u2019s Certificate Search, or SSL Labs, for the full certificate and protocol report.' }));
+  checks.push(notVerified('tls-details', 'https', 'Certificate expiry date and TLS versions', { description: 'This scan can tell that the certificate is trusted, but cannot read its expiry date or test which TLS versions the server accepts.', remediation: 'Use the Hosting Toolkit\u2019s SSL / TLS Checker for the full certificate and protocol report.' }));
   if (https) {
     try {
       const plain = await safeFetch(ctx, `http://${final.host}${final.pathname}`, { follow: 0, maxBytes: 1024 });

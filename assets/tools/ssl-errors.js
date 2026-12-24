@@ -3,7 +3,7 @@
   var OPENSSL_TXT = 'openssl s_client -connect example.com:443 -servername example.com -showcerts </dev/null';
   var OPENSSL = '<pre>' + KT.esc(OPENSSL_TXT) + '</pre>';
   var OPENSSL_CODE = KT.code(OPENSSL_TXT, { label: 'openssl command' });
-  var SEARCH = 'See every certificate issued for the domain with the <a href="/tools/certificate-search/">certificate search</a>.';
+  var SEARCH = 'Check the certificate the server sends right now with the <a href="/tools/ssl-checker/">SSL / TLS checker</a>.';
   var DECODE = 'Paste the installed certificate into the <a href="/tools/certificate-decoder/">certificate decoder</a> to read its names, dates and issuer.';
   var DOCS_LE = { t: 'Let\u2019s Encrypt: Chains of trust', u: 'https://letsencrypt.org/certificates/' };
   var DOCS_CF5 = { t: 'Cloudflare: 5xx errors (520 to 527)', u: 'https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/' };

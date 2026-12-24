@@ -39,7 +39,7 @@
     }
   ],
   "related": [
-    "certificate-search",
+    "ssl-checker",
     "certificate-decoder",
     "header-analyzer"
   ],

@@ -36,10 +36,10 @@
   {
     "id": "security",
     "name": "SSL & Security",
-    "short": "Search certificate logs, decode certificates and CSRs, and build or audit security headers.",
-    "lead": "Find every certificate issued for a domain, decode a certificate or CSR before you install it, and build or audit the HTTP security headers a site sends.",
+    "short": "Check a site's SSL certificate live, decode certificates and CSRs, and build or audit security headers.",
+    "lead": "Check the certificate and TLS setup a site serves right now, decode a certificate or CSR before you install it, and build or audit the HTTP security headers a site sends.",
     "tools": [
-      "certificate-search",
+      "ssl-checker",
       "certificate-decoder",
       "security-headers",
       "header-analyzer"

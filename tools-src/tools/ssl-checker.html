@@ -1,0 +1,15 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-host">Website</label>
+      <input id="f-host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="f-host-hint">
+      <span class="hint" id="f-host-hint">A host name, optionally with a port (example.com:8443). A URL works too.</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Check SSL</button>
+    <p class="err" role="alert"></p>
+  </div>
+  <p class="hint ssl-note">The test is run live by <a href="https://ssltest.com/" target="_blank" rel="noopener">SSLtest<span class="sr-only"> (opens in a new tab)</span></a>, a free scanner in the EU that receives the host name and your IP address. A new scan takes about a minute; results are reused for 24 hours.</p>
+</form>
+<div class="out" id="out" aria-live="polite"></div>

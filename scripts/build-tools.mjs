@@ -138,7 +138,7 @@ const live = sections.filter(s => s.items.length);
 
 /* dashboard */
 {
-  const desc = `Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, certificate search, cron generator, WordPress helpers and step-by-step guides. ${tools.length} free tools.`;
+  const desc = `Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, a live SSL / TLS checker, cron generator, WordPress helpers and step-by-step guides. ${tools.length} free tools.`;
   const html = `${head({ title: 'Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar', desc, url: '/tools/', mascot: true, ld: [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE}/tools/#page`, url: `${SITE}/tools/`, name: 'Hosting Toolkit', description: desc, inLanguage: 'en',
     author: PERSON, isPartOf: { '@id': `${SITE}/#website` },
@@ -258,6 +258,30 @@ ${t.scripts.map(src => `<script src="${src}" defer></script>`).join('\n')}
 </html>
 `;
   write(path.join(ROOT, t.url, 'index.html'), html);
+}
+
+/* moved tools: a small page at the old address sends visitors on (static hosting has no server redirects).
+   Not in the sitemap; noindex, with a canonical pointing at the new page. */
+const MOVED = { 'certificate-search': 'ssl-checker' };
+for (const [from, to] of Object.entries(MOVED)) {
+  const t = tools.find(x => x.id === to);
+  if (!t) { errors.push(`moved: ${from} -> ${to}, but ${to} does not exist`); continue; }
+  write(path.join(ROOT, 'tools', from, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=${t.url}">
+<title>${esc(t.title)} · Khaled Barbar</title>
+<link rel="canonical" href="${SITE}${t.url}">
+</head>
+<body>
+<p>This tool has moved to the <a href="${t.url}">${esc(t.title)}</a>.</p>
+</body>
+</html>
+`);
 }
 
 /* ---------------- sitemap and llms.txt ---------------- */

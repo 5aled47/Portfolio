@@ -22,7 +22,7 @@
   ],
   "privacy": "Decoded entirely in your browser by this page's own script: the certificate or CSR is not uploaded anywhere and is never put in the share link.",
   "related": [
-    "certificate-search",
+    "ssl-checker",
     "header-analyzer",
     "ssl-errors"
   ],

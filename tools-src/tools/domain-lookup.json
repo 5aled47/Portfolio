@@ -41,6 +41,6 @@
   "related": [
     "dns-lookup",
     "ttl-planner",
-    "certificate-search"
+    "ssl-checker"
   ]
 }

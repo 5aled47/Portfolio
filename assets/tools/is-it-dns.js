@@ -172,7 +172,7 @@ KTGuide.start({
       explain: '<p>The browser reached the server and started the TLS handshake before warning you. A name mismatch can still have a DNS angle, though: if the name points to a different server than expected, that server presents its own certificate.</p>',
       actions: [
         'Follow the <a href="/tools/guides/ssl-errors/">HTTPS and certificate errors guide</a> with the exact error code from the browser.',
-        'See which certificates exist for the domain with the <a href="/tools/certificate-search/">certificate search</a>.'
+        'Check the certificate the site serves with the <a href="/tools/ssl-checker/">SSL / TLS checker</a>.'
       ],
       docs: [{ t: 'MDN: Transport Layer Security', u: 'https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security' }]
     },

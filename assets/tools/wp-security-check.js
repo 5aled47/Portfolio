@@ -146,31 +146,67 @@
       + '</div></details>';
   }
 
-  function scoreBox(label, d, note) {
-    var v = d.score == null ? '<b class="wps-na">\u2013</b>' : '<b>' + d.score + '</b><span>/100</span>';
-    var why = d.score == null ? ({ insufficient: 'Not enough checks could be completed', not_wordpress: 'WordPress not detected', not_applicable: 'Nothing to assess' }[d.reason] || '') : note || (d.limitedBy === 'coverage' ? 'Limited by scan coverage' : '');
-    return '<div class="wps-dimbox"><p class="wps-dimbox__l">' + esc(label) + '</p><p class="wps-dimbox__v" aria-label="' + esc(label + ': ' + (d.score == null ? 'no score. ' + why : d.score + ' out of 100')) + '">' + v + '</p>' + (why ? '<p class="wps-dimbox__n">' + esc(why) + '</p>' : '') + '</div>';
+  /* ---------- Security Snapshot: the overview at the top of the report (data: WPSScore.snapshot) ---------- */
+  var VSTATE = {
+    current: ['ok', 'Up to date'], update: ['warn', 'Update available'], unidentified: ['muted', 'Version not identified'],
+    unconfirmed: ['muted', 'Version not confirmed'], latest_unavailable: ['muted', 'Latest version unavailable'], not_wordpress: ['muted', 'WordPress not detected']
+  };
+  function snapScore(d) {
+    if (d.score == null) return '<span class="wps-sn__na">\u2013</span>';
+    return '<b>' + d.score + '</b><span>/100</span>';
+  }
+  function compCell(label, c, tip) {
+    var v = c == null ? '<b class="wps-sn__na">\u2013</b>' : '<b>' + c.detected + '</b>';
+    var sub = c == null ? 'Not applicable' : 'Publicly detected' + (c.possible ? ' \u00b7 ' + c.possible + ' more possible' : '');
+    return '<div class="wps-sn__cell"><p class="wps-sn__l">' + esc(label) + '</p><p class="wps-sn__v">' + v + '</p><p class="wps-sn__n">' + esc(sub) + '</p>'
+      + '<p class="sr-only">' + esc(tip) + '</p></div>';
+  }
+  function snapshotHtml(res) {
+    var n = W.snapshot(res), A = n.assessment, V = n.version, st = VSTATE[V.state];
+    var sc = n.score;
+    var scoreNote = sc.score == null ? ({ insufficient: 'Not enough checks could be completed for a score.', not_applicable: 'Nothing to assess.' }[sc.reason] || '')
+      : sc.limitedBy === 'coverage' ? 'Limited by scan coverage.' : '';
+    var sev = ['critical', 'high', 'medium', 'low'].map(function (k) {
+      var c = n.severity[k], inner = '<b>' + c + '</b><span>' + SEV_LABEL[k] + '</span>';
+      var label = c + ' ' + SEV_LABEL[k].toLowerCase() + ' finding' + (c === 1 ? '' : 's');
+      return '<li class="wps-sn__sev wps-sn__sev--' + k + (c ? '' : ' is-zero') + '">' + (c ? '<a href="#wps-g-' + k + '" data-wps-jump="wps-g-' + k + '" aria-label="' + esc(label + ', go to them') + '">' + inner + '</a>' : '<span aria-label="' + esc(label) + '">' + inner + '</span>') + '</li>';
+    }).join('');
+    var ver;
+    if (V.state === 'not_wordpress') ver = '<p class="wps-sn__vline">Not a WordPress site</p>';
+    else if (V.state === 'unidentified') ver = '<p class="wps-sn__vline">Installed version hidden</p><p class="wps-sn__n">' + esc(V.latest ? 'Latest stable release: ' + V.latest + '. Cannot verify update status.' : 'Latest stable release unavailable. Cannot verify update status.') + '</p>';
+    else if (V.state === 'unconfirmed') ver = '<p class="wps-sn__vline">WordPress ' + esc(V.detected) + ' <span class="wps-dim">(hint only)</span>' + (V.latest ? ' <span aria-hidden="true">\u2192</span><span class="sr-only">, latest</span> Latest ' + esc(V.latest) : '') + '</p><p class="wps-sn__n">The version comes from a file parameter, not a reliable source. Cannot verify update status.</p>';
+    else if (V.state === 'latest_unavailable') ver = '<p class="wps-sn__vline">WordPress ' + esc(V.detected) + '</p><p class="wps-sn__n">The latest release could not be retrieved, so the update status is unknown.</p>';
+    else ver = '<p class="wps-sn__vline">WordPress ' + esc(V.detected) + ' <span aria-hidden="true">\u2192</span><span class="sr-only">, latest release is</span> Latest ' + esc(V.latest) + '</p>';
+    var cv = n.coverage, pct = Math.max(0, Math.min(100, cv.percent));
+    return '<div class="wps-sn rep__sum--' + esc(A.level) + '" role="group" aria-labelledby="wps-h">'
+      + '<div class="wps-sn__top">'
+      + '<div class="wps-sn__score" aria-label="' + esc('External security score: ' + (sc.score == null ? 'no score. ' + scoreNote : sc.score + ' out of 100')) + '"><p class="wps-sn__l">External security score</p><p class="wps-sn__big">' + snapScore(sc) + '</p>' + (scoreNote ? '<p class="wps-sn__n">' + esc(scoreNote) + '</p>' : '') + '</div>'
+      + '<div class="wps-sn__head"><p class="wps-eyebrow">Security snapshot</p><h2 id="wps-h" tabindex="-1">' + esc(A.label) + '</h2>'
+      + '<p class="wps-sn__sub">' + esc('Vulnerability exposure: ' + (n.vulnerabilities.score == null ? 'no score' : n.vulnerabilities.score + '/100') + ' \u00b7 DNS and email: ' + (n.dnsEmail.score == null ? 'no score' : n.dnsEmail.score + '/100')) + '</p>'
+      + '<ul class="wps-sn__sevs" aria-label="Findings by severity">' + sev + '</ul>'
+      + '<p class="wps-sn__n">' + esc(n.info + ' informational observation' + (n.info === 1 ? '' : 's') + ', not counted above.') + '</p></div>'
+      + '</div>'
+      + (A.limitedCoverage ? '<p class="wps-sn__warn">Coverage is limited: only ' + n.coverage.percent + '% of the checks produced a reliable answer, so treat this result with caution.</p>' : '')
+      + (n.partial ? '<p class="wps-sn__warn" role="note">Partial scan: some parts could not finish, so these figures may be incomplete. ' + esc(n.limits.join(' ')) + '</p>' : '')
+      + '<div class="wps-sn__mid">'
+      + '<div class="wps-sn__cell wps-sn__ver"><p class="wps-sn__l">WordPress version</p>' + ver + '<p class="wps-sn__st wps-sn__st--' + st[0] + '"><span class="sr-only">Update status: </span>' + esc(st[1]) + '</p></div>'
+      + compCell('Plugins', n.plugins, 'Only plugins that leave public traces can be detected from outside, so the real number may be higher.')
+      + compCell('Themes', n.themes, 'Only themes that leave public traces can be detected from outside.')
+      + '</div>'
+      + '<div class="wps-sn__cov"><div class="wps-sn__covh"><p class="wps-sn__l">Scan coverage</p><p class="wps-sn__covv"><b>' + pct + '%</b></p></div>'
+      + '<div class="wps-sn__bar" role="progressbar" aria-label="Scan coverage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span data-w="' + pct + '"></span></div>'
+      + '<ul class="wps-sn__cnt"><li><b>' + cv.pass + '</b> Passed</li><li><b>' + cv.notVerified + '</b> Not verified</li><li><b>' + cv.na + '</b> Not applicable</li>' + (cv.errors ? '<li><b>' + cv.errors + '</b> Errors</li>' : '') + '</ul></div>'
+      + '<p class="wps-sn__more"><a href="#wps-findings" data-wps-jump="wps-findings">View detailed findings</a> <span class="wps-dim">Scores describe what an outside scan can see; a high score is not proof that a site is secure.</span></p>'
+      + '</div>';
   }
 
   function render(res) {
     var s = summarise(res), wp = res.wordpress || {}, t = res.target || {};
-    var A = s.assessment;
     var issues = s.findings;
     var vulns = vulnCount(issues.filter(function (c) { return c.category === 'vulnerabilities' && c.status === 'issue'; }));
     var possible = vulnCount(issues.filter(function (c) { return c.category === 'vulnerabilities' && c.status === 'warning'; }));
-    var parts = SEV.slice(0, 4).filter(function (k) { return s.severity[k]; }).map(function (k) { return s.severity[k] + ' ' + SEV_LABEL[k].toLowerCase(); });
 
-    var h = '<section class="rep wps" aria-labelledby="wps-h">'
-      + '<div class="rep__sum rep__sum--' + A.level + ' wps-sum"><div><p class="wps-eyebrow">Executive summary</p><h2 id="wps-h" tabindex="-1">' + esc(A.label) + '</h2>'
-      + '<p>' + esc((parts.length ? parts.join(', ') + ' (' + s.confirmedIssues + ' confirmed issue' + (s.confirmedIssues === 1 ? '' : 's') + ', ' + s.warnings + ' warning' + (s.warnings === 1 ? '' : 's') + ')' : 'No issues or warnings') + '; ' + s.severity.info + ' observation' + (s.severity.info === 1 ? '' : 's') + '.') + '</p>'
-      + (A.limitedCoverage ? '<p class="wps-sum__w">Coverage is limited: only ' + s.coverage.percent + '% of the checks produced a reliable answer, so treat this result with caution.</p>' : '')
-      + '<p class="wps-sum__n">Scores describe what an outside scan can see. A high score is not proof that the site is secure.</p></div></div>'
-      + '<div class="rep__b">'
-      + '<div class="wps-dims">' + scoreBox('External security posture', s.posture) + scoreBox('Known vulnerability exposure', s.vulnerabilities)
-      + '<div class="wps-dimbox"><p class="wps-dimbox__l">Scan coverage</p><p class="wps-dimbox__v" aria-label="Scan coverage ' + s.coverage.percent + ' percent"><b>' + s.coverage.percent + '</b><span>%</span></p><p class="wps-dimbox__n">' + esc(s.coverage.answered + ' of ' + s.coverage.verifiable + ' checks answered') + '</p></div>'
-      + scoreBox('DNS and email (separate)', s.dnsEmail) + '</div>'
-      + '<ul class="wps-chips" aria-label="Findings by severity">' + SEV.map(function (k) { return '<li class="wps-chip wps-chip--' + k + '"><b>' + s.severity[k] + '</b> ' + esc(SEV_LABEL[k]) + '</li>'; }).join('')
-      + '<li class="wps-chip wps-chip--pass"><b>' + s.counts.pass + '</b> Passed</li><li class="wps-chip"><b>' + s.counts.not_verified + '</b> Not verified</li><li class="wps-chip"><b>' + s.counts.na + '</b> Not applicable</li>' + (s.counts.error ? '<li class="wps-chip"><b>' + s.counts.error + '</b> Errors</li>' : '') + '</ul>';
+    var h = '<section class="rep wps" aria-labelledby="wps-h">' + snapshotHtml(res) + '<div class="rep__b">';
     if (s.top.length) h += '<h3>Most important to look at</h3><ol class="wps-top">' + s.top.map(function (c) {
       return '<li>' + sevBadge(c.severity) + ' <strong>' + esc(c.title) + '</strong> <span class="wps-dim">' + esc(STATUS_LABEL[c.status] + (c.confidence ? ', ' + (CONF_LABEL[c.confidence] || c.confidence).toLowerCase() : '')) + '</span>' + (c.remediation ? '<br><span class="wps-dim">' + esc(c.remediation) + '</span>' : '') + '</li>';
     }).join('') + '</ol>';
@@ -191,11 +227,11 @@
       + ' ' + esc('"No known matching vulnerability" means none is on record for that version, not that none exists. Components whose version could not be established are listed under "Not verified", never as safe or vulnerable.') + '</p>';
     if (!wp.detected) h += '<p class="wps-dim">WordPress was not detected, so only the HTTPS, header, DNS and email checks ran.</p>';
 
-    h += '<h3>Findings</h3>';
+    h += '<h3 id="wps-findings" tabindex="-1">Findings</h3>';
     if (!issues.length) h += '<p>No issues or warnings.</p>';
     SEV.slice(0, 4).forEach(function (k) {
       var g = issues.filter(function (c) { return c.severity === k; });
-      if (g.length) h += '<h4 class="wps-g">' + sevBadge(k) + ' ' + g.length + ' finding' + (g.length > 1 ? 's' : '') + '</h4>' + g.map(finding).join('');
+      if (g.length) h += '<h4 class="wps-g" id="wps-g-' + k + '" tabindex="-1">' + sevBadge(k) + ' ' + g.length + ' finding' + (g.length > 1 ? 's' : '') + '</h4>' + g.map(finding).join('');
     });
     var obs = res.checks.filter(function (c) { return c.status === 'info'; });
     if (obs.length) h += '<details class="wps-more"><summary><h3>Observations (' + obs.length + ')</h3></summary><p class="wps-dim">Facts about the site that are not weaknesses by themselves. They do not affect the score.</p>' + obs.map(finding).join('') + '</details>';
@@ -235,6 +271,7 @@
       + '<div class="rep__share"><span class="lbl">This report:</span><button type="button" class="btn btn--main" data-wps="rescan">Scan again</button><button type="button" class="btn" data-wps="json">Download JSON</button><button type="button" class="btn" data-wps="text">Copy summary</button><button type="button" class="btn" data-wps="print">Print or save as PDF</button><span class="st" role="status" aria-live="polite"></span></div>'
       + '</section>';
     out.innerHTML = h;
+    var bar = out.querySelector('.wps-sn__bar span'); if (bar) bar.style.width = bar.getAttribute('data-w') + '%';
     var head = $('#wps-h'); if (head) { head.focus({ preventScroll: true }); head.scrollIntoView({ block: 'nearest', behavior: KT.reduce ? 'auto' : 'smooth' }); }
   }
 
@@ -274,6 +311,12 @@
   }
 
   out.addEventListener('click', function (e) {
+    var j = e.target.closest('[data-wps-jump]');
+    if (j) {
+      var tgt = document.getElementById(j.getAttribute('data-wps-jump'));
+      if (tgt) { e.preventDefault(); tgt.scrollIntoView({ block: 'start', behavior: KT.reduce ? 'auto' : 'smooth' }); tgt.focus({ preventScroll: true }); }
+      return;
+    }
     var b = e.target.closest('[data-wps]'); if (!b || !last) return;
     var st = out.querySelector('.rep__share .st');
     var a = b.getAttribute('data-wps');

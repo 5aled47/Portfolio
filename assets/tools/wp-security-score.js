@@ -103,7 +103,72 @@
     };
   }
 
-  var api = { summarise: summarise, scoreOf: scoreOf, tally: tally, dimOf: dimOf, rank: rank, SEV: SEV };
+  /* ---------- version comparison: same rules as worker/src/version.js (PHP version_compare) ---------- */
+  var SPECIAL = { dev: 0, alpha: 1, a: 1, beta: 2, b: 2, rc: 3, '#': 4, pl: 5, p: 5, patch: 5 };
+  function canon(v) {
+    return String(v).trim().toLowerCase().replace(/[-_+]/g, '.').replace(/([^.\d]+)/g, '.$1.').replace(/\.{2,}/g, '.').replace(/^\.|\.$/g, '').split('.');
+  }
+  function partOrder(p) { if (/^\d+$/.test(p)) return null; return p in SPECIAL ? SPECIAL[p] : -1; }
+  function vcmp(a, b) {
+    var A = canon(a), B = canon(b), n = Math.max(A.length, B.length);
+    for (var i = 0; i < n; i++) {
+      var x = A[i], y = B[i];
+      if (x === undefined) return partOrder(y) === null ? -1 : (partOrder(y) < 4 ? 1 : -1);
+      if (y === undefined) return partOrder(x) === null ? 1 : (partOrder(x) < 4 ? -1 : 1);
+      var nx = /^\d+$/.test(x), ny = /^\d+$/.test(y);
+      if (nx && ny) { var d = Number(x) - Number(y); if (d) return d < 0 ? -1 : 1; continue; }
+      if (nx) return 1;
+      if (ny) return -1;
+      var e = partOrder(x) - partOrder(y); if (e) return e < 0 ? -1 : 1;
+    }
+    return 0;
+  }
+  var VERSION_RE = /^\d+(?:\.\d+){0,3}(?:[-.]?[a-z]+\d*)?$/i;
+
+  /* ---------- the Security Snapshot: a view of the same result, no new calculation ----------
+     version.state: current | update | unidentified | unconfirmed | latest_unavailable | not_wordpress
+     - "current" and "update" need a version of high or confirmed confidence AND the latest release from
+       WordPress.org in this scan; a ?ver= hint is "unconfirmed"; nothing is ever assumed outdated.
+     components: counted once per type+slug; detection "possible" (e.g. a REST namespace only) is counted
+       separately and never as detected; null (unknown) when WordPress was not detected. */
+  function snapshot(res) {
+    res = res || {};
+    var s = summarise(res);
+    var wp = res.wordpress || {};
+    var latestRaw = res.core && res.core.latest;
+    var latest = latestRaw && VERSION_RE.test(String(latestRaw)) ? String(latestRaw) : null;
+    var detected = wp.version && VERSION_RE.test(String(wp.version)) ? String(wp.version) : null;
+    var strong = wp.versionConfidence === 'confirmed' || wp.versionConfidence === 'high';
+    var state;
+    if (!wp.detected) state = 'not_wordpress';
+    else if (!detected) state = 'unidentified';
+    else if (!strong) state = 'unconfirmed';
+    else if (!latest) state = 'latest_unavailable';
+    else state = vcmp(detected, latest) < 0 ? 'update' : 'current';
+
+    var comps = null;
+    if (wp.detected) {
+      var seen = {}, c = { plugin: { detected: 0, possible: 0 }, theme: { detected: 0, possible: 0 } };
+      (res.components || []).forEach(function (x) {
+        if (!x || (x.type !== 'plugin' && x.type !== 'theme') || !x.slug) return;
+        var k = x.type + ':' + x.slug; if (seen[k]) return; seen[k] = 1;
+        if (x.detection === 'confirmed' || x.detection === 'high') c[x.type].detected++; else c[x.type].possible++;
+      });
+      comps = c;
+    }
+    var errors = (res.checks || []).filter(function (k) { return k.status === 'error'; }).length;
+    return {
+      score: s.posture, vulnerabilities: s.vulnerabilities, dnsEmail: s.dnsEmail, assessment: s.assessment,
+      severity: { critical: s.severity.critical, high: s.severity.high, medium: s.severity.medium, low: s.severity.low },
+      info: s.severity.info,
+      version: { state: state, detected: detected, confidence: wp.versionConfidence || null, latest: latest },
+      plugins: comps && comps.plugin, themes: comps && comps.theme,
+      coverage: { percent: s.coverage.percent, pass: s.counts.pass, notVerified: s.counts.not_verified, na: s.counts.na, errors: errors },
+      partial: errors > 0 || !!(res.limits && res.limits.length), limits: (res.limits || []).slice()
+    };
+  }
+
+  var api = { summarise: summarise, scoreOf: scoreOf, tally: tally, dimOf: dimOf, rank: rank, SEV: SEV, vcmp: vcmp, snapshot: snapshot };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.WPSScore = api;
 })(typeof window !== 'undefined' ? window : this);

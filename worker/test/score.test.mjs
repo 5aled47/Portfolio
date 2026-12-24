@@ -58,3 +58,52 @@ test('a mostly blocked scan says so instead of reassuring', () => {
   const s = W.summarise(res([...passes(3), c('warning', 'headers', 'low'), ...Array.from({ length: 30 }, () => c('not_verified', 'exposure'))]));
   assert.match(s.assessment.label, /Too little/); assert.equal(s.posture.score, null);
 });
+
+/* ---------------- Security Snapshot ---------------- */
+const comp = (type, slug, detection) => ({ type, slug, detection });
+const snapRes = (o = {}) => ({ wordpress: { detected: true, version: null, versionConfidence: 'unknown', ...(o.wp || {}) }, core: 'core' in o ? o.core : { latest: '7.2' },
+  components: o.components || [], checks: o.checks || [...passes(20), ...passes(5, 'vulnerabilities')], limits: o.limits || [] });
+
+test('snapshot 1: identified and current', () => {
+  const n = W.snapshot(snapRes({ wp: { version: '7.2', versionConfidence: 'confirmed' } }));
+  assert.equal(n.version.state, 'current'); assert.equal(n.version.latest, '7.2');
+});
+test('snapshot 2: identified and outdated (incl. 7.10 vs 7.9 and prereleases)', () => {
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.1', versionConfidence: 'high' } })).version.state, 'update');
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.2-RC1', versionConfidence: 'high' } })).version.state, 'update');
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.10', versionConfidence: 'high' }, core: { latest: '7.9.1' } })).version.state, 'current');
+});
+test('snapshot 3: hidden version is never "up to date" or "outdated"', () => {
+  const n = W.snapshot(snapRes());
+  assert.equal(n.version.state, 'unidentified'); assert.equal(n.version.latest, '7.2');
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.1', versionConfidence: 'possible' } })).version.state, 'unconfirmed');
+});
+test('snapshot 4 and 5: component counts, once each, themes apart from plugins, "possible" apart', () => {
+  const none = W.snapshot(snapRes());
+  assert.deepEqual(none.plugins, { detected: 0, possible: 0 }); assert.deepEqual(none.themes, { detected: 0, possible: 0 });
+  const many = W.snapshot(snapRes({ components: [comp('plugin', 'a', 'confirmed'), comp('plugin', 'a', 'confirmed'), comp('plugin', 'b', 'high'), comp('plugin', 'c', 'possible'), comp('theme', 't', 'confirmed'), comp('theme', 'u', 'high')] }));
+  assert.deepEqual(many.plugins, { detected: 2, possible: 1 }); assert.deepEqual(many.themes, { detected: 2, possible: 0 });
+  assert.equal(W.snapshot({ wordpress: { detected: false }, checks: passes(10) }).plugins, null, 'unknown, not zero, on a non-WordPress site');
+});
+test('snapshot 6: severity counters exclude informational, use the report\'s own counts', () => {
+  const checks = [...passes(30), c('issue', 'exposure', 'critical'), c('issue', 'headers', 'high'), c('warning', 'headers', 'medium'), c('warning', 'headers', 'low'), c('issue', 'login', 'low'), c('info', 'login', 'info'), c('info', 'rest', 'info'), ...passes(5, 'vulnerabilities')];
+  const n = W.snapshot(snapRes({ checks }));
+  assert.deepEqual(n.severity, { critical: 1, high: 1, medium: 1, low: 2 }); assert.equal(n.info, 2);
+  assert.equal(n.score.score, W.summarise(snapRes({ checks })).posture.score, 'same score as the report');
+});
+test('snapshot 7: partial scan with not-verified results', () => {
+  const checks = [...passes(10), ...Array.from({ length: 8 }, () => c('not_verified', 'exposure')), { id: 'step-surface', category: 'login', status: 'error', title: 'x' }, ...passes(3, 'vulnerabilities')];
+  const n = W.snapshot(snapRes({ checks, limits: ['Check users, login page and XML-RPC: failed'] }));
+  assert.equal(n.partial, true); assert.equal(n.coverage.notVerified, 8); assert.equal(n.coverage.errors, 1);
+  assert.equal(n.coverage.pass, 13); assert.equal(n.coverage.percent, W.summarise(snapRes({ checks })).coverage.percent);
+});
+test('snapshot 8: latest release unavailable', () => {
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.1', versionConfidence: 'high' }, core: { latest: null } })).version.state, 'latest_unavailable');
+  assert.equal(W.snapshot(snapRes({ wp: { version: '7.1', versionConfidence: 'high' }, core: undefined })).version.state, 'latest_unavailable');
+  assert.equal(W.snapshot(snapRes({ core: null })).version.latest, null);
+});
+test('browser version comparison matches the Worker\'s', async () => {
+  const { vcmp } = await import('../src/version.js');
+  const pairs = [['7.1', '7.2'], ['7.2', '7.2.0'], ['7.2-RC1', '7.2'], ['7.2-beta2', '7.2-RC1'], ['7.10', '7.9'], ['6.9.1', '6.9'], ['1.0rc1', '1.0'], ['1.0.0-beta', '1.0.0']];
+  for (const [a, b] of pairs) assert.equal(W.vcmp(a, b), vcmp(a, b), `${a} vs ${b}`);
+});

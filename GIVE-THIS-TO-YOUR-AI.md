@@ -471,6 +471,10 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   a vulnerability is a confirmed issue only with a high or confirmed version (a `?ver=` hint gives a warning);
   neutral facts use the `info` status, missing hardening the `warning` status. The scores live in
   `assets/tools/wp-security-score.js`. The target address is never written to the page URL.
+  The Security Snapshot at the top of the report is built only by `WPSScore.snapshot(result)`: it shows the
+  report's own scores, counts and coverage (never a second calculation); WordPress is "Up to date" or "Update
+  available" only with a high/confirmed version and the latest release from this scan; unknown values show
+  as – or "not identified", never as 0.
   Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. Never name the Worker or Cloudflare on the page or in scan results. WPScan's free API is
   non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
 - **What is my IP** reads `/cdn-cgi/trace` from the site's own Cloudflare edge (IP, country, data centre) and

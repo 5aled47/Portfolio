@@ -10,7 +10,8 @@
      Domain       Cloudflare's malware and phishing filter (security.cloudflare-dns.com, answers 0.0.0.0
                   for blocked names), NordSpam DBL
      Optional     Spamhaus ZEN and DBL through Data Query Service (secret SPAMHAUS_DQS_KEY, free account,
-                  non-commercial terms); Google Safe Browsing (secret GSB_API_KEY, non-commercial terms)
+                  non-commercial terms), or Spamhaus XBL/CSS/BCL and DBL through the Intelligence API (secrets
+                  SPAMHAUS_SIA_USERNAME and SPAMHAUS_SIA_PASSWORD, see spamhaus.js); Google Safe Browsing (secret GSB_API_KEY, non-commercial terms)
    Not used: Spamhaus without a DQS key, SURBL and URIBL (they refuse public resolvers and say so with
    special answers: a naive check reads those as "listed" or, through Google's resolver, as "clean"),
    Barracuda (its terms require registering your own DNS servers), SORBS (shut down).
@@ -25,6 +26,7 @@
 import { isPublicIPv4, isPublicIPv6, ScanError, parseTarget, apexOf } from './net.js';
 import { classify, parseIP } from './ip.js';
 import { pass, issue, warn, notVerified, na } from './findings.js';
+import { siaEnabled, siaIP, siaDomain } from './spamhaus.js';
 
 const CF_DOH = 'https://cloudflare-dns.com/dns-query';
 const CF_SECURITY = 'https://security.cloudflare-dns.com/dns-query';
@@ -117,7 +119,9 @@ export async function checkIP(ctx, ip, env = {}) {
   const p = typeof ip === 'string' ? parseIP(ip) : ip;
   if (!p.public) return { ip: p.ip, version: p.version, skipped: 'private', results: [] };
   const lists = [...(env.SPAMHAUS_DQS_KEY ? [spamhausZen(env.SPAMHAUS_DQS_KEY)] : []), ...IP_LISTS];
-  const results = await Promise.all(lists.map(l => queryList(ctx, l, p)));
+  const jobs = lists.map(l => queryList(ctx, l, p));
+  if (!env.SPAMHAUS_DQS_KEY && siaEnabled(env)) jobs.unshift(siaIP(ctx, p, env));
+  const results = await Promise.all(jobs);
   return { ip: p.ip, version: p.version, results };
 }
 
@@ -181,6 +185,7 @@ export async function checkDomain(ctx, host, env = {}) {
   if (env.SPAMHAUS_DQS_KEY) lists.unshift({ id: 'spamhaus-dbl', name: 'Spamhaus DBL', kind: 'spam', major: true, zone: env.SPAMHAUS_DQS_KEY + '.dbl.dq.spamhaus.net', label: 'dbl.dq.spamhaus.net', test: 'dbltest.com', codes: DBL_CODES,
     about: 'Domains found in spam, phishing and malware, the most widely used domain blocklist.', delist: 'https://check.spamhaus.org/', info: 'https://check.spamhaus.org/results/?query={d}' });
   const jobs = [cloudflareFilter(ctx, host), ...lists.map(l => domainList(ctx, l, apex))];
+  if (!env.SPAMHAUS_DQS_KEY && siaEnabled(env)) jobs.splice(1, 0, siaDomain(ctx, apex, env));
   if (env.GSB_API_KEY) jobs.push(safeBrowsing(ctx, host, env.GSB_API_KEY));
   return { name: host, apex, results: await Promise.all(jobs) };
 }
@@ -188,7 +193,8 @@ export async function checkDomain(ctx, host, env = {}) {
 /* What wasn't checked and why: shown with every result, so nobody reads the report as complete coverage. */
 export function notChecked(env = {}) {
   const out = [];
-  if (!env.SPAMHAUS_DQS_KEY) out.push({ name: 'Spamhaus (ZEN, DBL)', why: 'refuses queries from public DNS resolvers; needs a Data Query Service key' });
+  if (!env.SPAMHAUS_DQS_KEY && siaEnabled(env)) out.push({ name: 'Spamhaus SBL and PBL', why: 'not part of the Spamhaus Intelligence API' });
+  else if (!env.SPAMHAUS_DQS_KEY) out.push({ name: 'Spamhaus (ZEN, DBL)', why: 'refuses queries from public DNS resolvers; needs a Spamhaus account' });
   out.push({ name: 'SURBL and URIBL', why: 'refuse queries from public DNS resolvers' });
   if (!env.GSB_API_KEY) out.push({ name: 'Google Safe Browsing', why: 'needs an API key' });
   out.push({ name: 'Barracuda (BRBL)', why: 'its terms require registering your own DNS servers' });

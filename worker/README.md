@@ -133,7 +133,19 @@ failures are reported as "unavailable". Results and self-tests are cached in mem
 At most 48 subrequests per call (about 37 for a cold mail check, 12 warm). Rate limits: 15 per visitor per
 minute, 10,000 a day.
 
-Optional secrets (free accounts, non-commercial terms; read them before enabling):
-    npx wrangler@4 secret put SPAMHAUS_DQS_KEY   # Spamhaus Data Query Service: adds ZEN (IP) and DBL (domain)
-    npx wrangler@4 secret put GSB_API_KEY        # Google Safe Browsing Lookup API v4
+Optional secrets (read each provider's terms before enabling):
+    npx wrangler@4 secret put SPAMHAUS_SIA_USERNAME   # Spamhaus Intelligence API account e-mail
+    npx wrangler@4 secret put SPAMHAUS_SIA_PASSWORD   # and its password: adds XBL/CSS/BCL (IP) and DBL (domain)
+    npx wrangler@4 secret put SPAMHAUS_DQS_KEY        # or a Data Query Service key: adds ZEN (IP) and DBL (domain)
+    npx wrangler@4 secret put GSB_API_KEY             # Google Safe Browsing Lookup API v4
+
+Spamhaus Intelligence API (`src/spamhaus.js`, tests in `test/spamhaus.test.mjs`): the Worker exchanges the
+username and password for a bearer token (`POST /api/v1/login`, realm `intel`, valid about 24 hours). The
+LIMITER Durable Object does the login, keeps the token in its storage and hands it to every isolate, so the
+whole Worker logs in about once a day. It renews the token when under an hour is left, or once (at most every
+15 minutes) when the API rejects it; after a failed login it waits an hour (wrong credentials) or 5 minutes.
+Each IP or domain costs one query of the account's monthly quota (a listed domain costs one more, for its
+tags); results are cached for an hour and the Worker stops at 45 queries a day (`SIA_DAILY` in
+`src/spamhaus.js`), after which Spamhaus shows as "unable to check". If both a DQS key and the SIA account are
+set, DQS is used.
 Not used: SURBL and URIBL (refuse public resolvers), Barracuda (requires registering your own DNS servers).

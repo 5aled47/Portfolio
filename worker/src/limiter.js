@@ -3,7 +3,11 @@
    one, so it gave no protection. A single Durable Object handles requests one at a time, so its fixed-window
    counters are exact. Counts live in memory only (no storage writes, nothing about visitors kept): if
    Cloudflare evicts the idle object the windows restart, which only ever errs towards allowing a scan.
+   It also keeps the Spamhaus Intelligence API token (src/spamhaus.js): one login shared by the whole Worker,
+   stored in the object's storage so an eviction doesn't cause a new login. That is the only thing stored.
    Keys are "start:<ip hash>", "target:<host>", "targetHour:<host>", "step:<ip hash>" and "tokenStep:<step>.<token signature>"; IPs are hashed before they get here. */
+import { SiaTokenKeeper, SIA_DAILY } from './spamhaus.js';
+
 export const LIMITS = {
   start: { limit: 4, period: 60 },     // new scans per visitor per minute
   target: { limit: 2, period: 60 },    // new scans of the same site per minute
@@ -14,12 +18,14 @@ export const LIMITS = {
   ip: { limit: 20, period: 60 },        // IP diagnostics per visitor per minute
   ipDaily: { limit: 20000, period: 86400 }, // all IP lookups per day
   rep: { limit: 15, period: 60 },       // blacklist checks per visitor per minute
-  repDaily: { limit: 10000, period: 86400 } // all blacklist checks per day
+  repDaily: { limit: 10000, period: 86400 }, // all blacklist checks per day
+  siaDaily: { limit: SIA_DAILY, period: 86400 } // Spamhaus Intelligence API queries per day (monthly quota)
 };
 
 export class Limiter {
-  constructor(state) { this.state = state; this.counts = new Map(); }
+  constructor(state, env) { this.state = state; this.counts = new Map(); this.sia = new SiaTokenKeeper(state, env); }
   async fetch(req) {
+    if (new URL(req.url).pathname === '/sia-token') return Response.json(await this.sia.get(await req.json().catch(() => ({}))));
     const { checks } = await req.json();
     const now = Date.now();
     const keys = [];

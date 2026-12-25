@@ -493,7 +493,7 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   single SPF addresses, mode mail), IP Diagnostics (IP lists, when ticked) and the WordPress scanner (its
   `reputation` step, findings in the "Blacklist and reputation" category). Free lists that answer public
   resolvers only: SpamCop, PSBL, Mailspike, UCEPROTECT L1, GBUdb Truncate, DroneBL, NordSpam (IP); Cloudflare's
-  1.1.1.2 malware/phishing filter and NordSpam DBL (domain). Spamhaus (secret `SPAMHAUS_DQS_KEY`) and Google
+  1.1.1.2 malware/phishing filter and NordSpam DBL (domain). Spamhaus (Intelligence API account in secrets `SPAMHAUS_SIA_USERNAME` + `SPAMHAUS_SIA_PASSWORD`, token cached by the LIMITER Durable Object, see `worker/src/spamhaus.js`; or a DQS key in `SPAMHAUS_DQS_KEY`) and Google
   Safe Browsing (secret `GSB_API_KEY`) switch on only when their keys are set. Never fall back to another
   resolver for a DNSBL, keep the per-list self-test, and show failures as "unable to check", never as clean.
   Keep the "not checked" note: the coverage is partial. CDN addresses are skipped (shared by many sites).

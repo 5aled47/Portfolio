@@ -131,7 +131,8 @@ const card = t => `<li class="tk-card" data-q="${esc((t.title + ' ' + t.short + 
 /* tools shown in the "Featured" row at the top of the dashboard (they also stay in their own section) */
 const FEATURED = [
   { id: 'wp-security-check', cta: 'Scan a WordPress site', line: 'Plugins, themes and core matched against known vulnerabilities, exposed backups and logs, login and XML-RPC exposure, headers and DNS, with a score, a coverage figure and a fix for each finding.' },
-  { id: 'ssl-checker', cta: 'Check a certificate', line: 'A live test of the certificate a site serves: trust on each platform, hostname, missing intermediates, expiry, TLS versions and client compatibility, with the likely cause and fix for each problem.' }
+  { id: 'ssl-checker', cta: 'Check a certificate', line: 'A live test of the certificate a site serves: trust on each platform, hostname, missing intermediates, expiry, TLS versions and client compatibility, with the likely cause and fix for each problem.' },
+  { id: 'my-ip', cta: 'Diagnose an IP', line: 'Your own address instantly, then the network and provider, registered owner and abuse contact, reverse DNS, approximate location, hosting or CDN classification, and Tor and blocklist status for any IPv4 or IPv6 address.' }
 ];
 const featCard = (t, f) => `<li class="tk-fcard">
   <p class="tk-fcard__e">${esc(t.section.name)}</p>

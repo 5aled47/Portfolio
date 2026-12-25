@@ -3,13 +3,54 @@
   "short": "Check MX, SPF, DKIM, DMARC, BIMI and MTA-STS for a domain, with the 10-lookup SPF limit counted.",
   "lead": "Check a domain's MX, SPF, DKIM, DMARC, BIMI, MTA-STS and TLS-RPT records in one go. SPF includes are followed and the 10 DNS-lookup limit is counted, which is where many SPF records quietly fail.",
   "runs": "dns",
-  "keywords": ["spf", "dkim", "dmarc", "mx", "email authentication", "spf lookup limit", "too many dns lookups", "permerror", "bimi", "mta-sts", "tls-rpt", "deliverability", "spam", "email check"],
+  "keywords": [
+    "bimi",
+    "blacklist",
+    "blocklist",
+    "deliverability",
+    "dkim",
+    "dmarc",
+    "dnsbl",
+    "email authentication",
+    "email check",
+    "mail server blacklist",
+    "mta-sts",
+    "mx",
+    "permerror",
+    "rbl",
+    "reputation",
+    "spam",
+    "spam blacklist",
+    "spf",
+    "spf lookup limit",
+    "tls-rpt",
+    "too many dns lookups"
+  ],
   "privacy": "Runs in your browser. The domain and DKIM selectors are sent to Cloudflare's public DNS-over-HTTPS service, as any DNS lookup would be. If the domain has an MTA-STS record, your browser also tries to read its policy file from the domain's own mta-sts server. Nothing is stored.",
   "docs": [
-    { "t": "RFC 7208: Sender Policy Framework (SPF)", "u": "https://www.rfc-editor.org/rfc/rfc7208" },
-    { "t": "RFC 7489: DMARC", "u": "https://www.rfc-editor.org/rfc/rfc7489" },
-    { "t": "RFC 6376: DKIM signatures", "u": "https://www.rfc-editor.org/rfc/rfc6376" },
-    { "t": "RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)", "u": "https://www.rfc-editor.org/rfc/rfc8461" }
+    {
+      "t": "RFC 7208: Sender Policy Framework (SPF)",
+      "u": "https://www.rfc-editor.org/rfc/rfc7208"
+    },
+    {
+      "t": "RFC 7489: DMARC",
+      "u": "https://www.rfc-editor.org/rfc/rfc7489"
+    },
+    {
+      "t": "RFC 6376: DKIM signatures",
+      "u": "https://www.rfc-editor.org/rfc/rfc6376"
+    },
+    {
+      "t": "RFC 8461: SMTP MTA Strict Transport Security (MTA-STS)",
+      "u": "https://www.rfc-editor.org/rfc/rfc8461"
+    }
   ],
-  "related": ["spf-builder", "dmarc-generator", "email-headers"]
+  "related": [
+    "spf-builder",
+    "dmarc-generator",
+    "email-headers"
+  ],
+  "scripts": [
+    "/assets/tools/reputation.js"
+  ]
 }

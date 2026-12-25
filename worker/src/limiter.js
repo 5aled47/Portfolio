@@ -12,7 +12,9 @@ export const LIMITS = {
   step: { limit: 30, period: 60 },     // follow-up steps per visitor per minute (a scan uses 4 or 5)
   daily: { limit: 3000, period: 86400 }, // all new scans per day: stays far below the Free plan's 100,000 requests
   ip: { limit: 20, period: 60 },        // IP diagnostics per visitor per minute
-  ipDaily: { limit: 20000, period: 86400 } // all IP lookups per day
+  ipDaily: { limit: 20000, period: 86400 }, // all IP lookups per day
+  rep: { limit: 15, period: 60 },       // blacklist checks per visitor per minute
+  repDaily: { limit: 10000, period: 86400 } // all blacklist checks per day
 };
 
 export class Limiter {

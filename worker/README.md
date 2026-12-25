@@ -120,3 +120,20 @@ Sources: Team Cymru IP-to-ASN (DNS), RDAP (rdap.arin.net, then rdap.org), RIPEst
 the published Cloudflare/Fastly/CloudFront/Google Cloud range lists and the Tor exit list (cached in memory for
 12 h / 1 h), and SpamCop over DNS only when `reputation` is true. At most 30 subrequests per call.
 Rate limits: 20 lookups per visitor per minute, 20,000 a day in total. Nothing is stored or logged.
+
+## Blacklist and reputation (`POST /v1/reputation`, scan step `reputation`)
+
+Body `{ "domain": "example.com", "mode": "web" | "mail" }`. Code in `src/blacklist.js`, tests in
+`test/blacklist.test.mjs`; the same module powers IP Diagnostics' blocklist option and the scanner's
+`/v1/scan/reputation` step. Domain checks: Cloudflare's malware and phishing resolver and NordSpam DBL. IP checks
+(the site's addresses, or the MX hosts plus single `ip4:` addresses from SPF): SpamCop, PSBL, Mailspike,
+UCEPROTECT Level 1, GBUdb Truncate, DroneBL, NordSpam. All queries go to Cloudflare's DoH only (no fallback: a
+resolver a list refuses can answer NXDOMAIN), each list must pass its own test entry first, and refusals or
+failures are reported as "unavailable". Results and self-tests are cached in memory for 15 and 30 minutes.
+At most 48 subrequests per call (about 37 for a cold mail check, 12 warm). Rate limits: 15 per visitor per
+minute, 10,000 a day.
+
+Optional secrets (free accounts, non-commercial terms; read them before enabling):
+    npx wrangler@4 secret put SPAMHAUS_DQS_KEY   # Spamhaus Data Query Service: adds ZEN (IP) and DBL (domain)
+    npx wrangler@4 secret put GSB_API_KEY        # Google Safe Browsing Lookup API v4
+Not used: SURBL and URIBL (refuse public resolvers), Barracuda (requires registering your own DNS servers).

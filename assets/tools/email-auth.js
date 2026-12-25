@@ -445,7 +445,7 @@
     var order = ['MX', 'SPF', 'DMARC', 'DKIM', 'BIMI', 'MTA-STS', 'TLS-RPT'];
     var checks = ctx.checks.slice().sort(function (a, b) { return order.indexOf(a.area) - order.indexOf(b.area) || rank[b.status] - rank[a.status]; });
     var title = worst === 'fail' ? ctx.host + ': email authentication has problems' : worst === 'warn' ? ctx.host + ': mostly set up, with things to improve' : ctx.host + ': SPF, DKIM and DMARC look good';
-    K.report(out, {
+    var sec = K.report(out, {
       status: worst, title: esc(title),
       summary: nFail + ' problem' + (nFail === 1 ? '' : 's') + ' and ' + nWarn + ' warning' + (nWarn === 1 ? '' : 's') + '. SPF: ' + (ctx.spf ? ctx.spfLookups + '/10 lookups' : 'missing') + '; DMARC: ' + (ctx.dmarc ? 'p=' + esc(ctx.dmarc.p || '?') : 'missing') + '; DKIM: ' + (ctx.dkimFound ? ctx.dkimFound + ' selector' + (ctx.dkimFound > 1 ? 's' : '') + ' found' : 'none found') + '.',
       checks: checks, body: ['MX', 'SPF', 'DMARC', 'DKIM', 'STS'].map(function (k) { return ctx.parts[k] || ''; }).join(''),
@@ -454,5 +454,6 @@
       actions: ctx.actions.length ? ctx.actions : ['Nothing urgent. Keep an eye on DMARC aggregate reports for unknown senders, and re-check after adding a new email service.'],
       docs: DOCS
     });
+    if (window.KT_REP) KT_REP.attach(sec, { domain: ctx.host, mode: 'mail' });
   }
 })();

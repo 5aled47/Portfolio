@@ -9,9 +9,10 @@
      - RIPEstat maxmind-geo-lite (approximate location of other addresses)
      - published address lists of Cloudflare, Fastly, Amazon CloudFront and Google Cloud
      - the Tor Project exit list (downloaded whole, so the address is not sent anywhere)
-     - only when asked (reputation: true): the SpamCop blocklist, over DNS
+     - only when asked (reputation: true): the IP blocklists in blacklist.js, over DNS
    Private and reserved addresses get no outside lookups at all. Nothing is stored or logged. */
 import { v4ToInt, expand6, isPublicIPv4, isPublicIPv6, doh, ScanError } from './net.js';
+import { checkIP, notChecked } from './blacklist.js';
 
 const UA = 'KhaledBarbar-IPDiagnostics/1.0 (+https://khaledbarbar.me/tools/my-ip/)';
 const TTL_LISTS = 12 * 3600 * 1000, TTL_TOR = 3600 * 1000;
@@ -229,23 +230,11 @@ export async function torExit(ctx, p) {
   const tor = await cached(ctx, 'tor', TTL_TOR, async () => new Set((await getText(ctx, 'https://check.torproject.org/torbulkexitlist', 200000)).split(/\s+/).filter(Boolean).map(x => { try { return parseIP(x).ip; } catch { return x; } })));
   return tor ? { listed: tor.has(p.ip), size: tor.size } : { error: true };
 }
-/* SpamCop: a DNS query that contains the address, so it is only made when the visitor asks for it. */
-export async function reputation(ctx, p) {
-  const out = { spamcop: null };
-  if (p.version === 4) {
-    try {
-      const r = await doh(ctx, p.ip.split('.').reverse().join('.') + '.bl.spamcop.net', 'A');
-      const a = r.answers.filter(x => x.type === 1).map(x => x.data);
-      out.spamcop = r.status === 3 || !a.length ? { listed: false } : a.includes('127.0.0.2') ? { listed: true } : { error: true };
-    } catch { out.spamcop = { error: true }; }
-  } else out.spamcop = { notApplicable: true };
-  return out;
-}
-
+/* IP blocklists (src/blacklist.js): DNS queries that contain the address, so only made when the visitor asks. */
 /* ---------- the whole diagnosis ---------- */
 const settle = async (fn, errors, label) => { try { return await fn(); } catch { errors.push(label); return null; } };
 
-export async function diagnose(ctx, { ip, self, cf, wantReputation }) {
+export async function diagnose(ctx, { ip, self, cf, wantReputation, env = {} }) {
   const p = parseIP(ip);
   const res = { ip: p.ip, version: p.version, self: !!self, scope: p.public ? 'public' : 'private', errors: [] };
   if (!p.public) return res;              /* private, reserved, documentation...: nothing to look up */
@@ -265,6 +254,6 @@ export async function diagnose(ctx, { ip, self, cf, wantReputation }) {
   res.tor = await settle(() => torExit(ctx, p), E, 'Tor exit list');
   res.classification = (res.tor && res.tor.listed) ? { type: 'tor', provider: 'Tor network', basis: 'Listed on the Tor Project\u2019s current exit-node list', confidence: 'confirmed' }
     : await settle(() => classify(ctx, p, res.network, rev && rev.names), E, 'network type') || { type: 'unknown', confidence: 'unknown', basis: 'Could not be determined' };
-  if (wantReputation) res.reputation = await settle(() => reputation(ctx, p), E, 'reputation');
+  if (wantReputation) { const b = await settle(() => checkIP(ctx, p, env), E, 'blocklists'); if (b) res.blocklists = { results: b.results, notChecked: notChecked(env) }; }
   return res;
 }

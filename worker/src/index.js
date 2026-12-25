@@ -9,7 +9,8 @@
    The token is an HMAC-signed record of the validated target, so later steps can only touch the site that
    passed validation in /start, and only for 15 minutes. (It is not tied to the visitor's IP address: browsers
    switch between IPv4 and IPv6 and mobile networks mid-scan.) Nothing is stored and URLs are not logged.
-   Also serves POST /v1/ip {ip?, reputation?} for the IP diagnostics tool (src/ip.js, own rate limits). */
+   Also serves POST /v1/ip {ip?, reputation?} for the IP diagnostics tool (src/ip.js, own rate limits), and
+   POST /v1/reputation {domain, mode: web|mail} for blacklist checks in other tools (src/blacklist.js). */
 import { parseTarget, makeCtx, ScanError, setTestHosts } from './net.js';
 import { overLimit } from './limiter.js';
 import { discover } from './discover.js';
@@ -19,6 +20,7 @@ import { intel } from './intel.js';
 import { dnsChecks } from './dns.js';
 import { publicError } from './findings.js';
 import { diagnose } from './ip.js';
+import { reputation, reputationFindings } from './blacklist.js';
 
 const TOKEN_TTL = 15 * 60;
 const MAX_BODY = 32 * 1024;
@@ -32,7 +34,9 @@ const LIMIT_MSG = {
   step: 'Too many requests. Wait a minute and try again.',
   daily: 'The scanner has reached its daily limit. Please try again tomorrow.',
   ip: 'Too many lookups from your connection. Wait a minute and try again.',
-  ipDaily: 'The IP lookup has reached its daily limit. Please try again tomorrow.'
+  ipDaily: 'The IP lookup has reached its daily limit. Please try again tomorrow.',
+  rep: 'Too many blacklist checks from your connection. Wait a minute and try again.',
+  repDaily: 'The blacklist check has reached its daily limit. Please try again tomorrow.'
 };
 
 function corsHeaders(req, env) {
@@ -85,7 +89,7 @@ export default {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/v1/health')) {
       return json({ service: 'WordPress Security Check API', version: VERSION, ready: !!(env.SCAN_TOKEN_KEY && env.SCAN_TOKEN_KEY.length >= 32), docs: 'https://khaledbarbar.me/tools/wp-security-check/' }, 200, cors);
     }
-    if (req.method !== 'POST' || !(url.pathname.startsWith('/v1/scan/') || url.pathname === '/v1/ip')) return fail('not_found', 'Not found.', 404, cors);
+    if (req.method !== 'POST' || !(url.pathname.startsWith('/v1/scan/') || url.pathname === '/v1/ip' || url.pathname === '/v1/reputation')) return fail('not_found', 'Not found.', 404, cors);
     if (!cors['access-control-allow-origin']) return fail('forbidden_origin', 'This API only answers the scanner on khaledbarbar.me.', 403, cors);
     if (!env.SCAN_TOKEN_KEY || env.SCAN_TOKEN_KEY.length < 32) return fail('config', 'The scanner is not configured yet.', 503, cors);
     const ip = req.headers.get('cf-connecting-ip') || 'local';
@@ -107,13 +111,27 @@ export default {
         if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, { ...cors, 'retry-after': refused === 'ipDaily' ? '3600' : '60' });
         const own = body.ip == null || String(body.ip).trim() === '';
         if (own && ip === 'local') return fail('invalid_ip', 'Your address could not be read.', 400, cors);
-        const ctx = makeCtx({ budget: 30, maxMs: 15000 });
-        const r = await diagnose(ctx, { ip: own ? ip : body.ip, self: own, cf: own ? req.cf : null, wantReputation: body.reputation === true });
+        const ctx = makeCtx({ budget: 40, maxMs: 15000 });
+        const r = await diagnose(ctx, { ip: own ? ip : body.ip, self: own, cf: own ? req.cf : null, wantReputation: body.reputation === true, env });
         return json({ ...r, requests: ctx.used }, 200, cors);
       } catch (e) {
         const known = e instanceof ScanError;
         if (!known) console.error('ip lookup failed', e && e.name);
         return fail(known ? e.code : 'internal', known ? e.message : publicError(e), known && e.code === 'invalid_ip' ? 400 : known ? 502 : 500, cors);
+      }
+    }
+
+    if (url.pathname === '/v1/reputation') {
+      try {
+        const refused = await overLimit(env, [{ rule: 'rep', key: await ipKey(env, ip) }, { rule: 'repDaily', key: 'all' }]);
+        if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, { ...cors, 'retry-after': refused === 'repDaily' ? '3600' : '60' });
+        const ctx = makeCtx({ budget: 48, maxMs: 20000 });
+        const r = await reputation(ctx, { domain: body.domain, mode: body.mode }, env);
+        return json({ ...r, requests: ctx.used }, 200, cors);
+      } catch (e) {
+        const known = e instanceof ScanError;
+        if (!known) console.error('reputation failed', e && e.name);
+        return fail(known ? e.code : 'internal', known ? e.message : publicError(e), known && ['invalid_url', 'blocked_target'].includes(e.code) ? 400 : known ? 502 : 500, cors);
       }
     }
 
@@ -128,7 +146,7 @@ export default {
         const token = await signToken(env, { h: r.target.host, b: r.target.base, r: r.target.restRoot, w: !!r.wordpress.detected, e: Math.floor(Date.now() / 1000) + TOKEN_TTL });
         return json({ ...r, token, step, requests: ctx.used, scanner: VERSION }, 200, cors);
       }
-      if (!['exposure', 'surface', 'components', 'intel', 'dns'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
+      if (!['exposure', 'surface', 'components', 'intel', 'dns', 'reputation'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
       if (await overLimit(env, [{ rule: 'step', key: await ipKey(env, ip) }])) return fail('rate_limited', LIMIT_MSG.step, 429, { ...cors, 'retry-after': '60' });
       const t = await readToken(env, body.token);
       const sig = String(body.token).split('.').pop().slice(0, 32);
@@ -141,6 +159,7 @@ export default {
       else if (step === 'surface') r = t.w ? await surface(ctx, tgt) : { checks: [] };
       else if (step === 'components') r = t.w ? await components(ctx, tgt, body.components) : { components: [] };
       else if (step === 'intel') r = await intel(ctx, { wordpressDetected: t.w, wordpress: body.wordpress, components: t.w ? body.components : [], includeCore: body.includeCore !== false });
+      else if (step === 'reputation') r = { checks: reputationFindings(await reputation(ctx, { domain: t.h, mode: 'web' }, env)) };
       else r = await dnsChecks(ctx, tgt);
       return json({ ...r, step, requests: ctx.used }, 200, cors);
     } catch (e) {

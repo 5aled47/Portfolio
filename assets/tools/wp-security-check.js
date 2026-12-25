@@ -12,9 +12,9 @@
   var STATUS_LABEL = { issue: 'Issue detected', warning: 'Warning', info: 'Observation', pass: 'Passed', not_verified: 'Not verified', na: 'Not applicable', error: 'Scan error' };
   var CONF_LABEL = { confirmed: 'Confirmed', high: 'High confidence', possible: 'Possible', unknown: 'Unknown', not_detected: 'Not detected' };
   var CAT = { wordpress: 'WordPress core', components: 'Plugins and themes', vulnerabilities: 'Known vulnerabilities', exposure: 'Exposed files', rest: 'REST API and users',
-    login: 'Login', endpoints: 'XML-RPC and endpoints', https: 'HTTPS', headers: 'Security headers', javascript: 'Scripts and libraries', disclosure: 'Information disclosure', dns: 'DNS', email: 'Email domain' };
+    login: 'Login', endpoints: 'XML-RPC and endpoints', https: 'HTTPS', headers: 'Security headers', javascript: 'Scripts and libraries', disclosure: 'Information disclosure', dns: 'DNS', email: 'Email domain', reputation: 'Blacklist and reputation' };
   var STEPS = [['start', 'Find WordPress, its version, plugins and themes'], ['exposure', 'Check for exposed sensitive files'], ['surface', 'Check users, login page and XML-RPC'],
-    ['components', 'Read plugin and theme versions'], ['intel', 'Match versions against known vulnerabilities'], ['dns', 'Check DNS and the email domain']];
+    ['components', 'Read plugin and theme versions'], ['intel', 'Match versions against known vulnerabilities'], ['dns', 'Check DNS and the email domain'], ['reputation', 'Check domain and IP blacklists']];
   var running = false, last = null, lastUrl = null;
   var WPORG_MSG = 'WordPress.org could not be reached for some components, so update status is incomplete.';
 
@@ -54,6 +54,9 @@
       setStep('start', 'done', s.wordpress.detected ? 'WordPress found' : 'WordPress not detected');
       var token = s.token, wp = s.wordpress.detected;
       var dnsP = post('dns', { token: token }).then(count).then(function (d) { add(res, d.checks); setStep('dns', 'done'); }, function (e) { stepFail(res, 'dns', e); });
+      setStep('reputation', 'run');
+      var repP = post('reputation', { token: token }).then(count).then(function (d) { add(res, d.checks); setStep('reputation', 'done'); }, function (e) { stepFail(res, 'reputation', e); });
+      dnsP = Promise.all([dnsP, repP]);
       if (!wp) {
         ['exposure', 'surface', 'components'].forEach(function (id) { setStep(id, 'skip', 'not WordPress'); });
         setStep('intel', 'skip', 'not WordPress');
@@ -100,7 +103,7 @@
   function stepFail(res, id, e) {
     setStep(id, 'fail');
     var name = (STEPS.filter(function (s) { return s[0] === id; })[0] || [id, id])[1];
-    res.checks.push({ id: 'step-' + id, category: id === 'dns' ? 'dns' : id === 'intel' ? 'vulnerabilities' : id === 'components' ? 'components' : id === 'surface' ? 'login' : 'exposure',
+    res.checks.push({ id: 'step-' + id, category: id === 'dns' ? 'dns' : id === 'reputation' ? 'reputation' : id === 'intel' ? 'vulnerabilities' : id === 'components' ? 'components' : id === 'surface' ? 'login' : 'exposure',
       title: name + ': could not finish', status: 'error', description: e.message });
     res.limits.push(name + ': ' + e.message);
   }

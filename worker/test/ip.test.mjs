@@ -66,7 +66,7 @@ test('a public address: ASN, owner, reverse DNS with forward check, location, cl
   assert.deepEqual(r.reverse.names, ['modemcable010.0-0-203.example.ca']); assert.equal(r.reverse.forwardConfirmed, true);
   assert.equal(r.location.city, 'Montreal'); assert.match(r.location.source, /GeoLite2/);
   assert.equal(r.classification.type, 'isp'); assert.equal(r.classification.confidence, 'possible');
-  assert.equal(r.tor.listed, false); assert.equal(r.reputation, undefined, 'SpamCop only on request');
+  assert.equal(r.tor.listed, false); assert.equal(r.blocklists, undefined, 'blocklists only on request');
   assert.ok(!f.seen.some(u => u.includes('spamcop')), 'no blocklist query unless asked');
   assert.deepEqual(r.errors, []);
 });
@@ -82,12 +82,13 @@ test('published lists beat ASN guesses; ASN table; Tor', async () => {
   assert.equal(tor.classification.type, 'tor'); assert.equal(tor.tor.listed, true);
 });
 
-test('reputation on request; SpamCop not applicable to IPv6', async () => {
-  const f = net({ dns: { '1.101.220.185.bl.spamcop.net A': [{ type: 1, data: '127.0.0.2', TTL: 60 }] } });
+test('blocklists only on request; IPv6 not applicable', async () => {
+  const f = net({ dns: { '1.101.220.185.bl.spamcop.net A': [{ type: 1, data: '127.0.0.2', TTL: 60 }], '2.0.0.127.bl.spamcop.net A': [{ type: 1, data: '127.0.0.2', TTL: 60 }] } });
   const r = await diagnose(ctxOf(f), { ip: '185.220.101.1', wantReputation: true });
-  assert.equal(r.reputation.spamcop.listed, true);
+  assert.equal(r.blocklists.results.find(x => x.id === 'spamcop').state, 'listed');
+  assert.ok(r.blocklists.notChecked.length > 0);
   const r6 = await diagnose(ctxOf(net()), { ip: '2a04:4e40::1', wantReputation: true });
-  assert.equal(r6.reputation.spamcop.notApplicable, true); assert.equal(r6.classification.provider, 'Fastly');
+  assert.ok(r6.blocklists.results.every(x => x.state === 'na')); assert.equal(r6.classification.provider, 'Fastly');
 });
 
 test('a failing source is reported, not fatal; RDAP falls back', async () => {

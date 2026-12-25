@@ -4,20 +4,28 @@
   "lead": "See who a domain is registered with, when it was created and when it expires, its status codes and its name servers, straight from the registry's RDAP service (the modern replacement for WHOIS).",
   "runs": "api",
   "keywords": [
-    "whois",
-    "rdap",
-    "domain",
-    "registrar",
-    "expiry",
-    "expiration",
-    "renewal",
-    "domain status",
+    "blacklist",
+    "blocklist",
     "clientTransferProhibited",
-    "serverHold",
-    "redemption period",
-    "name servers",
+    "dnsbl",
     "dnssec",
-    "transfer lock"
+    "domain",
+    "domain reputation",
+    "domain status",
+    "expiration",
+    "expiry",
+    "malware",
+    "name servers",
+    "phishing",
+    "rdap",
+    "redemption period",
+    "registrar",
+    "renewal",
+    "reputation",
+    "serverHold",
+    "spam blacklist",
+    "transfer lock",
+    "whois"
   ],
   "privacy": "Runs in your browser. The domain name is sent to IANA (for the list of RDAP servers), to the registry's RDAP service and, for some domains, the registrar's, and to Cloudflare's public DNS for the live name servers. Nothing is stored.",
   "docs": [
@@ -42,5 +50,8 @@
     "dns-lookup",
     "ttl-planner",
     "ssl-checker"
+  ],
+  "scripts": [
+    "/assets/tools/reputation.js"
   ]
 }

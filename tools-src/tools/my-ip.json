@@ -11,6 +11,7 @@
     "cdn",
     "country",
     "datacenter",
+    "dnsbl",
     "geolocation",
     "hosting provider",
     "ip",
@@ -26,7 +27,9 @@
     "ptr",
     "public ip",
     "rdap",
+    "reputation",
     "reverse dns",
+    "spam blacklist",
     "tor",
     "vpn check",
     "what is my ip",
@@ -47,7 +50,8 @@
     }
   ],
   "scripts": [
-    "/assets/tools/my-ip-data.js"
+    "/assets/tools/my-ip-data.js",
+    "/assets/tools/reputation.js"
   ],
   "related": [
     "dns-lookup",

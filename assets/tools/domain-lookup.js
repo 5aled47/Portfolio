@@ -172,11 +172,12 @@
     var summary = (regName ? 'Registrar: ' + K.esc(regName.replace(/\.$/, '')) + '. ' : '') + (expires ? 'Expires ' + K.fmtDate(expires) + ' (' + ago(expires) + ').' : '') + (trimmed ? ' Looked up the registered domain for ' + K.esc(input) + '.' : '');
     if (!actions.length) actions.push('Nothing urgent. Keep auto-renew on and the registrant email address current: registrars send renewal and verification notices there.');
 
-    K.report(out, {
+    var sec = K.report(out, {
       status: status, title: K.esc(title), summary: summary, checks: checks, body: body,
       explain: '<p>This comes from the registry\u2019s RDAP service, the authoritative record of the registration. Thin registries such as .com and .net keep only the registrar, dates, status and name servers; the registrar holds the rest' + (reg ? (reg.ok ? ', and its RDAP server was read too' : '') : '') + '. Contact details are usually redacted for privacy.</p><p>Live name servers come from Cloudflare\u2019s resolver and reflect the NS records inside the zone. They should match the delegation at the registry.</p>',
       actions: actions, docs: DOCS
     });
+    if (window.KT_REP && !gone.length) KT_REP.attach(sec, { domain: domain, mode: 'web' });
   }
 
   function dnsBody(l) {
@@ -190,7 +191,7 @@
 
   function unsupported(domain, input, trimmed, l) {
     var tld = domain.split('.').pop(), ns = liveNS(l), nx = l[0].ok && l[0].rcodeName === 'NXDOMAIN';
-    K.report(out, {
+    var sec = K.report(out, {
       status: 'info', title: 'RDAP isn\u2019t available for .' + K.esc(tld),
       summary: 'The .' + K.esc(tld) + ' registry is not on IANA\u2019s list of RDAP services, so registration details can\u2019t be read from a browser. Live DNS below still shows whether ' + K.esc(domain) + ' is in use.',
       checks: [
@@ -203,6 +204,7 @@
       actions: ['Look the domain up on <a href="' + icann(domain) + '" target="_blank" rel="noopener">ICANN Lookup</a>, which falls back to WHOIS where it can, or on the registry\u2019s own WHOIS page.', 'For expiry and status, the registrar account where the domain is managed is the most reliable source.'],
       docs: DOCS
     });
+    if (window.KT_REP && ns.length) KT_REP.attach(sec, { domain: domain, mode: 'web' });
   }
 
   function notFound(domain, base, l) {

@@ -1,7 +1,7 @@
 /* What Is My IP & IP Diagnostics.
    On load: the visitor's address from /cdn-cgi/trace on this site's own CDN (no lookup service).
    "Run diagnostics": POST /v1/ip on the toolkit API (worker/src/ip.js) for network, owner, reverse DNS,
-   location, network type, Tor and (if ticked) SpamCop. Another address can be given; it goes in the link.
+   location, network type, Tor and (if ticked) IP blocklists, drawn by reputation.js. Another address can be given; it goes in the link.
    Map and place names come from my-ip-data.js. */
 (function () {
   'use strict';
@@ -137,12 +137,12 @@
     } else if (rv) checks.push({ status: 'info', title: 'No reverse DNS name', detail: 'Normal for many home and cloud addresses. A mail server needs one, or receiving servers may reject its mail.' });
 
     if (r.tor && !r.tor.error && cls.type !== 'tor') checks.push({ status: 'ok', title: 'Not a Tor exit node', detail: 'Checked against the Tor Project\u2019s current list of ' + r.tor.size + ' exit addresses.' });
-    var sc = r.reputation && r.reputation.spamcop;
-    if (sc) {
-      if (sc.notApplicable) checks.push({ status: 'info', title: 'SpamCop: not applicable', detail: 'SpamCop only lists IPv4 addresses.' });
-      else if (sc.error) checks.push({ status: 'info', title: 'SpamCop: no answer', detail: 'The blocklist didn\u2019t give a usable answer. Try again later.' });
-      else if (sc.listed) checks.push({ status: 'fail', title: 'Listed on the SpamCop blocklist', detail: 'Mail sent from this address was recently reported as spam. Listings expire on their own about 24 hours after the reports stop. Find and stop the source first (a compromised account, form or script).' });
-      else checks.push({ status: 'ok', title: 'Not on the SpamCop blocklist', detail: 'No recent spam reports for this address.' });
+    var bl = r.blocklists, blc = bl && window.KT_REP ? KT_REP.count(bl.results) : null;
+    if (blc) {
+      if (blc.listed) checks.push({ status: 'fail', title: 'Listed on ' + blc.listed + ' IP blocklist' + (blc.listed > 1 ? 's' : ''), detail: 'Mail from this address is likely to be rejected or junked. Details and removal links are below.' });
+      else if (blc.minor) checks.push({ status: 'warn', title: 'Listed on ' + blc.minor + ' minor blocklist' + (blc.minor > 1 ? 's' : ''), detail: 'Smaller or aggressive lists that few large providers use. Details below.' });
+      else if (blc.clean) checks.push({ status: 'ok', title: 'Not on the ' + blc.clean + ' IP blocklists checked', detail: blc.unknown ? blc.unknown + ' couldn\u2019t be checked. ' : 'See the list below.' });
+      else checks.push({ status: 'info', title: 'IP blocklists: not applicable or unable to check', detail: r.version === 6 ? 'The free blocklists only cover IPv4 addresses.' : 'None of the lists gave a usable answer.' });
     }
     if (r.errors && r.errors.length) checks.push({ status: 'info', title: 'Some sources didn\u2019t answer', detail: 'Missing: ' + K.esc(r.errors.join(', ')) + '. The rest of the report is complete.' });
 
@@ -162,19 +162,20 @@
       ['Reverse DNS names', rv && rv.names && rv.names.length > 1 ? rv.names.map(function (x) { return '<span class="mono">' + K.esc(x) + '</span>'; }).join('<br>') : '']
     ];
     var srcs = ['Team Cymru (network)', 'RDAP' + (o.source && o.source !== 'RDAP' ? ' via ' + o.source.replace(/^RDAP \(|\)$/g, '') : '') + ' (owner)', self ? 'this site\u2019s network (location)' : 'MaxMind GeoLite2 via RIPEstat (location)', 'published provider address lists', 'Tor Project exit list'];
-    if (r.reputation) srcs.push('SpamCop');
+    if (bl) srcs.push('IP blocklists listed below');
     var limits = '<div class="ipnote"><h3>What this can and can\u2019t tell you</h3><ul>'
-      + '<li><strong>Reputation:</strong> only the Tor exit list' + (r.reputation ? ' and SpamCop are' : ' is (tick SpamCop for a blocklist check)') + ' checked. Spamhaus and commercial reputation databases aren\u2019t, so an address that looks clean here can still be blocked elsewhere.</li>'
+      + '<li><strong>Reputation:</strong> only the Tor exit list' + (bl ? ' and the IP blocklists below are' : ' is (tick the blocklist option for spam lists)') + ' checked. Spamhaus and commercial reputation databases aren\u2019t, so an address that looks clean here can still be blocked elsewhere.</li>'
       + '<li><strong>VPNs:</strong> no free source can say for sure whether an address is a VPN. A cloud or hosting network is where most VPNs and proxies run, but servers do too.</li>'
       + '<li><strong>Location:</strong> from geolocation databases, often a city or more off, and usually where the provider registered the address rather than where the person is.</li>'
       + '<li><strong>Network type:</strong> reliable when the address is on a provider\u2019s published list; otherwise an educated guess from the network and reverse DNS names.</li>'
       + '</ul><p class="muted">Sources: ' + K.esc(srcs.join(', ')) + '.</p></div>';
 
     K.report(out, {
-      status: sc && sc.listed ? 'warn' : 'info', badge: self ? 'Your IP' : 'IP diagnostics',
+      status: blc && blc.listed ? 'warn' : 'info', badge: self ? 'Your IP' : 'IP diagnostics',
       title: self ? 'Your public IP address' : 'IP address ' + K.esc(r.ip),
       summary: (n.name || o.holder ? 'Belongs to ' + K.esc(o.holder || n.name) + (n.asn ? ' (AS' + n.asn + ')' : '') + '. ' : '') + (l && placeOf(l) ? 'Approximately in ' + K.esc(placeOf(l)) + '.' : ''),
-      body: ipBlock(r.ip) + K.checks(checks) + mapFor(l, d && (d.loc || '').toUpperCase()) + K.kv(rows) + limits,
+      body: ipBlock(r.ip) + K.checks(checks) + mapFor(l, d && (d.loc || '').toUpperCase()) + K.kv(rows)
+        + (bl && window.KT_REP ? '<section class="bl" aria-labelledby="bl-ip"><h3 id="bl-ip">Blacklist &amp; reputation</h3>' + KT_REP.ipRows(bl.results) + KT_REP.notChecked(bl.notChecked) + '</section>' : '') + limits,
       share: !self
     });
   }

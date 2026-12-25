@@ -487,6 +487,16 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   when ticked. Lookups are a visible step, never automatic for the visitor's own address; the owner approved
   this. Keep the "What this can and can't tell you" box: no VPN verdicts, Spamhaus is not queried (it refuses
   public resolvers; it would need a DQS key). Another IP goes in the link (`?ip=`); the visitor's own never does.
+- **Blacklist & reputation** is one shared check, not a tool of its own: `worker/src/blacklist.js` on the Worker,
+  `assets/tools/reputation.js` + `.bl` styles in `tools.css` on the page. Used by the Domain Registration Lookup
+  (domain + website IPs, `POST /v1/reputation` mode web), the Email Authentication Checker (domain + MX and
+  single SPF addresses, mode mail), IP Diagnostics (IP lists, when ticked) and the WordPress scanner (its
+  `reputation` step, findings in the "Blacklist and reputation" category). Free lists that answer public
+  resolvers only: SpamCop, PSBL, Mailspike, UCEPROTECT L1, GBUdb Truncate, DroneBL, NordSpam (IP); Cloudflare's
+  1.1.1.2 malware/phishing filter and NordSpam DBL (domain). Spamhaus (secret `SPAMHAUS_DQS_KEY`) and Google
+  Safe Browsing (secret `GSB_API_KEY`) switch on only when their keys are set. Never fall back to another
+  resolver for a DNSBL, keep the per-list self-test, and show failures as "unable to check", never as clean.
+  Keep the "not checked" note: the coverage is partial. CDN addresses are skipped (shared by many sites).
 - **Sections.** DNS & Domains, IP & Networking (What is my IP, Subnet Calculator), Email & Deliverability,
   SSL & Security, WordPress, Server Configuration, Troubleshooting Guides, Utilities. The owner removed the
   Performance section (PageSpeed, Cache-Control) and the PHP-FPM calculator: don't bring them back unasked.

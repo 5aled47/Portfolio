@@ -47,11 +47,11 @@
   /* scroll-spy: active nav item + per-section background color shift */
   var scenes = {
     home:'#0b0b0d', about:'#0c0d12', experience:'#0b0c11', work:'#0a0e10',
-    expertise:'#0d0c12', projects:'#0e0d0a', latest:'#0c0d12', 'how-i-work':'#0b0e0d', says:'#0d0c0f', beyond:'#0e0b10'
+    toolkit:'#0e0d0a', expertise:'#0d0c12', projects:'#0e0d0a', latest:'#0c0d12', 'how-i-work':'#0b0e0d', says:'#0d0c0f', beyond:'#0e0b10'
   };
   var pops = {
     home:'#5b84ff', about:'#ff5e3a', experience:'#5b84ff', work:'#2bb8d6',
-    expertise:'#a876ff', projects:'#f2b13c', latest:'#5b84ff', 'how-i-work':'#28e08c', says:'#e8c873', beyond:'#ff4f87'
+    toolkit:'#f2b13c', expertise:'#a876ff', projects:'#f2b13c', latest:'#5b84ff', 'how-i-work':'#28e08c', says:'#e8c873', beyond:'#ff4f87'
   };
   var vivid = ['#5b84ff','#2bb8d6','#a876ff','#28e08c','#ff5e3a'];
   var vIdx = 0;

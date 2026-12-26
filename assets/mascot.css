@@ -4,6 +4,9 @@
 .bolt img{display:block;width:auto;flex:none;max-width:min(100%,62vw);object-fit:contain;}
 /* sized by height, so Bolt is the same size in every scene whatever props he has */
 .bolt--xs img{height:120px;} .bolt--sm img{height:160px;} .bolt--md img{height:200px;}
+/* lg: a featured project's illustration, wide scene; it scales down with its column instead of overflowing */
+.bolt--lg img{height:auto;width:100%;max-width:min(100%,500px);}
+.bolt--stack.bolt--lg{max-width:none;width:100%;}
 .bolt--row{flex-direction:row;align-items:center;}
 .bolt--stack{flex-direction:column;align-items:center;text-align:center;max-width:220px;}
 .bolt--start{justify-content:flex-start;} .bolt--center{justify-content:center;} .bolt--end{justify-content:flex-end;}
@@ -24,6 +27,7 @@
 @media (max-width:640px){
   .bolt--hide-phone{display:none;}
   .bolt--xs img{height:96px;} .bolt--sm img{height:120px;} .bolt--md img{height:150px;}
+  .bolt--lg img{max-width:min(100%,380px);}
   .bolt__cap{font-size:13.5px;}
   .bolt--head{align-self:flex-start;}
   .bolt--head.bolt--stack{flex-direction:row;text-align:left;max-width:none;}

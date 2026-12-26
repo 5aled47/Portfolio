@@ -22,6 +22,34 @@ export const SCENES = [
       + P('M392 240 L548 240 L574 264 L548 288 L392 288 Z', { fill: C.white }) + O(416, 264, 11, C.green, { w: 3.5 }) + P('M438 258 L520 258 M438 272 L490 272', { stroke: C.mid, w: 5 })
       + bolt({ face: 'happy', look: [8, 0], tilt: 4, armL: { to: [92, 156], via: [96, 236] }, armR: { to: [362, 196] } }) },
 
+  /* the Hosting Toolkit feature (homepage + project page): five familiar checks flow into one organized
+     dashboard, and Bolt presents the result. Drawn in page coordinates; Bolt is moved right by 400. */
+  { id: 'automation', vb: [32, 0, 699, 425], alt: 'Bolt presenting an organized diagnostic dashboard. Five familiar checks, DNS, email, a certificate, WordPress and a server, flow into it along dotted lines and come out as a tidy list of results.',
+    svg: () => {
+      const ins = [[70, 74], [70, 148], [70, 222], [70, 296], [70, 370]];
+      const env = (x, y) => R(x - 15, y - 11, 30, 22, 4, C.white, { w: 3.5 }) + P(`M${x - 13} ${y - 8} L${x} ${y + 2} L${x + 13} ${y - 8}`, { w: 3 });
+      const wp = (x, y) => O(x, y, 15, C.blueL, { w: 3.5 }) + P(`M${x - 10} ${y - 6} L${x - 5} ${y + 8} L${x} ${y - 2} L${x + 5} ${y + 8} L${x + 10} ${y - 6}`, { w: 3 });
+      const icons = [ICON.globe, env, ICON.lock, wp, ICON.server];
+      /* where each flow line meets the dashboard */
+      const ends = [[196, 168], [196, 194], [196, 220], [196, 246], [196, 272]];
+      const flows = ins.map(([x, y], i) => P(`M${x + 28} ${y} C${x + 82} ${y} ${ends[i][0] - 60} ${ends[i][1]} ${ends[i][0]} ${ends[i][1]}`, { stroke: C.siteL, w: 3.5, dash: '2 9' })).join('');
+      const rows = [C.green, C.green, C.amber, C.green, C.green].map((c, i) => {
+        const y = 162 + i * 28;
+        return O(226, y, 9, c, { w: 3 }) + P(`M246 ${y} L${[318, 300, 330, 292, 312][i]} ${y}`, { stroke: C.mid, w: 6 });
+      }).join('');
+      const tiles = [[352, 154, C.site], [398, 154, C.blueL], [352, 200, C.soft], [398, 200, C.site], [352, 246, C.blueL], [398, 246, C.soft]]
+        .map(([x, y, c]) => R(x, y, 36, 36, 8, c, { w: 3.5 })).join('');
+      const dash = R(310, 336, 26, 44, 6, C.mid, { w: 4 }) + E(323, 386, 58, 10, C.mid, { w: 4 })
+        + R(190, 106, 266, 236, 18) + R(190, 106, 266, 34, 14, C.soft, { w: 4 }) + P('M193 138 L453 138', { w: 4 })
+        + O(212, 123, 5, C.red, { stroke: null }) + O(228, 123, 5, C.amber, { stroke: null }) + O(244, 123, 5, C.green, { stroke: null })
+        + rows + P('M338 150 L338 286', { stroke: C.soft, w: 3 }) + tiles
+        + R(206, 300, 234, 26, 8, C.visor, { w: 3.5 }) + P('M220 313 L226 319 L236 307', { stroke: C.green, w: 3.5 }) + P('M246 313 L330 313', { stroke: C.cyan, w: 4, op: 0.8 });
+      return shadow(323, 150) + shadow(600, 110) + flows
+        + ins.map(([x, y], i) => node(x, y, 24, icons[i](x, y))).join('')
+        + dash + spark(474, 96, 0.9) + spark(500, 132, 0.55, C.cyan)
+        + G('translate(400 0)', bolt({ face: 'happy', look: [-8, 0], tilt: -4, armL: { to: [58, 196], via: [92, 236] } }));
+    } },
+
   { id: 'explorer', vb: [69, -5, 290, 430], alt: 'Bolt studying an unfolded map with three milestones joined by a dotted path.',
     svg: () => shadow(200, 110)
       + bolt({ face: 'curious', look: [2, 7], tilt: 8, ...mapArms, held: mapPanels()

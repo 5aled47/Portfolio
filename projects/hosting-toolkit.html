@@ -1,0 +1,505 @@
+<!doctype html>
+<!-- Personal project page (Khaled Barbar portfolio): Hosting Toolkit. Built from projects/criterion.html
+     (cover, one .page per beat, dot rail from .page[data-label]). Amber accent = personal work.
+     Independent project: never imply it was built for an employer, and never state its benefits as measured
+     results. Keep the tool count in step with /tools/ (32 tools in 8 sections). The technology list names
+     only what the code confirms, and never the back-end platform (the owner keeps that off the site). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy: scripts, styles, fonts and images only from this site. Keep in sync with _headers and GIVE-THIS-TO-YOUR-AI.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Hosting Toolkit: making recurring troubleshooting more efficient · Khaled Barbar</title>
+<meta name="description" content="Hosting Toolkit is a self-initiated project by Khaled Barbar: 32 practical diagnostic tools and guided workflows across 8 areas of hosting and web infrastructure, built to turn recurring technical problems into reusable solutions.">
+<meta property="og:title" content="Hosting Toolkit: making recurring troubleshooting more efficient · Khaled Barbar">
+<meta property="og:description" content="32 practical diagnostic tools across 8 technical categories, built independently to turn recurring technical problems into reusable solutions.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaled Barbar">
+<link rel="canonical" href="https://khaledbarbar.me/projects/hosting-toolkit.html">
+<meta property="og:url" content="https://khaledbarbar.me/projects/hosting-toolkit.html">
+<meta property="og:image" content="https://khaledbarbar.me/assets/og/hosting-toolkit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Hosting Toolkit, an independent project by Khaled Barbar: recurring technical problems turned into reusable tools.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://khaledbarbar.me/assets/og/hosting-toolkit.jpg">
+
+<!-- ===== Analytics: drop your snippet here (same snippet as every other page). ===== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Hosting Toolkit: making recurring troubleshooting more efficient",
+  "description": "Hosting Toolkit is a self-initiated project by Khaled Barbar: 32 practical diagnostic tools and guided workflows across 8 areas of hosting and web infrastructure, built to turn recurring technical problems into reusable solutions.",
+  "inLanguage": "en",
+  "url": "https://khaledbarbar.me/projects/hosting-toolkit.html",
+  "mainEntityOfPage": "https://khaledbarbar.me/projects/hosting-toolkit.html",
+  "image": "https://khaledbarbar.me/assets/og/hosting-toolkit.jpg",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Person",
+    "@id": "https://khaledbarbar.me/#person",
+    "name": "Khaled Barbar",
+    "url": "https://khaledbarbar.me/",
+    "sameAs": [
+      "https://www.linkedin.com/in/kh-barbar/"
+    ]
+  },
+  "publisher": {
+    "@id": "https://khaledbarbar.me/#person"
+  },
+  "about": {
+    "@type": "CreativeWork",
+    "name": "Hosting Toolkit",
+    "url": "https://khaledbarbar.me/tools/",
+    "description": "A free collection of 32 hosting and web-infrastructure diagnostic tools and guided troubleshooting workflows."
+  },
+  "isPartOf": {
+    "@id": "https://khaledbarbar.me/#website"
+  }
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=59abbf599a">
+<link rel="stylesheet" href="/assets/mascot.css?v=4384d3eb39">
+
+<style>
+  :root{
+    --bg:#0e0d0a;--panel:#13161c;--ink:#f3f4f7;--muted:#9498a3;--line:#262833;
+    --accent:#f2b13c;--pop:#f2b13c;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg);}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;}
+  a{color:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--accent);color:#140e02;font-weight:600;padding:11px 18px;border-radius:8px;text-decoration:none;transition:top .18s ease;}
+  .skip:focus{top:12px;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:3px;}
+
+  /* ---- topbar ---- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;pointer-events:none;}
+  .topbar a,.topbar span{pointer-events:auto;}
+  .home{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:border-color .2s ease,color .2s ease;}
+  .home .ar{display:inline-block;transition:transform .2s ease;}
+  .home:hover{border-color:var(--pop);color:var(--pop);}
+  .home:hover .ar{transform:translateX(-4px);}
+  .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);background:rgba(10,13,16,.74);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
+
+  /* ---- right-side dot rail (auto-built from .page[data-label]) ---- */
+  .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:120;display:flex;flex-direction:column;gap:0;align-items:center;}
+  /* 24px touch target; the visible 9px dot is ::before */
+  .rail button{position:relative;width:24px;height:24px;border:0;border-radius:50%;background:transparent;cursor:pointer;padding:0;}
+  .rail button::before{content:"";position:absolute;left:7.5px;top:7.5px;width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid var(--muted);background:transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease;}
+  .rail button:hover::before{border-color:var(--pop);transform:scale(1.3);}
+  .rail button[aria-current="true"]::before{background:var(--pop);border-color:var(--pop);}
+  .rail button::after{
+    content:attr(data-label);position:absolute;right:26px;top:50%;transform:translateY(-50%);
+    white-space:nowrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+    color:var(--ink);background:rgba(10,13,16,.86);border:1px solid var(--line);border-radius:999px;
+    padding:5px 11px;opacity:0;pointer-events:none;transition:opacity .18s ease;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .rail button:hover::after,.rail button:focus-visible::after,.rail button[aria-current="true"]::after{opacity:1;}
+
+  /* ---- slides: natural scrolling, a full screen for the cover, content-sized after it.
+         Nothing is clipped: a long beat simply grows taller. ---- */
+  .page{
+    position:relative;min-height:74vh;overflow:clip;
+    display:flex;align-items:center;
+    padding:110px clamp(28px,7vw,120px) 96px;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .page.cover{min-height:100vh;min-height:100svh;overflow:hidden;}
+  .page__inner{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;}
+  .page__glow{position:absolute;z-index:0;pointer-events:none;width:64vw;height:64vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,var(--pop) 0%,transparent 66%);opacity:.12;filter:blur(54px);right:-13vw;top:-15vw;}
+  .page:not(.cover) .page__glow{top:auto;bottom:-30vw;right:-20vw;opacity:.07;}
+  /* decorative cover motif: a faint technical grid (CSS only, no image) */
+  .cover__bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 70% at 75% 30%,#000 0%,transparent 75%);mask-image:radial-gradient(70% 70% at 75% 30%,#000 0%,transparent 75%);}
+
+  .idx{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pop);margin-bottom:18px;display:flex;align-items:center;gap:12px;}
+  .idx .bar{width:34px;height:1px;background:color-mix(in srgb,var(--pop) 60%,transparent);}
+
+  .eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--pop);font-weight:600;margin-bottom:24px;}
+  .cover h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,6vw,72px);line-height:1.03;letter-spacing:-.035em;max-width:17ch;}
+  .cover .lead{margin-top:26px;font-size:clamp(18px,2vw,23px);color:#cfd5dd;max-width:52ch;line-height:1.5;}
+  .cover .meta-row{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--muted);}
+  .cover .meta-row .sep{width:4px;height:4px;border-radius:50%;background:var(--muted);align-self:center;}
+  .cover .meta-row b{color:var(--ink);font-weight:600;}
+  .stats{margin-top:38px;display:flex;flex-wrap:wrap;gap:14px;}
+  .stat{flex:0 1 auto;min-width:170px;border:1px solid color-mix(in srgb,var(--pop) 35%,var(--line));border-radius:14px;padding:16px 20px;background:color-mix(in srgb,var(--pop) 7%,rgba(10,13,16,.6));}
+  .stat--muted{border-color:var(--line);background:rgba(255,255,255,.02);}
+  .stat b{display:block;font-family:var(--display);font-weight:800;color:var(--pop);font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.05;}
+  .stat--muted b{color:#dfe2e8;}
+  .stat span{display:block;margin-top:6px;color:#b4b9c4;font-size:13.5px;line-height:1.4;max-width:24ch;}
+  .cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);}
+  .cue .ar{font-size:16px;color:var(--pop);}
+
+  h2.slide-h{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,46px);letter-spacing:-.03em;line-height:1.08;margin-bottom:20px;max-width:24ch;}
+  h3.slide-sub{font-family:var(--display);font-weight:700;font-size:clamp(17px,1.7vw,20px);letter-spacing:-.01em;margin:0 0 12px;color:#e3e5ea;}
+  .body{font-size:clamp(17px,1.6vw,19px);line-height:1.65;color:#cfd5dd;max-width:62ch;}
+  .body + .body{margin-top:1em;}
+  .body b{color:var(--ink);font-weight:600;}
+  .pts{list-style:none;margin:20px 0 0;display:flex;flex-direction:column;gap:12px;}
+  .pts li{position:relative;padding-left:22px;font-size:clamp(15px,1.45vw,17px);line-height:1.55;color:#c3c7d0;max-width:66ch;}
+  .pts li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--pop);}
+  .pts b{color:var(--ink);font-weight:600;}
+  .pullquote{margin-top:28px;padding:6px 0 6px 26px;border-left:3px solid var(--pop);font-family:var(--display);font-weight:600;font-size:clamp(20px,2.3vw,27px);line-height:1.34;letter-spacing:-.01em;color:var(--ink);max-width:34ch;}
+  .note{margin-top:22px;font-size:14px;color:var(--muted);max-width:66ch;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;}
+
+  /* my contribution vs the wider team */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+  .split__col{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel);}
+  .split__col--me{border-color:color-mix(in srgb,var(--pop) 45%,var(--line));background:color-mix(in srgb,var(--pop) 6%,var(--panel));}
+  .split__k{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+  .split__col--me .split__k{color:var(--pop);}
+  .split .pts{margin-top:14px;}
+  .split .pts li{font-size:15.5px;}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;width:100%;}
+
+  /* approach visuals */
+  .layers{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .layers li{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:rgba(255,255,255,.02);}
+  .layers li b{font-family:var(--display);font-weight:700;font-size:15px;}
+  .layers li span{font-size:12.5px;color:var(--muted);text-align:right;}
+  .layers li:first-child{border-color:color-mix(in srgb,var(--pop) 55%,var(--line));background:color-mix(in srgb,var(--pop) 9%,transparent);}
+  .layers li:first-child b{color:var(--pop);}
+  .layers__cap{margin-top:10px;font-size:12.5px;color:var(--muted);}
+  .stats + .body{margin-top:26px;}
+  .bars{display:flex;flex-direction:column;gap:22px;}
+  .bar__h{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d9dce3;font-weight:600;}
+  .bar__row{display:grid;grid-template-columns:64px 1fr 78px;align-items:center;gap:12px;margin-top:9px;font-size:12.5px;color:var(--muted);}
+  .bar__track{height:12px;border-radius:999px;background:rgba(255,255,255,.05);overflow:hidden;}
+  .bar__fill{display:block;height:100%;border-radius:999px;background:#5b6070;}
+  .bar__fill--after{background:var(--pop);}
+  .bar__v{font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);text-align:right;}
+  .conv{width:100%;height:auto;color:var(--pop);}
+  .conv .src{fill:#151922;stroke:#5b6070;stroke-width:1.2;}
+  .conv .ln{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:1.3;}
+  .conv .hub{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .conv text{font-family:var(--body);}
+
+  /* ---- case-study diagram (SVG, desktop and phone variants) ---- */
+  .diagram{margin:34px 0 0;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%);}
+  .diagram svg{display:block;width:100%;height:auto;color:var(--pop);}
+  .diagram .dg--sm{display:none;max-width:420px;margin:0 auto;}
+  .diagram figcaption{margin-top:16px;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:80ch;}
+  .dg text{font-family:var(--body);}
+  .dg .box{fill:#151922;stroke:#3a3f4d;stroke-width:1.2;}
+  .dg .box--hi{fill:color-mix(in srgb,currentColor 14%,#11141a);stroke:currentColor;stroke-width:1.6;}
+  .dg .box--res{fill:color-mix(in srgb,currentColor 9%,#11141a);stroke:currentColor;stroke-opacity:.6;stroke-width:1.3;}
+  .dg .box--src{fill:#13161d;stroke:#4a5060;}
+  .dg .t{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:16px;}
+  .dg .t--sm{font-size:15px;}
+  .dg .s{fill:#a7acb7;font-size:12.5px;}
+  .dg .s--sm{font-size:12.5px;}
+  .dg .s--xs{font-size:11px;fill:#8d929e;}
+  .dg .k{fill:currentColor;font-size:11px;font-weight:700;letter-spacing:.14em;}
+  .dg .k--muted{fill:#9498a3;}
+  .dg .num{fill:currentColor;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;}
+  .dg .n{fill:currentColor;font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.02em;}
+  .dg .v{fill:#f3f4f7;font-family:var(--display);font-weight:700;font-size:14px;}
+  .dg .ln{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.6;}
+  .dg .ln--thin{stroke-opacity:.28;stroke-width:1.1;}
+  .dg .ln--trace{stroke-opacity:.85;stroke-width:2;stroke-dasharray:5 6;}
+  .dg .ln--back{stroke:#9498a3;stroke-opacity:.6;stroke-dasharray:2 5;}
+  .dg .ah{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .dg .dot{fill:currentColor;}
+  .dg .track{fill:rgba(255,255,255,.06);}
+  .dg .bar--before{fill:#5b6070;}
+  .dg .bar--after{fill:currentColor;}
+  @media (max-width:700px){
+    .diagram .dg--lg{display:none;}
+    .diagram .dg--sm{display:block;}
+  }
+
+  /* close slide */
+  .page.close{min-height:64vh;}
+  .close .page__inner{text-align:center;}
+  .close h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,46px);letter-spacing:-.03em;margin-bottom:14px;}
+  .close .lead2{color:#b4b9c4;max-width:56ch;margin:0 auto;}
+  .more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:30px auto 0;max-width:820px;text-align:left;}
+  .more a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:rgba(255,255,255,.025);transition:border-color .2s ease,transform .2s ease;}
+  .more a:hover{border-color:var(--pop);transform:translateY(-3px);}
+  .more .co{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pop);}
+  .more .t{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;letter-spacing:-.015em;}
+  .more .go{margin-top:auto;font-size:13.5px;font-weight:600;color:#d4d7df;}
+  .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .backall{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 18px;transition:border-color .2s ease,color .2s ease,transform .2s ease;}
+  .backall:hover{border-color:var(--pop);color:var(--pop);transform:translateY(-2px);}
+  .close .sig{margin-top:26px;font-size:13px;color:var(--muted);}
+
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(5px);}}
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease;}
+    .reveal.in{opacity:1;transform:none;}
+    .cue .ar{animation:bob 1.8s ease-in-out infinite;}
+  }
+
+  @media (max-width:900px){
+    html{scroll-behavior:auto;}
+    html,body{overscroll-behavior:none;}
+    *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+    .rail{display:none !important;}
+    .home,.tag{background:rgba(19,22,28,.92);}
+    .tag{display:none;}
+    .topbar{padding:14px 15px;}
+    .page,.page.cover{min-height:0;padding:84px 22px 60px;align-items:flex-start;}
+    .page.cover{padding-top:96px;}
+    .page__glow{display:none;}
+    .cue{display:none !important;}
+    .twocol,.split,.more{grid-template-columns:1fr;}
+    .stat{flex:1 1 100%;}
+    .bar__row{grid-template-columns:52px 1fr 64px;}
+    .cover .meta-row{flex-direction:column;gap:6px;}
+    .cover .meta-row .sep{display:none;}
+  }
+
+  /* ---- Hosting Toolkit page ---- */
+  .cover .page__inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1160px;}
+  .cover h1{font-size:clamp(36px,4.8vw,62px);max-width:16ch;}
+  .cover__art{display:flex;justify-content:center;}
+  .cover .meta-row{flex-direction:column;gap:6px;}
+  .cover .meta-row .sep{display:none;}
+  .cover__art .bolt--flow{margin:0;}
+  .flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;}
+  .flow li{position:relative;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:var(--panel);}
+  .flow li:not(:last-child)::after{content:"";position:absolute;top:30px;right:-17px;width:16px;height:2px;background:var(--pop);opacity:.7;}
+  .flow__n{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--pop);}
+  .flow b{font-family:var(--display);font-size:17px;line-height:1.3;}
+  .flow__out{border-color:color-mix(in srgb,var(--pop) 50%,var(--line)) !important;background:color-mix(in srgb,var(--pop) 7%,var(--panel)) !important;}
+  .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;}
+  .ex a{display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel);transition:border-color .2s ease,transform .2s ease;}
+  .ex a:hover{border-color:var(--pop);transform:translateY(-3px);}
+  .ex__ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--pop);background:color-mix(in srgb,var(--pop) 12%,transparent);border:1px solid color-mix(in srgb,var(--pop) 35%,var(--line));}
+  .ex__ic svg{width:22px;height:22px;}
+  .ex__k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);}
+  .ex h3{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.01em;}
+  .ex p{font-size:14.5px;line-height:1.55;color:#c3c7d0;}
+  .ex__go{margin-top:auto;font-size:13.5px;font-weight:600;color:#d4d7df;}
+  .ex a:hover .ex__go{color:var(--pop);}
+  .golink{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-weight:600;font-size:15px;color:var(--pop);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--pop) 45%,transparent);padding-bottom:2px;}
+  .golink:hover{border-bottom-color:var(--pop);}
+  .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;}
+  .trio article{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--panel);}
+  .trio__n{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;color:var(--pop);}
+  .trio h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:6px 0 8px;}
+  .trio p{font-size:14.5px;line-height:1.6;color:#c3c7d0;}
+  .stack{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+  .stack__k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:4px;}
+  .stack ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .stack li{font-size:13px;color:#d0d4dc;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:rgba(255,255,255,.02);}
+  .reflect{border:1px dashed color-mix(in srgb,var(--pop) 50%,var(--line));border-radius:24px;padding:clamp(28px,5vw,56px);background:radial-gradient(90% 120% at 50% 0%,color-mix(in srgb,var(--pop) 11%,transparent),transparent 70%),rgba(255,255,255,.015);text-align:center;}
+  .reflect h2{max-width:26ch;margin:0 auto 20px;line-height:1.12;}
+  .reflect .body{margin:0 auto;}
+  .idx--c{justify-content:center;}
+  .reflect .body--gap{margin-top:22px;}
+  .reflect .ask{margin:22px auto 0;font-family:var(--display);font-weight:700;font-size:clamp(21px,2.4vw,28px);letter-spacing:-.015em;color:var(--pop);}
+  .btnp{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;text-decoration:none;color:#140e02;background:var(--pop);border:1px solid var(--pop);border-radius:11px;padding:12px 20px;transition:transform .2s ease,background .2s ease;}
+  .btnp:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--pop) 86%,#fff);}
+  @media (max-width:1100px){
+    .flow{grid-template-columns:1fr 1fr;}
+    .flow li::after{display:none;}
+  }
+  @media (max-width:900px){
+    .cover .page__inner{grid-template-columns:1fr;}
+    .cover__art{order:-1;justify-content:flex-start;}
+    .ex,.trio{grid-template-columns:1fr;}
+    .actions .btnp,.actions .backall{flex:1 1 100%;justify-content:center;}
+  }
+  @media (max-width:640px){
+    .flow{grid-template-columns:1fr;}
+  }
+</style>
+<link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <a class="home" href="../index.html#toolkit"><span class="ar" aria-hidden="true">&#8592;</span> Khaled Barbar</a>
+</div>
+<nav class="sitenav" aria-label="Site">
+  <a href="/#about">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/tools/">Tools</a>
+  <a href="/contact.html">Contact</a>
+</nav>
+
+<!-- right-side dot rail, built by JS from every .page[data-label] -->
+<nav class="rail" aria-label="Project sections"></nav>
+
+<main id="main">
+
+<!-- ===================== COVER ===================== -->
+<section class="page cover" id="cover" data-label="Cover" aria-labelledby="cover-h">
+  <div class="cover__bg" aria-hidden="true"></div>
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <div>
+      <p class="eyebrow">Personal project &middot; Hosting &amp; infrastructure automation</p>
+      <h1 id="cover-h">Hosting Toolkit: making recurring troubleshooting more efficient.</h1>
+      <p class="lead">A collection of practical diagnostic tools and guided workflows, built to turn recurring technical problems into reusable solutions.</p>
+      <div class="meta-row">
+        <span>Type: <b>Self-initiated project</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>Focus: <b>Technical troubleshooting, automation and operational efficiency</b></span>
+        <span class="sep" aria-hidden="true"></span>
+        <span>Scope: <b>32 tools across 8 technical categories</b></span>
+      </div>
+    </div>
+    <div class="cover__art">
+      <!-- bolt:toolkit-cover -->
+<figure class="bolt bolt--lg bolt--stack bolt--center bolt--flow"><img src="/assets/illustrations/bolt/automation.svg?v=ed85bdc8f4" width="699" height="425" alt="Bolt presenting an organized diagnostic dashboard. Five familiar checks, DNS, email, a certificate, WordPress and a server, flow into it along dotted lines and come out as a tidy list of results." decoding="async"></figure>
+<!-- /bolt -->
+    </div>
+  </div>
+  <div class="cue" aria-hidden="true"><span>Scroll</span><span class="ar">&#8595;</span></div>
+</section>
+
+<!-- ===================== 1. PROBLEM ===================== -->
+<section class="page" id="problem" data-label="The problem" aria-labelledby="problem-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 01 &middot; The problem</p>
+    <h2 class="slide-h reveal" id="problem-h">The same problems often lead to the same manual checks.</h2>
+    <p class="body reveal">Technical support involves more than solving individual incidents. Many investigations begin with familiar checks: DNS records, email authentication, SSL certificates, WordPress configuration, network information and server settings.</p>
+    <p class="body reveal">These checks are necessary, but performing them repeatedly, gathering information from different sources and explaining the same diagnostic steps consumes valuable time. It also creates opportunities for inconsistencies, missed checks and unnecessary troubleshooting effort.</p>
+    <p class="pullquote reveal">I started looking at these recurring tasks differently. Instead of accepting them as part of everyday support work, I saw an opportunity to make them reusable.</p>
+  </div>
+</section>
+
+<!-- ===================== 2. IDEA ===================== -->
+<section class="page" id="idea" data-label="The idea" aria-labelledby="idea-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 02 &middot; The idea</p>
+    <h2 class="slide-h reveal" id="idea-h">Automate the repeatable. Keep the human judgment.</h2>
+    <p class="body reveal">I wanted to turn practical technical knowledge into accessible tools that could handle common checks, simplify complicated tasks and guide users through familiar troubleshooting scenarios.</p>
+    <p class="body reveal">The goal was never to replace technical expertise or automate every decision. It was to remove unnecessary repetition, make diagnostic information easier to access and allow technical professionals to spend more time understanding root causes rather than repeating the same preliminary steps.</p>
+    <ol class="flow reveal" aria-label="From a recurring problem to the real problem, in four steps">
+      <li><span class="flow__n">01</span><b>Recognize a recurring problem</b></li>
+      <li><span class="flow__n">02</span><b>Build a reusable solution</b></li>
+      <li><span class="flow__n">03</span><b>Get useful diagnostic evidence</b></li>
+      <li class="flow__out"><span class="flow__n">04</span><b>Focus on the real problem</b></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 3. WHAT I BUILT ===================== -->
+<section class="page" id="built" data-label="What I built" aria-labelledby="built-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 03 &middot; What I built</p>
+    <h2 class="slide-h reveal" id="built-h">One toolkit. Multiple everyday technical challenges.</h2>
+    <p class="body reveal">Hosting Toolkit brings together 32 practical tools across eight areas of hosting and web infrastructure. Some perform live technical checks. Others generate configurations, explain technical information or guide users through a diagnostic process.</p>
+    <div class="ex reveal">
+      <a href="/tools/wp-security-check/">
+        <span class="ex__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+        <span class="ex__k">WordPress</span>
+        <h3>WordPress Security Check</h3>
+        <p>Identify potential security exposures, check detected software against known vulnerabilities, and present findings with coverage information and suggested fixes.</p>
+        <span class="ex__go">Open the tool <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a href="/tools/email-auth/">
+        <span class="ex__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>
+        <span class="ex__k">Email &amp; Deliverability</span>
+        <h3>Email Authentication Checker</h3>
+        <p>Bring MX, SPF, DKIM, DMARC, BIMI and MTA-STS checks together, including SPF DNS lookup-limit validation.</p>
+        <span class="ex__go">Open the tool <span aria-hidden="true">&#8594;</span></span>
+      </a>
+      <a href="/tools/guides/is-it-dns/">
+        <span class="ex__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg></span>
+        <span class="ex__k">Troubleshooting Guides</span>
+        <h3>Guided Troubleshooting: Is it DNS?</h3>
+        <p>Turn a familiar support investigation into a guided diagnostic journey, asking one question at a time to help identify whether DNS is behind a website or email problem.</p>
+        <span class="ex__go">Open the guide <span aria-hidden="true">&#8594;</span></span>
+      </a>
+    </div>
+    <a class="golink reveal" href="/tools/">Explore all 32 tools <span aria-hidden="true">&#8594;</span></a>
+  </div>
+</section>
+
+<!-- ===================== 4. WHAT IT DEMONSTRATES ===================== -->
+<section class="page" id="shows" data-label="What it shows" aria-labelledby="shows-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 04 &middot; What this project demonstrates</p>
+    <h2 class="slide-h reveal" id="shows-h">More than technical knowledge. A way of thinking.</h2>
+    <p class="body reveal">This project brings together three things I value in technical work:</p>
+    <div class="trio reveal">
+      <article>
+        <span class="trio__n">01</span>
+        <h3>Technical understanding</h3>
+        <p>Knowledge of hosting environments, DNS, email infrastructure, SSL/TLS, WordPress, networking and server configuration.</p>
+      </article>
+      <article>
+        <span class="trio__n">02</span>
+        <h3>Operational thinking</h3>
+        <p>Recognizing recurring problems, identifying inefficient processes and finding opportunities to make troubleshooting more consistent.</p>
+      </article>
+      <article>
+        <span class="trio__n">03</span>
+        <h3>Practical automation</h3>
+        <p>Turning technical knowledge into accessible, reusable solutions rather than relying on repeated manual steps.</p>
+      </article>
+    </div>
+    <div class="stack reveal">
+      <span class="stack__k" id="stack-k">Built with</span>
+      <ul aria-labelledby="stack-k">
+        <li>HTML, CSS and vanilla JavaScript</li><li>No frameworks or third-party scripts</li><li>Node.js build scripts</li><li>DNS over HTTPS</li><li>RDAP</li><li>Public vulnerability and reputation data</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. BUSINESS VALUE ===================== -->
+<section class="page" id="value" data-label="The value" aria-labelledby="value-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <p class="idx reveal"><span class="bar" aria-hidden="true"></span> 05 &middot; The business value</p>
+    <h2 class="slide-h reveal" id="value-h">Less repetition. More time for meaningful problem-solving.</h2>
+    <p class="body reveal">The value of this approach goes beyond convenience.</p>
+    <p class="body reveal">When common diagnostic steps become reusable, technical teams can spend less time gathering the same information, follow more consistent troubleshooting processes and focus their attention on the issues that actually require experience and investigation.</p>
+    <p class="pullquote reveal">For me, the bigger achievement is not the number of tools. It is turning recurring technical challenges into practical solutions that can be reused whenever the same problem appears again.</p>
+    <p class="note reveal">These are the benefits the toolkit is designed to support, not measured results. It is an independent personal project, built on my own time, not for or by any employer.</p>
+  </div>
+</section>
+
+<!-- ===================== CLOSING REFLECTION ===================== -->
+<section class="page close" id="reflection" data-label="Reflection" aria-labelledby="reflection-h">
+  <div class="page__glow" aria-hidden="true"></div>
+  <div class="page__inner">
+    <div class="reflect reveal">
+      <p class="idx idx--c"><span class="bar" aria-hidden="true"></span> Closing reflection <span class="bar" aria-hidden="true"></span></p>
+      <h2 id="reflection-h">A better way to solve the next problem starts with improving how we solved the previous one.</h2>
+      <p class="body">I enjoy solving technical problems, but I am equally interested in asking a different question:</p>
+      <p class="ask">Can I make this easier to solve the next time?</p>
+      <p class="body body--gap">That&rsquo;s the thinking behind Hosting Toolkit, and it&rsquo;s the same mindset I bring to technical support, troubleshooting and operational improvement.</p>
+      <div class="actions">
+        <a class="btnp" href="/tools/">Explore the Hosting Toolkit <span aria-hidden="true">&#8594;</span></a>
+        <a class="backall" href="../index.html#toolkit"><span aria-hidden="true">&#8592;</span> Back to my portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="/assets/js/criterion.js?v=4ef13da5b0"></script>
+
+</body>
+</html>

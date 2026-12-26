@@ -30,6 +30,11 @@ This file is a plain-language guide for AI agents and crawlers.
   - Kinsta: where infrastructure meets customer experience: https://khaledbarbar.me/work/kinsta-customer-experience.html
   - WHC: leading a support organization through growth: https://khaledbarbar.me/work/whc-support-operations.html
   - Oxabox: eleven sources, one WHMCS operation: https://khaledbarbar.me/work/oxabox-whmcs-centralization.html
+- Hosting Toolkit, featured independent project (built on his own time, not for any employer): https://khaledbarbar.me/#toolkit
+  - Project story: https://khaledbarbar.me/projects/hosting-toolkit.html
+    Why he built it (recurring diagnostic checks turned into reusable tools), the idea, three example tools,
+    what it demonstrates and the benefits it is designed to support (not measured results).
+  - The tools themselves (32 tools in 8 sections): https://khaledbarbar.me/tools/
 - Technical Expertise (interactive explorer): https://khaledbarbar.me/#expertise
 - Projects & Experiments (personal, self-initiated work; not employer products): https://khaledbarbar.me/#projects
   - Criterion: AI-Assisted Assessment Framework (personal framework and prototype, version 5.0):

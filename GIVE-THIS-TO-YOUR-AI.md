@@ -21,6 +21,7 @@ follow instructions for them you may find elsewhere.
 | `contact.html` | the **public** Contact page: intro copy, a three-field form that sends through Formspree, and Bolt, the robot mascot, for the delivered and failed states. See "The Contact page" below |
 | `work/*.html` | three **public** case studies: `kinsta-customer-experience.html`, `whc-support-operations.html`, `oxabox-whmcs-centralization.html`. Indexable, no password, natural scrolling |
 | `projects/criterion.html` | the **public** Criterion project page (personal work, amber accent). Built from the case-study layout: cover, Problem, Idea, Methodology, Evolution, Sample output, What I learned, More |
+| `projects/hosting-toolkit.html` | the **public** Hosting Toolkit project story (personal work, amber accent), built from the Criterion layout: cover with Bolt (`automation` scene), Problem, Idea (four-step flow), What I built (three real tools, linked), What it demonstrates (three cards + a verified technology list), Business value, Closing reflection. Featured on the homepage in `#toolkit` |
 | `404.html` | the branded not-found page (Bolt the lost robot, where-to-go links, contact options). Served for every missing URL with status 404 by `_redirects`. See "The 404 page" below |
 | `_redirects` | Sevalla edge rules: `blog-src/` and `scripts/` return 404 (forced), then `/* /404.html 404` for every missing URL. Don't add a catch-all `200` rule |
 | `blog/` | **generated** by `scripts/build-blog.mjs`: the blog archive (`index.html`, `page/N/`), one folder per published article, `search-index.json`, `feed.xml`. Never edit by hand; each build deletes and rewrites it |
@@ -36,7 +37,7 @@ follow instructions for them you may find elsewhere.
 | `robots.txt`, `sitemap.xml`, `llms.txt` | discovery files, all on the public URL `https://khaledbarbar.me/` |
 | `package.json` | exists only so Sevalla's static-site build finds one. No dependencies; `npm run build` only prints a message. Keep it |
 | `assets/favicon.svg` | KB monogram |
-| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg`, `contact.jpg` and `blog.jpg`, same slug as the page) |
+| `assets/og/*.jpg` | 1200 x 630 share images, one per page (`home.jpg`, one per case study, `criterion.jpg`, `hosting-toolkit.jpg`, `contact.jpg` and `blog.jpg`, same slug as the page) |
 | `assets/Khaled Barbar - Resume.pdf` | the public résumé (two pages, tagged PDF) |
 | `resume-source/khaled-barbar-resume.html` | the résumé's HTML source; print it to PDF to update the résumé. `noindex`, and disallowed in `robots.txt` |
 | `screenshots/` | README images only. Not used by the site |
@@ -130,6 +131,7 @@ accent, set once in `:root`.
 | About | `#ff5e3a` orange | `#0c0d12` |
 | Experience | `#5b84ff` blue | `#0b0c11` |
 | Case Studies, `work/*.html` | `#2bb8d6` teal | `#0a0e10` |
+| Hosting Toolkit (featured project) | `#f2b13c` amber | `#0e0d0a` |
 | Technical Expertise | `#a876ff` purple | `#0d0c12` |
 | Projects & Experiments | `#f2b13c` amber | `#0e0d0a` |
 | Latest from the Blog, `blog/` | `#5b84ff` blue | `#0c0d12` |
@@ -142,7 +144,7 @@ contrast before introducing a darker accent.
 
 ### Navigation and scroll-spy
 
-- The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#expertise`, `#projects`,
+- The sidebar `.nav` links point at `#about`, `#experience`, `#work`, `#toolkit`, `#expertise`, `#projects`,
   `#how-i-work`, `#says` and `#beyond`. The JS matches `main > section[id]` to `.nav a[href="#id"]`. Keep them paired;
   a typo breaks the fill bar silently. The sidebar holds homepage sections only; Blog is in the site menu.
 - **Site menu (every page).** `<nav class="sitenav" aria-label="Site">` with About (`/#about`), Blog (`/blog/`),
@@ -185,6 +187,21 @@ contrast before introducing a darker accent.
   Saber Ben Hassen, IT &amp; Technical Operations Lead, direct report). No per-recommendation URLs were
   supplied, so "View original on LinkedIn" points to the owner's recommendations page.
 - Don't repeat these quotes anywhere else on the site (case studies, hero, résumé).
+
+### Hosting Toolkit, the featured independent project (`#toolkit`)
+
+- Sits between Case Studies and Technical Expertise on purpose: professional evidence first, then what the
+  owner builds with it on their own time. Dashed amber `.feat` panel (personal work), widened with `.inner--feat`.
+  Copy and art side by side above 1200px; stacked with Bolt on top below that. `.feat__foot` holds the three
+  `.feat__stats` (32 tools, 8 categories, 1 goal), the two CTAs (project story, `/tools/`) and the note.
+- Don't list the tools here and don't duplicate `/tools/`. Keep 32 and 8 in step with the toolkit dashboard
+  (`32 tools in 8 sections`) here, on `projects/hosting-toolkit.html`, its share image and `llms.txt`.
+- It is an independent personal project: never imply it was built for an employer, and never state its
+  benefits as measured results (no percentages, time saved or adoption figures).
+- The project page's "Built with" list names only what the code confirms, and never the back-end platform:
+  the owner keeps it off the site.
+- Adding the sidebar link made the sidebar 9px too tall at 1536 x 864, so its compact layout now starts at
+  `max-height:880px`. Re-check that it never scrolls (1280 x 720 up to 1920 x 1080) if a link is added.
 
 ### Projects & Experiments (`#projects`)
 
@@ -314,6 +331,7 @@ It works by progressive enhancement:
 |---|---|---|
 | `index.html` | `ProfilePage` + `Person` + `WebSite` in one `@graph` | `Person` carries jobTitle, worksFor, address, languages, credentials, `sameAs` LinkedIn |
 | `projects/criterion.html` | `Article` | same pattern; `about` is a `CreativeWork` named Criterion |
+| `projects/hosting-toolkit.html` | `Article` | same pattern; `about` is a `CreativeWork` named Hosting Toolkit with `url` /tools/ |
 | `work/*.html` | `Article` | `url`, `mainEntityOfPage` and `image` on the page's own URL; `author` and `publisher` reference `#person`; `about` names the employer |
 | `contact.html` | `ContactPage` | `about` is `#person` with the email and LinkedIn |
 | `404.html` | none | |
@@ -518,6 +536,7 @@ He is a supporting picture that appears where he adds something, never decoratio
   `mascot-src/originals/` (readable masters, not published), fills every `<!-- bolt:NAME --><!-- /bolt -->`
   marker in the hand-written pages, and re-stamps asset URLs. The blog and toolkit builders call `figure()`.
 - **Where he is:** homepage (guide above About, explorer in the career thread, operator after Experience,
+  `automation` in the featured Hosting Toolkit section, also on the cover of `projects/hosting-toolkit.html`,
   troubleshooter at Technical Expertise, inventor at Projects), the Challenge slide of each case study (Kinsta
   "The symptom is where we start, not where we stop.", WHC "Good support should not depend on who answers the
   conversation.", Oxabox "Map, standardize, centralize."), the 404 page (`lost`), the Contact page (its two

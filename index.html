@@ -243,7 +243,7 @@
   .sidebar .foot .tiny{font-size:11px;color:var(--muted);margin-top:13px;}
   /* Short laptop screens: the whole menu must fit without scrolling, so it moves up and tightens.
      Checked from 1440x900 down to 960x440 (side.js in the verification notes). */
-  @media (max-height:860px){
+  @media (max-height:880px){
     .sidebar{--sb-top:22px;padding:18px 16px;}
     .nav{margin-top:10px;}
     .nav a{padding:6px 12px;font-size:14.5px;}
@@ -706,6 +706,23 @@
 
   /* ---- projects & experiments (personal work, kept visually distinct from employment) ---- */
   .proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  /* ---- featured independent project (Hosting Toolkit) ---- */
+  .inner--feat{max-width:1180px;}
+  .feat{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,52px);align-items:center;border:1px dashed color-mix(in srgb,var(--pop) 45%,var(--line));border-radius:24px;padding:clamp(28px,4vw,48px);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--pop) 10%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--pop) 5%,transparent),rgba(18,19,25,.55) 60%);}
+  .feat .eyebrow{margin-bottom:16px;}
+  .feat__h{font-family:var(--display);font-weight:800;font-size:clamp(29px,3.3vw,44px);line-height:1.07;letter-spacing:-.03em;max-width:17ch;margin-bottom:20px;}
+  .feat__p{font-size:16.5px;line-height:1.65;color:#c3c7d0;max-width:58ch;}
+  .feat__p + .feat__p{margin-top:12px;}
+  .feat__quote{margin-top:20px;padding-left:18px;border-left:3px solid var(--pop);font-family:var(--display);font-weight:600;font-size:clamp(17px,1.6vw,19.5px);line-height:1.42;color:var(--ink);max-width:46ch;}
+  .feat__foot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px clamp(24px,4vw,52px);align-items:center;padding-top:26px;border-top:1px solid color-mix(in srgb,var(--pop) 22%,var(--line));}
+  .feat__stats{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .feat__stats li{border:1px solid color-mix(in srgb,var(--pop) 32%,var(--line));border-radius:14px;padding:13px 15px;background:rgba(10,13,16,.45);}
+  .feat__stats b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;letter-spacing:-.02em;color:var(--pop);}
+  .feat__stats span{display:block;margin-top:7px;font-size:13px;line-height:1.35;color:#b9bfca;}
+  .feat__ctas{display:flex;flex-wrap:wrap;gap:10px;}
+  .feat__note{grid-column:1/-1;font-size:13px;color:var(--muted);}
+  .feat__art{display:flex;justify-content:center;}
+  .feat__art .bolt--flow{margin:0;}
   .pcard{display:flex;flex-direction:column;gap:12px;border:1px dashed color-mix(in srgb,var(--pop) 38%,var(--line));border-radius:18px;padding:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--pop) 6%,transparent),rgba(18,19,25,.55) 55%);scroll-margin-top:24px;}
   .pcard--wide{grid-column:1/-1;}
   .ptag{align-self:flex-start;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pop);border:1px solid color-mix(in srgb,var(--pop) 45%,var(--line));border-radius:999px;padding:4px 11px;}
@@ -801,6 +818,11 @@
 
   /* ---- mid widths ---- */
   @media (max-width:1200px) and (min-width:901px){
+    .feat{grid-template-columns:1fr;}
+    .feat__art{order:-1;}
+    .feat__art .bolt--lg img{max-width:min(100%,440px);}
+    .feat__h{max-width:22ch;}
+    .feat__foot{grid-template-columns:1fr;}
     .csgrid{grid-template-columns:1fr 1fr;}
     .js .xp{grid-template-columns:1fr;}
     .js .xp__tabs{position:static;flex-direction:row;flex-wrap:wrap;}
@@ -906,6 +928,13 @@
     .tcard--feat .tcard__mark{font-size:140px;right:14px;top:-20px;}
     .proj{grid-template-columns:1fr;}
     .pcard{padding:22px 18px;}
+    .feat{grid-template-columns:1fr;padding:24px 20px;}
+    .feat__art{order:-1;}
+    .feat__foot{grid-template-columns:1fr;padding-top:20px;}
+    .feat__stats{grid-template-columns:1fr 1fr 1fr;gap:8px;}
+    .feat__stats li{padding:11px 12px;}
+    .feat__stats b{font-size:24px;}
+    .feat__ctas .btn{flex:1 1 100%;justify-content:center;}
     .stages{grid-template-columns:1fr;gap:16px;}
     .stage:not(:last-child)::after{top:auto;right:auto;left:32px;bottom:-15px;width:2px;height:14px;}
     .stage:not(:last-child)::before{top:auto;right:auto;left:29px;bottom:-15px;transform:rotate(135deg);}
@@ -914,7 +943,7 @@
     footer .meta{text-align:left;}
   }
 </style>
-<link rel="stylesheet" href="/assets/mascot.css?v=5ea8210003">
+<link rel="stylesheet" href="/assets/mascot.css?v=4384d3eb39">
 <link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
 </head>
 <body>
@@ -950,6 +979,7 @@
     <a href="#about"><span class="led" aria-hidden="true"></span><span>About</span></a>
     <a href="#experience"><span class="led" aria-hidden="true"></span><span>Experience</span></a>
     <a href="#work"><span class="led" aria-hidden="true"></span><span>Case Studies</span></a>
+    <a href="#toolkit"><span class="led" aria-hidden="true"></span><span>Hosting Toolkit</span></a>
     <a href="#expertise"><span class="led" aria-hidden="true"></span><span>Technical Expertise</span></a>
     <a href="#projects"><span class="led" aria-hidden="true"></span><span>Projects &amp; Experiments</span></a>
     <a href="#how-i-work"><span class="led" aria-hidden="true"></span><span>How I Work</span></a>
@@ -1335,6 +1365,41 @@
           <span class="cscard__d">Centralizing and standardizing WHMCS operations that were spread across 11 different sources.</span>
           <span class="cscard__go">Read the case study <span class="ar" aria-hidden="true">&#8594;</span></span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== featured independent project: Hosting Toolkit ======
+       Sits between Case Studies (professional evidence) and Technical Expertise on purpose. Personal work:
+       amber accent and dashed border, like Projects & Experiments. The full story is
+       projects/hosting-toolkit.html; the tools themselves are /tools/. Don't list the tools here. -->
+  <section id="toolkit" aria-labelledby="toolkit-h">
+    <div class="inner inner--feat">
+      <div class="feat reveal">
+        <div class="feat__copy">
+          <p class="eyebrow">Independent project &middot; Built from real support experience</p>
+          <h2 class="feat__h" id="toolkit-h">I turn recurring technical problems into reusable tools.</h2>
+          <p class="feat__p">After years of working in hosting and technical support, I noticed how often different investigations begin with the same diagnostic steps: checking DNS, validating email authentication, inspecting SSL certificates, investigating WordPress issues and reviewing server configurations.</p>
+          <p class="feat__p">Rather than repeating those steps manually every time, I started building practical tools that make common troubleshooting tasks easier, faster and more consistent.</p>
+          <p class="feat__quote">The idea is simple: automate the predictable checks, surface useful evidence sooner, and leave more time for the problems that genuinely need human judgment.</p>
+        </div>
+        <div class="feat__art">
+          <!-- bolt:home-toolkit -->
+<figure class="bolt bolt--lg bolt--stack bolt--center bolt--flow"><img src="/assets/illustrations/bolt/automation.svg?v=ed85bdc8f4" width="699" height="425" alt="Bolt presenting an organized diagnostic dashboard. Five familiar checks, DNS, email, a certificate, WordPress and a server, flow into it along dotted lines and come out as a tidy list of results." loading="lazy" decoding="async"></figure>
+<!-- /bolt -->
+        </div>
+        <div class="feat__foot">
+          <ul class="feat__stats" aria-label="The project in numbers">
+            <li><b>32</b><span>Practical tools</span></li>
+            <li><b>8</b><span>Technical categories</span></li>
+            <li><b>1</b><span>Consistent goal: less repetitive work</span></li>
+          </ul>
+          <div class="feat__ctas">
+            <a class="btn btn--primary" href="projects/hosting-toolkit.html">Explore the project story <span class="ar" aria-hidden="true">&#8594;</span></a>
+            <a class="btn" href="/tools/">Explore the Hosting Toolkit <span class="ar" aria-hidden="true">&#8594;</span></a>
+          </div>
+          <p class="feat__note">Built independently, inspired by real-world hosting and technical support experience.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -1804,7 +1869,7 @@
 
 <a class="totop" href="#home" id="totop"><span aria-hidden="true">&#8593;</span> Back to top</a>
 
-<script src="/assets/js/home.js?v=f23a05fe68"></script>
+<script src="/assets/js/home.js?v=ddfd666dcf"></script>
 
 
 </body>

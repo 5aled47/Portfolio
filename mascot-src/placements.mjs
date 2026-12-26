@@ -6,7 +6,7 @@
  *   scene    illustration id in scenes.mjs (assets/illustrations/bolt/<scene>.svg)
  *   caption  short line shown beside or under him (optional)
  *   links    [[href, label], ...] small links under the caption (optional)
- *   size     xs | sm | md            (illustration width: 110 / 150 / 200 px, smaller on phones)
+ *   size     xs | sm | md | lg       (illustration height: 120 / 160 / 200 / 300 px, smaller on phones; lg is for a featured project)
  *   layout   row (picture beside caption) | stack (caption under picture)
  *   align    start | center | end
  *   place    flow (in the text flow) | head (right of a section title) | float (floats right of a short block)
@@ -34,6 +34,8 @@ export const PLACEMENTS = {
     caption: 'Let\u2019s find the right tool for the problem.' },
   'projects-intro': { page: 'index.html', scene: 'inventor', size: 'sm', layout: 'row', align: 'start', place: 'flow',
     caption: 'A few ideas are too interesting not to build.' },
+  'home-toolkit': { page: 'index.html', scene: 'automation', size: 'lg', layout: 'stack', align: 'center', place: 'flow' },
+  'toolkit-cover': { page: 'projects/hosting-toolkit.html', scene: 'automation', size: 'lg', layout: 'stack', align: 'center', place: 'flow', eager: true },
   'case-kinsta': { page: 'work/kinsta-customer-experience.html', scene: 'case-kinsta', size: 'sm', layout: 'row', align: 'start', place: 'flow',
     caption: 'The symptom is where we start, not where we stop.' },
   'case-whc': { page: 'work/whc-support-operations.html', scene: 'case-whc', size: 'sm', layout: 'row', align: 'start', place: 'flow',

@@ -23,7 +23,8 @@ Live site: https://khaledbarbar.me/
 │   ├── whc-support-operations.html     # Case study: WHC (Specialist → Team Lead → CX Manager)
 │   └── oxabox-whmcs-centralization.html# Case study: Oxabox (Operations Manager)
 ├── projects/
-│   └── criterion.html                  # Personal project page: Criterion assessment framework
+│   ├── criterion.html                  # Personal project page: Criterion assessment framework
+│   └── hosting-toolkit.html            # Personal project page: the story behind the Hosting Toolkit
 ├── resume-source/khaled-barbar-resume.html # HTML source of the résumé PDF (not indexed)
 ├── blog/                               # GENERATED blog: archive, page/N/, one folder per article, search index, RSS
 ├── blog-src/                           # blog source: posts.json (metadata) + posts/<slug>.html (bodies)

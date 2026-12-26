@@ -7,6 +7,7 @@ import { vcmp, inRange } from '../src/version.js';
 import { discover } from '../src/discover.js';
 import { exposure, surface } from '../src/exposure.js';
 import { components, parseReadme, parseStyle } from '../src/components.js';
+import { pages, choosePages, groupOf, parseRobots, parseSitemap } from '../src/pages.js';
 import { intel } from '../src/intel.js';
 import { dnsChecks } from '../src/dns.js';
 import worker, { signToken } from '../src/index.js';
@@ -140,6 +141,9 @@ test('exposure finds real signatures and stays under the request budget', async 
   assert.equal(byId(C, 'zip-backup').severity, 'critical');
   assert.equal(byId(C, 'installer').status, 'pass');                 // "already installed"
   assert.equal(byId(C, 'env').status, 'pass');
+  assert.equal(byId(C, 'ds-store').severity, 'low');                 // magic bytes \0\0\0\1Bud1
+  assert.equal(byId(C, 'htpasswd').severity, 'high');
+  assert.equal(byId(C, 'dup-installer').status, 'pass');            // an ordinary page is not a Duplicator installer
   assert.ok(ctx.used <= 46, `exposure used ${ctx.used}`);
   const f2 = makeFetch(), ctx2 = ctxWith(f2);
   const S = (await surface(ctx2, tgt)).checks;
@@ -332,4 +336,93 @@ test('API: rate limits (Durable Object) refuse the 5th scan per visitor and the 
   const broken = { idFromName: () => 'x', get: () => ({ fetch: async () => { throw new Error('down'); } }) };
   assert.equal((await call('/v1/scan/start', { url: 'static.example-site.com', consent: true }, { env: { ...ENV, LIMITER: broken } })).status, 200);
   } finally { globalThis.fetch = realFetch; }
+});
+
+/* ---------------- pages step: plugins beyond the home page ---------------- */
+test('page groups: one page per kind, posts first, nothing guessed', () => {
+  assert.equal(groupOf('/contact-us/'), 'contact'); assert.equal(groupOf('/fr/contactez-nous/'), 'contact');
+  assert.equal(groupOf('/shop/'), 'shop'); assert.equal(groupOf('/about/'), null); assert.equal(groupOf('/'), null);
+  const c = choosePages(['/hello/'], ['/about/', '/contact/', '/contact-us/', '/shop/', '/cart/', '/booking/', '/events/']);
+  assert.deepEqual(c.map(x => x.group), ['post', 'contact', 'shop', 'booking']);            // capped at 4, one per group
+  assert.equal(c[1].path, '/contact/');                                                    // the first contact link wins
+  const r = parseRobots('Sitemap: https://evil.example/s.xml\nSitemap: https://a.example.com/wp-sitemap.xml\nDisallow: /wp-content/plugins/foo-bar/\n', 'a.example.com');
+  assert.deepEqual(r.sitemaps, ['https://a.example.com/wp-sitemap.xml']);                   // other hosts ignored
+  assert.deepEqual(r.hidden, [{ type: 'plugin', slug: 'foo-bar' }]);
+  assert.equal(parseSitemap('<html>soft 404</html>'), null);
+});
+
+test('start hands the pages step real links and a post from the feed', async () => {
+  const r = await discover(ctxWith(makeFetch()), parseTarget('pages.example-site.com'));
+  assert.deepEqual(r.crawl.links, ['/contact-us/', '/contact/', '/about/', '/shop/']);     // no uploads, no other hosts, no duplicates
+  assert.deepEqual(r.crawl.posts, ['/hello-world/']);
+  assert.equal(r.crawl.restPublic, true);
+});
+
+test('pages step reads one page per kind, skips redirects to pages already read, and probes back-end plugins', async () => {
+  const f = makeFetch(), ctx = ctxWith(f);
+  const t = { host: 'pages.example-site.com', base: 'https://pages.example-site.com/', restRoot: 'https://pages.example-site.com/wp-json/' };
+  const r = await pages(ctx, t, { links: ['/contact-us/', '/contact/', '/about/', '/shop/', 'https://other.example/x/'], posts: ['/hello-world/'], restPublic: true, known: [{ type: 'theme', slug: 'twentytwentyfour' }] });
+  const got = s => r.components.find(c => c.slug === s);
+  assert.equal(got('wpforms-lite').detection, 'high'); assert.equal(got('wpforms-lite').version, '1.8.5');
+  assert.ok(got('social-warfare'), 'plugin from the single post');
+  assert.equal(got('hidden-plugin').detection, 'possible');                               // named in robots.txt only
+  assert.equal(got('wordpress-seo').detection, 'high');                                   // Yoast's robots.txt block
+  assert.ok(got('twentytwentyfour').alsoSeen, 'known theme only gets extra sources');
+  const urls = f.calls.map(c => new URL(c.url)).filter(u => u.hostname === t.host).map(u => u.pathname);
+  assert.ok(!urls.includes('/contact/'), 'second contact page not fetched');
+  assert.ok(!urls.includes('/about/'), 'pages that load nothing special are not fetched');
+  assert.ok(!urls.some(u => /sitemap/.test(u)), 'sitemap skipped: the links already filled three kinds');
+  assert.ok(!f.calls.some(c => c.url.includes('other.example')), 'other hosts are never fetched');
+  /* REST index public: probes skip plugins that would have shown a namespace (wordfence, updraftplus...) */
+  const probed = urls.filter(u => u.endsWith('/readme.txt')).map(u => u.split('/')[3]);
+  assert.deepEqual(probed.sort(), ['advanced-custom-fields', 'duplicator', 'wp-mail-smtp']);
+  assert.ok(ctx.used <= 12, `pages used ${ctx.used}`);
+});
+
+test('pages step: readme probes find back-end plugins and the components step does not read them twice', async () => {
+  const f = makeFetch(), ctx = ctxWith(f);
+  const t = { host: 'pages.example-site.com', base: 'https://pages.example-site.com/' };
+  const r = await pages(ctx, t, { links: [], posts: [], restPublic: false, known: [] });
+  const wf = r.components.find(c => c.slug === 'wordfence');
+  assert.equal(wf.detection, 'confirmed'); assert.equal(wf.version, '7.10.0'); assert.equal(wf.read, true);
+  const f2 = makeFetch();
+  const c = await components(ctxWith(f2), t, [wf]);
+  assert.equal(f2.calls.length, 0, 'no second request for the same readme.txt');
+  assert.equal(c.components[0].version, '7.10.0');
+});
+
+test('pages step falls back to the sitemap (robots first, then wp-sitemap.xml) when the home page has few links', async () => {
+  const f = makeFetch(), ctx = ctxWith(f);
+  const t = { host: 'pages2.example-site.com', base: 'https://pages2.example-site.com/' };
+  const r = await pages(ctx, t, { links: ['/about/'], posts: [], restPublic: false, known: [{ type: 'theme', slug: 'astra' }] });
+  const paths = f.calls.map(c => new URL(c.url).pathname);
+  assert.ok(paths.includes('/wp-sitemap.xml') && !paths.includes('/sitemap_index.xml') && !paths.includes('/sitemap.xml'), 'stops at the first sitemap that answers');
+  assert.ok(paths.includes('/wp-sitemap-posts-page-1.xml') && !paths.includes('/wp-sitemap-posts-post-1.xml'), 'one child sitemap: the pages one');
+  assert.ok(r.components.some(c => c.slug === 'restaurant-reservations'));
+  assert.ok(r.components.some(c => c.slug === 'contact-form-7'));
+  assert.equal(paths.filter(p => /booking/.test(p)).length, 1, 'one booking page, not two');
+});
+
+test('pages step stops probing when the server refuses the first batch', async () => {
+  const f = makeFetch(), ctx = ctxWith(f);
+  const t = { host: 'waf.example-site.com', base: 'https://waf.example-site.com/' };
+  await pages(ctx, t, { links: [], posts: [], restPublic: false, known: [] });
+  assert.equal(f.calls.filter(c => c.url.endsWith('/readme.txt')).length, 3);
+});
+
+test('surface: login form behind a custom address is found through /wp-admin/, and its plugins are read', async () => {
+  const f = makeFetch();
+  const t = { host: 'pages.example-site.com', base: 'https://pages.example-site.com/', restRoot: 'https://pages.example-site.com/wp-json/' };
+  const s = await surface(ctxWith(f), t);
+  const login = byId(s.checks, 'login-default');
+  assert.match(login.title, /custom address/);
+  assert.ok(s.components.some(c => c.slug === 'wordfence' && c.detection === 'high'));
+  assert.ok(s.components.some(c => c.slug === 'wps-hide-login'));
+  assert.ok(!f.calls.some(c => c.url.endsWith('/login/')), '/login/ not tried once /wp-admin/ led to the form');
+});
+
+test('surface: when wp-login.php works, /wp-admin/ and /login/ are not requested', async () => {
+  const f = makeFetch();
+  await surface(ctxWith(f), { host: 'wp.example-site.com', base: 'https://wp.example-site.com/', restRoot: 'https://wp.example-site.com/wp-json/' });
+  assert.ok(!f.calls.some(c => /\/wp-admin\/$|\/login\/$/.test(c.url)));
 });

@@ -13,10 +13,11 @@ uploads, nothing changed on the target. The only POST it sends to a target is on
 
 | Step (POST `/v1/scan/<step>`) | Work | Requests to the target |
 |---|---|---|
-| `start` `{url, consent:true}` | Validates the address, finds WordPress, its version, plugins, themes, front-end libraries, HTTPS, headers, cookies, CORS, information disclosure. Returns a signed token. | about 5 |
-| `exposure` `{token}` | One baseline request for a random address, then 31 sensitive paths (wp-config backups and editor copies, `.env` variants, `.git`, `.svn`, `debug.log` in two places, `error_log`, `phpinfo`, SQL dumps, ZIP/TAR archives including `<domain>.zip`, `server-status`, phpMyAdmin, Adminer, `install.php`), directory listings. | about 32 |
-| `surface` `{token}` | Baseline, REST and `?author=` user enumeration, anonymous access to settings and plugin endpoints, login page (observations only), registration, XML-RPC, readme. | about 10 |
-| `components` `{token, components}` | Reads `readme.txt` / `style.css` of up to 16 detected plugins and themes for their version. | up to 16 |
+| `start` `{url, consent:true}` | Validates the address, finds WordPress, its version, plugins, themes, front-end libraries, HTTPS, headers, cookies, CORS, information disclosure. Falls back to `?feed=rss2` and `?rest_route=/` only when `/feed/` or `/wp-json/` fails. Returns a signed token and `crawl` (home page links, newest posts) for the pages step. | about 5 |
+| `exposure` `{token}` | One baseline request for a random address, then 39 sensitive paths (wp-config backups and editor copies, `.env` variants, `.git`, `.svn`, `debug.log` in two places, `error_log`, `error.log`, `phpinfo`, SQL dumps, ZIP/TAR archives including `<domain>.zip`, `server-status`, phpMyAdmin, Adminer, `install.php`, the Duplicator `installer.php`, `.htpasswd`, `.DS_Store`), directory listings (uploads, plugins, four backup folders). | about 40 |
+| `surface` `{token}` | Baseline, REST and `?author=` user enumeration, anonymous access to settings and plugin endpoints, login page (observations only, plus the plugins it loads; `/wp-admin/` then `/login/` only when `wp-login.php` has no form), registration, XML-RPC, readme. Returns `components` from the login page. | about 10 |
+| `pages` `{token, links, posts, restPublic, known}` | Plugins that only load on inner pages: `robots.txt`, the sitemap only when needed, at most 4 pages (one per kind: post, contact, shop, account, booking, cart…) chosen from links the site publishes, never guessed, and the `readme.txt` of up to 8 back-end-only plugins. Rules and the full URI classification: [`URI-CLASSIFICATION.md`](URI-CLASSIFICATION.md). | about 6–12 |
+| `components` `{token, components}` | Reads `readme.txt` / `style.css` of up to 24 detected plugins and themes for their version (skips readmes the pages step already read). Runs after `surface` and `pages`. | up to 24 |
 | `intel` `{token, wordpress, components, includeCore}` | WordPress.org status (latest, closed, last update) and known vulnerabilities, matched to the affected version range. Up to 20 components per call. | none |
 | `dns` `{token}` | A/AAAA, CAA, DNSSEC, www/non-www, and (separately) MX, SPF, DMARC, DKIM. | 1 or 2 |
 
@@ -80,7 +81,7 @@ Not used:
   low because Cloudflare's network cannot reach private networks.
 - Limits: 8 s per request (7 s per file probe), response size caps (320 KB home page, 24 KB probes, 4-byte ranged
   reads for archives), at most 46 target requests per call (Free plan: 50 subrequests), concurrency 6,
-  16 components read, 20 looked up per call.
+  24 components read, 20 looked up per call, 4 inner pages of at most 192 KB.
 - The page must be the scanner on khaledbarbar.me (CORS `ALLOWED_ORIGINS`; this is not authentication).
 - Later steps need the HMAC-signed token from `start` (15 minutes), which pins the validated site.
 - Rate limits in one Durable Object (`src/limiter.js`): 4 new scans per visitor per minute, 2 per site per
@@ -100,7 +101,7 @@ waiting on the network does not count).
 ## Develop, test, deploy
 
 ```bash
-node --test worker/test/scanner.test.mjs          # 22 tests, no network: fixtures in test/fixtures.mjs
+node --test worker/test/scanner.test.mjs          # 34 tests, no network: fixtures in test/fixtures.mjs
 cd worker
 npx wrangler@4 deploy                              # needs CLOUDFLARE_API_TOKEN (Workers Scripts: Edit)
 openssl rand -hex 32 | npx wrangler@4 secret put SCAN_TOKEN_KEY   # once; signs tokens, hashes IPs

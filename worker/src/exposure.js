@@ -10,7 +10,7 @@
    Step 2b ("surface"): REST users, author archives, admin REST routes, the login page, XML-RPC, readme. */
 import { safeFetch, pool } from './net.js';
 import { pass, issue, warn, info, notVerified, na, mask, refusal, blanketRefusal, REF } from './findings.js';
-import { restUrl } from './discover.js';
+import { restUrl, assetRefs } from './discover.js';
 
 const ROOT = 'root', BASE = 'base';
 /* A wp-config copy is raw PHP: it starts with <?php, is not an HTML page, and defines at least two DB_ settings. */
@@ -22,8 +22,10 @@ const PHPINFO = /<title>(?:PHP \d[^<]*|phpinfo\(\))<\/title>|class="e">PHP Versi
 const MAGIC = {
   ZIP: b => b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04,
   GZIP: b => b[0] === 0x1f && b[1] === 0x8b,
-  VIMSWAP: b => b[0] === 0x62 && b[1] === 0x30 && b[2] === 0x56 && b[3] === 0x49   // "b0VI"
+  VIMSWAP: b => b[0] === 0x62 && b[1] === 0x30 && b[2] === 0x56 && b[3] === 0x49,   // "b0VI"
+  DSSTORE: b => b[0] === 0 && b[1] === 0 && b[2] === 0 && b[3] === 1 && b[4] === 0x42 && b[5] === 0x75 && b[6] === 0x64 && b[7] === 0x31   // \0\0\0\1 "Bud1"
 };
+const MAGIC_LEN = { DSSTORE: 8 };
 /* [id, where, path, signature, severity, title] (path may be a function of the host) */
 export const FILES = [
   ['wpconfig-bak', BASE, 'wp-config.php.bak', WPCONFIG, 'critical', 'wp-config.php backup is downloadable'],
@@ -56,7 +58,16 @@ export const FILES = [
   ['adminer', ROOT, 'adminer.php', /<title>[^<]*Adminer<\/title>|adminer\.org/i, 'medium', 'Adminer database tool is public'],
   ['installer', BASE, 'wp-admin/install.php', /id=["']setup["'][^>]*>|five-minute WordPress installation|Select a default language/i, 'critical', 'WordPress installer is open'],
   ['dirlist-uploads', BASE, 'wp-content/uploads/', /<title>Index of \/|<h1>Index of \//i, 'low', 'Directory listing is on (uploads)'],
-  ['dirlist-plugins', BASE, 'wp-content/plugins/', /<title>Index of \/|<h1>Index of \//i, 'medium', 'Directory listing is on (plugins)']
+  ['dirlist-plugins', BASE, 'wp-content/plugins/', /<title>Index of \/|<h1>Index of \//i, 'medium', 'Directory listing is on (plugins)'],
+  /* added from the URI dictionary: leftovers that are both common and serious */
+  ['dup-installer', ROOT, 'installer.php', { test: t => /duplicator/i.test(t) && /<form|archive|installer/i.test(t) && !/<meta[^>]+generator[^>]+WordPress/i.test(t) }, 'critical', 'Duplicator installer is left on the server'],
+  ['error-log-dot', ROOT, 'error.log', PHPLOG, 'medium', 'PHP error log is public'],
+  ['htpasswd', ROOT, '.htpasswd', /^[\w.@-]{1,64}:(?:\$apr1\$|\$2[aby]\$|\{SHA\}|\$[156]\$)/m, 'high', 'Password file (.htpasswd) is downloadable'],
+  ['ds-store', ROOT, '.DS_Store', 'DSSTORE', 'low', 'macOS .DS_Store file is public'],
+  ['dirlist-backups', BASE, 'wp-content/backups/', /<title>Index of \/|<h1>Index of \//i, 'high', 'Directory listing is on (wp-content/backups)'],
+  ['dirlist-backup', BASE, 'wp-content/backup/', /<title>Index of \/|<h1>Index of \//i, 'high', 'Directory listing is on (wp-content/backup)'],
+  ['dirlist-root-backups', ROOT, 'backups/', /<title>Index of \/|<h1>Index of \//i, 'high', 'Directory listing is on (/backups)'],
+  ['dirlist-root-backup', ROOT, 'backup/', /<title>Index of \/|<h1>Index of \//i, 'high', 'Directory listing is on (/backup)']
 ];
 
 const WHY = {
@@ -71,11 +82,15 @@ const WHY = {
   status: ['server-status lists every request being served, including client addresses and URLs.', 'Restrict it to localhost (Require local) or turn off mod_status.'],
   dbtool: ['A public database tool is a constant target for password guessing against the database.', 'Remove it, or restrict it by IP address or VPN and use your host\u2019s panel instead.'],
   install: ['The installer lets anyone set up WordPress here and take over the site (and run code on the server).', 'Finish the installation immediately or remove the files until you are ready.'],
-  dirlist: ['Directory listings show every file, including old backups and plugin versions.', 'Turn listings off (Apache: Options -Indexes; nginx: autoindex off).']
+  dirlist: ['Directory listings show every file, including old backups and plugin versions.', 'Turn listings off (Apache: Options -Indexes; nginx: autoindex off).'],
+  duplicator: ['A Duplicator installer left after a migration can let anyone run the installer again, overwrite the site or read its database settings.', 'Delete installer.php and the matching archive (Duplicator \u2192 Tools \u2192 Remove Installation Files).'],
+  htpasswd: ['The file lists the usernames and password hashes that protect part of the site; hashes can be cracked offline.', 'Move it outside the web root, block dotfiles at the server (nginx serves them unless told not to) and change those passwords.'],
+  dsstore: ['A .DS_Store file lists the names of the files in a folder, which can reveal backups or private files.', 'Delete it and block dotfiles at the server.']
 };
 const whyFor = id => id.startsWith('wpconfig-swp') ? WHY.swp : id.startsWith('wpconfig') ? WHY.wpconfig : id.startsWith('env') ? WHY.env
   : /^(git|svn)/.test(id) ? WHY.vcs : /log/.test(id) ? WHY.log : /phpinfo|info-php/.test(id) ? WHY.phpinfo : id.startsWith('sql') ? WHY.sql
-  : /^(zip|tar)/.test(id) ? WHY.archive : id === 'server-status' ? WHY.status : /phpmyadmin|adminer/.test(id) ? WHY.dbtool : id === 'installer' ? WHY.install : WHY.dirlist;
+  : /^(zip|tar)/.test(id) ? WHY.archive : id === 'server-status' ? WHY.status : /phpmyadmin|adminer/.test(id) ? WHY.dbtool : id === 'installer' ? WHY.install
+  : id === 'dup-installer' ? WHY.duplicator : id === 'htpasswd' ? WHY.htpasswd : id === 'ds-store' ? WHY.dsstore : WHY.dirlist;
 
 const randomPath = () => 'kb-scan-' + Math.random().toString(36).slice(2, 10) + '.txt';
 
@@ -97,7 +112,8 @@ export async function probeFile(ctx, origin, base, host, f, baseline) {
   const magic = typeof sig === 'string' ? MAGIC[sig] : null;
   const label = path;
   try {
-    const r = await safeFetch(ctx, url, { follow: 0, maxBytes: magic ? 4 : 24 * 1024, wantBytes: !!magic, headers: { range: magic ? 'bytes=0-3' : 'bytes=0-24575' }, accept: '*/*', timeout: 7000 });
+    const ml = magic ? (MAGIC_LEN[sig] || 4) : 0;
+    const r = await safeFetch(ctx, url, { follow: 0, maxBytes: magic ? ml : 24 * 1024, wantBytes: !!magic, headers: { range: magic ? `bytes=0-${ml - 1}` : 'bytes=0-24575' }, accept: '*/*', timeout: 7000 });
     const ok = r.status === 200 || r.status === 206;
     const hit = ok && (magic ? magic(r.bytes || []) : sig.test(r.text));
     if (id === 'installer' && ok && /already installed/i.test(r.text)) return pass(id, 'exposure', 'WordPress installer is locked', { evidence: ['install.php reports "already installed"'], method: 'Content signature' });
@@ -134,6 +150,7 @@ export async function exposure(ctx, t) {
 
 /* ---------------------------------------------------------------------------------------------- */
 export async function surface(ctx, t) {
+  const loginComps = [], host = t.host;   // (the login task below names the page text t)
   const origin = new URL(t.base).origin, base = t.base, restRoot = t.restRoot;
   const baseline = await baselineFor(ctx, origin);
   const tasks = [];
@@ -202,11 +219,34 @@ export async function surface(ctx, t) {
   /* login page: observations only. Rate limiting, password policy, MFA enforcement and application
      passwords need a login to check, so they are never reported as missing. */
   tasks.push(async () => {
-    const url = base + 'wp-login.php';
+    let url = base + 'wp-login.php';
     const out = [];
+    const isForm = x => x.status === 200 && /id=["']loginform["']|name=["']log["']/.test(x.text);
     try {
-      const r = await safeFetch(ctx, url, { follow: 2, sameSite: true, maxBytes: 128 * 1024 });
-      const isLogin = r.status === 200 && /id=["']loginform["']|name=["']log["']/.test(r.text);
+      let r = await safeFetch(ctx, url, { follow: 2, sameSite: true, maxBytes: 128 * 1024 });
+      /* /wp-admin/ and /login/ lead to the same form when wp-login.php works, so they are only tried when it
+         shows no form and did not refuse the scanner: a hidden-login plugin may answer one of them. */
+      let moved = null;
+      if (!isForm(r) && !refusal(r) && r.status !== 401 && r.status !== 403 && r.status !== 429) {
+        for (const alt of [base + 'wp-admin/', origin + '/login/']) {
+          try {
+            const r2 = await safeFetch(ctx, alt, { follow: 3, sameSite: true, maxBytes: 128 * 1024 });
+            if (isForm(r2)) { moved = { from: r, at: r2.url }; r = r2; url = r2.url; break; }
+          } catch { /* next */ }
+        }
+      }
+      const isLogin = isForm(r);
+      if (isLogin) {
+        const flat = r.text.replace(/\\\//g, '/');
+        const refs = assetRefs(flat, host, null);
+        for (const [kind, map] of [['plugin', refs.plugins], ['theme', refs.themes]]) for (const [slug, e] of map) {
+          const src = e.own ? `${e.own} file reference${e.own > 1 ? 's' : ''} on the login page` : e.marker ? 'its own HTML marker on the login page' : 'files on another host, referenced on the login page';
+          const v = Object.keys(e.vers);
+          loginComps.push({ type: kind, slug, detection: e.own || e.marker ? 'high' : 'possible', version: e.genVersion || (v.length === 1 ? v[0] : null),
+            versionSource: e.genVersion ? 'its own HTML marker' : v.length === 1 ? '?ver= parameter on its files' : null, versionConfidence: e.genVersion ? 'high' : v.length === 1 ? 'possible' : 'unknown', sources: [src], evidence: [src] });
+        }
+      }
+      if (moved) out.push(info('login-default', 'login', 'The login form is at a custom address', { url, evidence: [`wp-login.php: HTTP ${moved.from.status}`, `Login form found at ${new URL(url).pathname}`], description: 'wp-login.php does not show the form, but the standard /wp-admin/ or /login/ redirect still leads to it.', why: 'Moving the login address cuts automated noise, but it is easy to find this way, so it is not protection on its own.', remediation: 'Rely on strong passwords, two-factor login and failed-attempt limits.', references: [REF.bruteForce] }));
       if (!isLogin) {
         const ref = refusal(r);
         if (ref || r.status === 401 || r.status === 403) out.push(info('login-default', 'login', 'The default login page refuses the scanner', { evidence: [`HTTP ${r.status}`], description: ref ? ref.text : 'wp-login.php answered with a refusal. It may be restricted by IP address or protected by a firewall; the scanner cannot tell which.' }));
@@ -214,7 +254,7 @@ export async function surface(ctx, t) {
         out.push(notVerified('login-protection', 'login', 'Login protection', { description: 'The login form could not be inspected. Rate limiting, password policy and two-factor enforcement can\u2019t be checked without logging in in any case.' }));
         return out;
       }
-      out.push(info('login-default', 'login', 'Default login page is reachable', { url, description: 'wp-login.php shows the standard WordPress login form. This is normal and not a weakness by itself.', why: 'Bots try passwords against this address constantly, so strong passwords, two-factor login and failed-attempt limits matter.', remediation: 'Use strong unique passwords and two-factor login; limit failed attempts. Moving the login address cuts noise but is not protection on its own.', references: [REF.bruteForce] }));
+      if (!moved) out.push(info('login-default', 'login', 'Default login page is reachable', { url, description: 'wp-login.php shows the standard WordPress login form. This is normal and not a weakness by itself.', why: 'Bots try passwords against this address constantly, so strong passwords, two-factor login and failed-attempt limits matter.', remediation: 'Use strong unique passwords and two-factor login; limit failed attempts. Moving the login address cuts noise but is not protection on its own.', references: [REF.bruteForce] }));
       const t = r.text;
       const challenge = /g-recaptcha|recaptcha\/api\.js|h-captcha|hcaptcha\.com|cf-turnstile|challenges\.cloudflare\.com|captcha/i.test(t);
       const mfa = /wfls|two-factor|two_factor|wp-2fa|miniorange|duo_|itsec-2fa|google-authenticator|wordfence-ls/i.test(t);
@@ -279,5 +319,5 @@ export async function surface(ctx, t) {
   const checks = [];
   for (const r of results) Array.isArray(r) ? checks.push(...r) : checks.push(r);
   checks.push(na('wp-cron', 'endpoints', 'wp-cron.php (not requested)', { description: 'Not requested on purpose: loading wp-cron.php runs the site\u2019s scheduled tasks, so a scanner should not call it.' }));
-  return { checks };
+  return { checks, components: loginComps };
 }

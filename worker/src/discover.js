@@ -65,6 +65,49 @@ export function restUrl(root, route) {
   return root.replace(/\/?$/, '/') + route;
 }
 
+/* Plugins and themes a page references: /wp-content/plugins|themes/<slug>/ file paths (with the host that
+   serves each file and any ?ver= value) and the plugins that print their own HTML marker. Shared by the home
+   page, the login page and the other public pages, so every page is read by the same rules. */
+export function assetRefs(flat, host, coreVersion, plugins = new Map(), themes = new Map()) {
+  for (const m of flat.matchAll(/(?:(?:https?:)?\/\/([a-z0-9.-]+(?::\d+)?))?\/wp-content\/(plugins|themes)\/([a-z0-9][a-z0-9._-]{0,79})\/([^"'\s<>)]*?)(?:\?(?:[^"'\s<>)]*?&)?ver=([0-9][0-9a-z.\-]{0,23}))?["'\s<>)&]/gi)) {
+    const map = m[2].toLowerCase() === 'plugins' ? plugins : themes;
+    const slug = m[3].toLowerCase();
+    const e = map.get(slug) || { slug, vers: {}, refs: 0, own: 0, ext: new Set(), files: [] };
+    e.refs++;
+    const fh = m[1] ? m[1].toLowerCase().replace(/:\d+$/, '') : host;
+    if (fh === host || sameSite(fh, host)) e.own++; else e.ext.add(fh);
+    if (e.files.length < 3 && m[4]) e.files.push(`/wp-content/${m[2].toLowerCase()}/${slug}/${m[4]}`.slice(0, 140));
+    if (m[5] && looksLikeVersion(m[5]) && m[5] !== coreVersion) e.vers[m[5]] = (e.vers[m[5]] || 0) + 1;
+    map.set(slug, e);
+  }
+  for (const [re, slug] of GEN_PLUGINS) {
+    const m = flat.match(re);
+    if (!m) continue;
+    const e = plugins.get(slug) || { slug, vers: {}, refs: 0, own: 0, ext: new Set(), files: [] };
+    e.marker = true;
+    if (m[1] && looksLikeVersion(m[1])) { e.genVersion = m[1]; }
+    plugins.set(slug, e);
+  }
+  return { plugins, themes };
+}
+
+/* Same-site page links from the home page, for the pages step to choose from (never assets, feeds,
+   the REST API or admin addresses). Paths only, at most 60. */
+const SKIP_LINK = /^\/(?:wp-(?:content|includes|admin|json)\/|wp-[a-z-]+\.php|xmlrpc\.php|feed\/|comments\/feed|cdn-cgi\/)|\.(?:jpe?g|png|gif|webp|svg|ico|css|js|pdf|zip|xml|txt|mp[34]|webm|docx?|xlsx?)$/i;
+export function pageLinks(flat, pageUrl, max = 60) {
+  const u = new URL(pageUrl), seen = new Set(), out = [];
+  for (const m of flat.matchAll(/<a\b[^>]*?\bhref=["']([^"'#\s]{1,300})/gi)) {
+    let x; try { x = new URL(m[1].replace(/&amp;/g, '&'), u); } catch { continue; }
+    if (!/^https?:$/.test(x.protocol) || !(x.hostname === u.hostname || sameSite(x.hostname, u.hostname))) continue;
+    if (x.search || SKIP_LINK.test(x.pathname) || x.pathname === '/' || x.pathname === u.pathname) continue;
+    const path = x.pathname.replace(/\/{2,}/g, '/');
+    if (seen.has(path)) continue;
+    seen.add(path); out.push(path);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
 /* ---------- pure analysis of a fetched home page (exported for tests) ---------- */
 export function analyseHome(html, headers, finalUrl) {
   const u = new URL(finalUrl);
@@ -103,26 +146,7 @@ export function analyseHome(html, headers, finalUrl) {
     if (best && best[1] >= 2) { out.version = best[0]; out.versionSource = '?ver= parameter on core files'; out.versionConfidence = 'possible'; out.versionSources = ['?ver= parameter on core files']; }
   }
 
-  /* plugins and themes referenced in the page, with the host that serves each file */
-  for (const m of flat.matchAll(/(?:(?:https?:)?\/\/([a-z0-9.-]+(?::\d+)?))?\/wp-content\/(plugins|themes)\/([a-z0-9][a-z0-9._-]{0,79})\/([^"'\s<>)]*?)(?:\?(?:[^"'\s<>)]*?&)?ver=([0-9][0-9a-z.\-]{0,23}))?["'\s<>)&]/gi)) {
-    const map = m[2].toLowerCase() === 'plugins' ? out.plugins : out.themes;
-    const slug = m[3].toLowerCase();
-    const e = map.get(slug) || { slug, vers: {}, refs: 0, own: 0, ext: new Set(), files: [] };
-    e.refs++;
-    const fh = m[1] ? m[1].toLowerCase().replace(/:\d+$/, '') : u.hostname;
-    if (fh === u.hostname || sameSite(fh, u.hostname)) e.own++; else e.ext.add(fh);
-    if (e.files.length < 3 && m[4]) e.files.push(`/wp-content/${m[2].toLowerCase()}/${slug}/${m[4]}`.slice(0, 140));
-    if (m[5] && looksLikeVersion(m[5]) && m[5] !== out.version) e.vers[m[5]] = (e.vers[m[5]] || 0) + 1;
-    map.set(slug, e);
-  }
-  for (const [re, slug] of GEN_PLUGINS) {
-    const m = flat.match(re);
-    if (!m) continue;
-    const e = out.plugins.get(slug) || { slug, vers: {}, refs: 0, own: 0, ext: new Set(), files: [] };
-    e.marker = true;
-    if (m[1] && looksLikeVersion(m[1])) { e.genVersion = m[1]; }
-    out.plugins.set(slug, e);
-  }
+  assetRefs(flat, u.hostname, out.version, out.plugins, out.themes);
 
   /* front-end libraries */
   for (const lib of LIBS) {
@@ -373,11 +397,19 @@ export async function discover(ctx, target) {
   checks.push(await sourceMapCheck(ctx, html, home.url));
 
   /* WordPress-only follow-ups: feed (version) and REST index (namespaces) */
-  let namespaces = [];
+  let namespaces = [], restPublic = false;
+  const posts = [];
   if (a.wp) {
     /* the RSS feed's generator tag is a second, independent source of the core version */
+    /* /feed/ needs pretty permalinks; ?feed=rss2 is the same feed without them, so it is only tried when /feed/
+       gives no RSS. The feed's newest posts also give the pages step a real single-post address. */
     try {
-      const feed = await safeFetch(ctx, a.base + 'feed/', { follow: 2, sameSite: true, maxBytes: 32 * 1024, accept: 'application/rss+xml,application/xml,text/xml' });
+      let feed = await safeFetch(ctx, a.base + 'feed/', { follow: 2, sameSite: true, maxBytes: 32 * 1024, accept: 'application/rss+xml,application/xml,text/xml' });
+      if (!/<rss[\s>]|<feed[\s>]/i.test(feed.text.slice(0, 2048))) feed = await safeFetch(ctx, a.base + '?feed=rss2', { follow: 2, sameSite: true, maxBytes: 32 * 1024, accept: 'application/rss+xml,application/xml,text/xml' });
+      for (const m of feed.text.matchAll(/<item>[\s\S]{0,4000}?<link>\s*([^<\s]{1,300})\s*<\/link>/g)) {
+        try { const x = new URL(m[1].replace(/&amp;/g, '&')); if (sameSite(x.hostname, final.hostname) || x.hostname === final.hostname) posts.push(x.pathname + x.search); } catch { /* ignore */ }
+        if (posts.length >= 2) break;
+      }
       const g = feed.text.match(/<generator>https?:\/\/wordpress\.org\/\?v=([\d.]+)<\/generator>/i);
       if (g) {
         if (a.version === g[1] && a.versionSource === 'generator meta tag') { a.versionConfidence = 'confirmed'; a.versionSource = 'generator meta tag and RSS feed'; }
@@ -387,9 +419,18 @@ export async function discover(ctx, target) {
     } catch { /* optional */ }
     if (a.restRoot && sameSite(new URL(a.restRoot).hostname, final.hostname)) {
       try {
-        const r = await safeFetch(ctx, a.restRoot, { follow: 2, sameSite: true, maxBytes: 1536 * 1024, accept: 'application/json' });
-        const m = r.status === 200 && r.text.match(/"namespaces"\s*:\s*\[([^\]]{0,8000})\]/);
+        let r = await safeFetch(ctx, a.restRoot, { follow: 2, sameSite: true, maxBytes: 1536 * 1024, accept: 'application/json' });
+        let m = r.status === 200 && r.text.match(/"namespaces"\s*:\s*\[([^\]]{0,8000})\]/);
+        /* /wp-json/ needs pretty permalinks and is sometimes blocked by path; ?rest_route=/ reaches the same index.
+           Tried only when /wp-json/ answered with neither the index nor a WordPress refusal. */
+        if (!m && !a.restRoot.includes('rest_route=') && !/"code"\s*:\s*"/.test(r.text.slice(0, 4096))) {
+          const alt = a.base + '?rest_route=/';
+          const r2 = await safeFetch(ctx, alt, { follow: 2, sameSite: true, maxBytes: 1536 * 1024, accept: 'application/json' });
+          const m2 = r2.status === 200 && r2.text.match(/"namespaces"\s*:\s*\[([^\]]{0,8000})\]/);
+          if (m2) { r = r2; m = m2; a.restRoot = alt; }
+        }
         if (m) {
+          restPublic = true;
           namespaces = [...m[1].matchAll(/"([^"]{1,80})"/g)].map(x => x[1].replace(/\\\//g, '/'));
           checks.push(info('rest-index', 'rest', 'REST API index is public', { url: a.restRoot, evidence: [`${namespaces.length} namespaces: ${namespaces.slice(0, 12).join(', ')}${namespaces.length > 12 ? '\u2026' : ''}`], description: 'The REST API answers and lists the route groups plugins have registered. This is normal WordPress behaviour.', why: 'It is not a vulnerability by itself, but it reveals some installed plugins.', remediation: 'No action needed. Plugins that restrict the REST API can hide it from logged-out visitors if you prefer.' }));
           if (/"multisite"\s*:\s*true|wp\/v2\/sites/.test(r.text)) a.multisite = true;
@@ -406,6 +447,8 @@ export async function discover(ctx, target) {
       redirects: home.hops.map(h => `${h.status} ${h.url} \u2192 ${h.location}`) },
     wordpress: { detected: a.wp, confidence: a.wpConfidence, signals: a.signals, version: a.version, versionSource: a.versionSource,
       versionConfidence: a.wp ? (a.versionConfidence || 'unknown') : null, multisite: a.multisite },
-    components, checks
+    components, checks,
+    /* hand-off to the pages step: links the site itself publishes (never guessed addresses) */
+    crawl: a.wp ? { links: pageLinks(html.replace(/\\\//g, '/'), home.url), posts, restPublic, namespaces: namespaces.filter(n => NAMESPACES[n]) } : null
   };
 }

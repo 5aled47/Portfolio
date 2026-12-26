@@ -1,8 +1,9 @@
 /* WordPress Security Check: Cloudflare Worker API for https://khaledbarbar.me/tools/wp-security-check/
-   A scan is six calls, so each stays inside the Free plan's 50-subrequest and CPU limits:
+   A scan is seven calls, so each stays inside the Free plan's 50-subrequest and CPU limits:
      POST /v1/scan/start       {url, consent:true}      -> detection, headers, HTTPS; returns a signed token
      POST /v1/scan/exposure    {token}                  -> well-known sensitive files (content signatures + baseline)
      POST /v1/scan/surface     {token}                  -> REST users, author archives, login page, XML-RPC, readme
+     POST /v1/scan/pages       {token, links, posts, restPublic, known} -> plugins on other public pages (src/pages.js)
      POST /v1/scan/components  {token, components}      -> plugin/theme version fingerprints
      POST /v1/scan/intel       {token, wordpress, components} -> vulnerabilities and maintenance (no target requests)
      POST /v1/scan/dns         {token}                  -> DNS, email domain, www redirect
@@ -16,6 +17,7 @@ import { overLimit } from './limiter.js';
 import { discover } from './discover.js';
 import { exposure, surface } from './exposure.js';
 import { components } from './components.js';
+import { pages } from './pages.js';
 import { intel } from './intel.js';
 import { dnsChecks } from './dns.js';
 import { publicError } from './findings.js';
@@ -146,7 +148,7 @@ export default {
         const token = await signToken(env, { h: r.target.host, b: r.target.base, r: r.target.restRoot, w: !!r.wordpress.detected, e: Math.floor(Date.now() / 1000) + TOKEN_TTL });
         return json({ ...r, token, step, requests: ctx.used, scanner: VERSION }, 200, cors);
       }
-      if (!['exposure', 'surface', 'components', 'intel', 'dns', 'reputation'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
+      if (!['exposure', 'surface', 'pages', 'components', 'intel', 'dns', 'reputation'].includes(step)) return fail('not_found', 'Unknown scan step.', 404, cors);
       if (await overLimit(env, [{ rule: 'step', key: await ipKey(env, ip) }])) return fail('rate_limited', LIMIT_MSG.step, 429, { ...cors, 'retry-after': '60' });
       const t = await readToken(env, body.token);
       const sig = String(body.token).split('.').pop().slice(0, 32);
@@ -157,6 +159,7 @@ export default {
       let r;
       if (step === 'exposure') r = t.w ? await exposure(ctx, tgt) : { checks: [] };
       else if (step === 'surface') r = t.w ? await surface(ctx, tgt) : { checks: [] };
+      else if (step === 'pages') r = t.w ? await pages(ctx, tgt, { links: body.links, posts: body.posts, restPublic: body.restPublic === true, known: body.known }) : { components: [], checks: [] };
       else if (step === 'components') r = t.w ? await components(ctx, tgt, body.components) : { components: [] };
       else if (step === 'intel') r = await intel(ctx, { wordpressDetected: t.w, wordpress: body.wordpress, components: t.w ? body.components : [], includeCore: body.includeCore !== false });
       else if (step === 'reputation') r = { checks: reputationFindings(await reputation(ctx, { domain: t.h, mode: 'web' }, env)) };

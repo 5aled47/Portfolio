@@ -14,7 +14,7 @@
   var CAT = { wordpress: 'WordPress core', components: 'Plugins and themes', vulnerabilities: 'Known vulnerabilities', exposure: 'Exposed files', rest: 'REST API and users',
     login: 'Login', endpoints: 'XML-RPC and endpoints', https: 'HTTPS', headers: 'Security headers', javascript: 'Scripts and libraries', disclosure: 'Information disclosure', dns: 'DNS', email: 'Email domain', reputation: 'Blacklist and reputation' };
   var STEPS = [['start', 'Find WordPress, its version, plugins and themes'], ['exposure', 'Check for exposed sensitive files'], ['surface', 'Check users, login page and XML-RPC'],
-    ['components', 'Read plugin and theme versions'], ['intel', 'Match versions against known vulnerabilities'], ['dns', 'Check DNS and the email domain'], ['reputation', 'Check domain and IP blacklists']];
+    ['pages', 'Look for plugins on other public pages'], ['components', 'Read plugin and theme versions'], ['intel', 'Match versions against known vulnerabilities'], ['dns', 'Check DNS and the email domain'], ['reputation', 'Check domain and IP blacklists']];
   var running = false, last = null, lastUrl = null;
   var WPORG_MSG = 'WordPress.org could not be reached for some components, so update status is incomplete.';
 
@@ -58,16 +58,25 @@
       var repP = post('reputation', { token: token }).then(count).then(function (d) { add(res, d.checks); setStep('reputation', 'done'); }, function (e) { stepFail(res, 'reputation', e); });
       dnsP = Promise.all([dnsP, repP]);
       if (!wp) {
-        ['exposure', 'surface', 'components'].forEach(function (id) { setStep(id, 'skip', 'not WordPress'); });
+        ['exposure', 'surface', 'pages', 'components'].forEach(function (id) { setStep(id, 'skip', 'not WordPress'); });
         setStep('intel', 'skip', 'not WordPress');
         return dnsP;
       }
       setStep('exposure', 'run'); setStep('dns', 'run');
       var expP = post('exposure', { token: token }).then(count).then(function (d) { add(res, d.checks); setStep('exposure', 'done'); }, function (e) { stepFail(res, 'exposure', e); });
       setStep('surface', 'run');
-      var surP = post('surface', { token: token }).then(count).then(function (d) { add(res, d.checks); setStep('surface', 'done'); }, function (e) { stepFail(res, 'surface', e); });
+      var surP = post('surface', { token: token }).then(count).then(function (d) { add(res, d.checks); found(res, d.components); setStep('surface', 'done'); }, function (e) { stepFail(res, 'surface', e); });
+      /* plugins that only load on inner pages: links the site publishes, one page per kind (worker/src/pages.js) */
+      setStep('pages', 'run');
+      var crawl = s.crawl || {};
+      var pagesP = post('pages', { token: token, links: (crawl.links || []).slice(0, 60), posts: (crawl.posts || []).slice(0, 2), restPublic: crawl.restPublic === true,
+        known: res.components.map(function (c) { return { type: c.type, slug: c.slug }; }).slice(0, 60) }).then(count)
+        .then(function (d) { add(res, d.checks); var n = found(res, d.components); setStep('pages', 'done', n ? n + ' more found' : 'nothing new'); }, function (e) { stepFail(res, 'pages', e); });
       setStep('components', 'run');
-      var compP = (res.components.length ? post('components', { token: token, components: res.components.slice(0, 16) }).then(count) : Promise.resolve({ components: [] }))
+      /* versions are read once both the login page and the other pages have been seen */
+      var compP = Promise.all([surP, pagesP]).then(function () {
+        return res.components.length ? post('components', { token: token, components: res.components.slice(0, 24) }).then(count) : { components: [] };
+      })
         .then(function (d) { if (d.components.length) res.components = merge(res.components, d.components); setStep('components', 'done', res.components.length + ' found'); },
           function (e) { stepFail(res, 'components', e); });
       return compP.then(function () {
@@ -92,6 +101,20 @@
     });
   }
   function add(res, checks) { (checks || []).forEach(function (c) { if (!res.checks.some(function (x) { return x.id === c.id; })) res.checks.push(c); }); }
+  /* components found by the surface and pages steps: new ones are added; for ones already known only the
+     extra evidence is kept, so a weaker source never replaces a stronger detection or version */
+  function found(res, list) {
+    var n = 0;
+    (list || []).forEach(function (c) {
+      if (!c || !c.slug) return;
+      var k = res.components.filter(function (x) { return x.type === c.type && x.slug === c.slug; })[0];
+      var extra = c.alsoSeen || c.sources || [];
+      if (k) { k.sources = (k.sources || []).concat(extra.filter(function (x) { return (k.sources || []).indexOf(x) < 0; })).slice(0, 8); k.evidence = k.sources; return; }
+      if (c.alsoSeen) return;
+      res.components.push(c); n++;
+    });
+    return n;
+  }
   function merge(a, b) {
     var out = a.slice();
     b.forEach(function (c) {
@@ -103,7 +126,7 @@
   function stepFail(res, id, e) {
     setStep(id, 'fail');
     var name = (STEPS.filter(function (s) { return s[0] === id; })[0] || [id, id])[1];
-    res.checks.push({ id: 'step-' + id, category: id === 'dns' ? 'dns' : id === 'reputation' ? 'reputation' : id === 'intel' ? 'vulnerabilities' : id === 'components' ? 'components' : id === 'surface' ? 'login' : 'exposure',
+    res.checks.push({ id: 'step-' + id, category: id === 'dns' ? 'dns' : id === 'reputation' ? 'reputation' : id === 'intel' ? 'vulnerabilities' : id === 'components' || id === 'pages' ? 'components' : id === 'surface' ? 'login' : 'exposure',
       title: name + ': could not finish', status: 'error', description: e.message });
     res.limits.push(name + ': ' + e.message);
   }

@@ -479,7 +479,10 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
 - **Exception: the WordPress Security Check** (`/tools/wp-security-check/`) is the one tool with a server side,
   a Cloudflare Worker in `worker/` (see `worker/README.md`), at
   `https://wp-security-check.khaled-barbar-8f7.workers.dev`. Sevalla does not deploy it: after editing `worker/`,
-  run its tests (`node --test worker/test/scanner.test.mjs worker/test/score.test.mjs`) and deploy with Wrangler from `worker/`. The page
+  run its tests (`node --test worker/test/scanner.test.mjs worker/test/score.test.mjs`) and deploy with Wrangler from `worker/`.
+  Plugin discovery beyond the home page (`worker/src/pages.js`) follows `worker/URI-CLASSIFICATION.md`: public
+  addresses only, one request per group of equivalent addresses (fall-backs only on failure), pages taken from
+  links the site publishes and never guessed, nothing that changes state. Keep that file in step when adding a URI. The page
   (`assets/tools/wp-security-check.js`) only calls the Worker and renders the report. Rules that must hold:
   passive checks only (no logins, password guessing, exploits, POST except the one XML-RPC `system.listMethods`,
   no `wp-cron`); every fetch goes through `safeFetch` (SSRF checks on every redirect hop); exposed files are

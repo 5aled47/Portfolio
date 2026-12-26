@@ -7,7 +7,7 @@
 import { safeFetch, pool } from './net.js';
 import { looksLikeVersion } from './version.js';
 
-export const MAX_COMPONENTS = 16;
+export const MAX_COMPONENTS = 24;
 const SLUG = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 
 export function parseReadme(text) {
@@ -28,6 +28,8 @@ export async function components(ctx, t, list) {
   const base = t.base;
   const out = await pool(comps, 6, async c => {
     const r = { ...c, sources: Array.isArray(c.sources) ? c.sources.slice(0, 6).map(String) : [] };
+    /* already read by the pages step (back-end plugin probes): no second request for the same file */
+    if (c.read === true && (r.sources || []).some(x => /readme\.txt read from the site/.test(x))) { r.evidence = r.sources; return r; }
     const file = c.type === 'plugin' ? 'readme.txt' : 'style.css';
     const url = `${base}wp-content/${c.type}s/${c.slug}/${file}`;
     try {

@@ -16,6 +16,8 @@ export const DNS = {
   'denyonly.example-site.com': { A: ['93.184.216.43'] },
   'ratelimit.example-site.com': { A: ['93.184.216.44'] },
   'challenge.example-site.com': { A: ['93.184.216.45'] },
+  'pages.example-site.com': { A: ['93.184.216.46'] },
+  'pages2.example-site.com': { A: ['93.184.216.47'] },
   'example-site.com': { MX: ['10 mx.example-site.com.'], TXT: ['"v=spf1 include:_spf.google.com ?all"'], CAA: [] }
 };
 
@@ -78,6 +80,36 @@ export function makeFetch(extra = {}) {
       if (p === '/') return resp(200, HIDDEN_HOME.replace(/hidden\./g, 'ratelimit.'), { 'content-type': 'text/html' });
       return resp(429, 'Too Many Requests', { 'retry-after': '60' });
     }
+    /* a site whose plugins only load on inner pages (pages step and login fall-back) */
+    if (host === 'pages.example-site.com') {
+      const H = 'https://pages.example-site.com';
+      const page = body => resp(200, `<!doctype html><html><head><meta name="generator" content="WordPress 6.4.2" /><link rel="https://api.w.org/" href="${H}/wp-json/" />
+<link rel="stylesheet" href="/wp-includes/css/dist/block-library/style.min.css?ver=6.4.2" /><link rel="stylesheet" href="/wp-content/themes/twentytwentyfour/style.css?ver=1.0" />${body}</head><body>
+<a href="/contact-us/">Contact</a><a href="/contact/">Contact again</a><a href="/about/">About</a><a href="/shop/">Shop</a><a href="${H}/wp-content/uploads/x.pdf">PDF</a><a href="https://other.example/">Out</a></body></html>`, { 'content-type': 'text/html; charset=utf-8' });
+      if (p === '/') return page('');
+      if (p === '/feed/') return resp(200, `<rss><channel><generator>https://wordpress.org/?v=6.4.2</generator><item><title>Hi</title><link>${H}/hello-world/</link></item></channel></rss>`);
+      if (p === '/wp-json/') return resp(200, '{"namespaces":["wp/v2","oembed/1.0"]}', { 'content-type': 'application/json' });
+      if (p === '/robots.txt') return resp(200, `# START YOAST BLOCK\nUser-agent: *\nDisallow: /wp-content/plugins/hidden-plugin/\nSitemap: ${H}/sitemap_index.xml\n`, { 'content-type': 'text/plain' });
+      if (p === '/contact-us/') return page('<link rel="stylesheet" href="/wp-content/plugins/wpforms-lite/assets/css/wpforms-full.min.css?ver=1.8.5" /><script src="/wp-content/plugins/wpforms-lite/assets/js/wpforms.min.js?ver=1.8.5"></script>');
+      if (p === '/hello-world/') return page('<script src="/wp-content/plugins/social-warfare/assets/js/script.min.js?ver=4.4.1"></script>');
+      if (p === '/shop/') return resp(301, '', { location: H + '/' });
+      if (p === '/wp-login.php') return resp(404, 'nope');
+      if (p === '/wp-admin/') return resp(302, '', { location: H + '/secret-door/?redirect_to=x' });
+      if (p === '/secret-door/?redirect_to=x') return resp(200, '<form name="loginform" id="loginform"><input name="log"></form><script src="/wp-content/plugins/wps-hide-login/x.js?ver=1.9.11"></script><script src="/wp-content/plugins/wordfence/js/login.js?ver=7.10.0"></script>', { 'content-type': 'text/html' });
+      if (p === '/wp-content/plugins/wordfence/readme.txt') return resp(206, '=== Wordfence Security ===\nStable tag: 7.10.0\n');
+      return resp(404, 'nope');
+    }
+    /* few links on the home page: the sitemap (core wp-sitemap.xml) supplies the pages */
+    if (host === 'pages2.example-site.com') {
+      const H = 'https://pages2.example-site.com';
+      if (p === '/') return resp(200, `<!doctype html><meta name="generator" content="WordPress 6.4.2" /><link rel="stylesheet" href="/wp-content/themes/astra/style.css?ver=4.1.0" /><a href="/about/">About</a>`, { 'content-type': 'text/html' });
+      if (p === '/robots.txt') return resp(200, 'User-agent: *\nDisallow:\n', { 'content-type': 'text/plain' });
+      if (p === '/wp-sitemap.xml') return resp(200, `<?xml version="1.0"?><sitemapindex><sitemap><loc>${H}/wp-sitemap-posts-post-1.xml</loc></sitemap><sitemap><loc>${H}/wp-sitemap-posts-page-1.xml</loc></sitemap></sitemapindex>`);
+      if (p === '/wp-sitemap-posts-page-1.xml') return resp(200, `<?xml version="1.0"?><urlset><url><loc>${H}/book-a-table/booking/</loc></url><url><loc>${H}/contact/</loc></url><url><loc>${H}/booking/</loc></url></urlset>`);
+      if (p === '/book-a-table/booking/') return resp(200, '<html><script src="/wp-content/plugins/restaurant-reservations/a.js?ver=2.6.1"></script></html>', { 'content-type': 'text/html' });
+      if (p === '/contact/') return resp(200, '<html><link rel="stylesheet" href="/wp-content/plugins/contact-form-7/s.css?ver=5.8"></html>', { 'content-type': 'text/html' });
+      return resp(404, 'nope');
+    }
     if (host === 'challenge.example-site.com') return resp(403, '<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>cf-chl-</body></html>', { 'content-type': 'text/html', 'cf-mitigated': 'challenge' });
     if (host === 'evil-redirect.example-site.com') return resp(302, '', { location: 'https://internal.example-site.com/admin' });
     if (host === 'soft404.example-site.com') return resp(200, SOFT, { 'content-type': 'text/html' });
@@ -106,6 +138,9 @@ export function makeFetch(extra = {}) {
       if (p === '/.git/HEAD') return resp(200, 'ref: refs/heads/main\n');
       if (p === '/wp-content/debug.log') return resp(206, '[01-Jan-2024 10:00:00 UTC] PHP Warning:  Undefined array key in /home/demo/x.php on line 3\n');
       if (p === '/backup.zip') return resp(206, new Uint8Array([0x50, 0x4b, 0x03, 0x04]));
+      if (p === '/.DS_Store') return resp(206, new Uint8Array([0, 0, 0, 1, 0x42, 0x75, 0x64, 0x31]));
+      if (p === '/.htpasswd') return resp(206, 'admin:$apr1$abc$def\n');
+      if (p === '/installer.php') return resp(200, '<html><title>Page</title><body>Welcome to our blog</body></html>');
       if (p === '/wp-admin/install.php') return resp(200, '<h1>Already Installed</h1><p>You appear to have already installed WordPress.</p>');
       if (p === '/readme.html') return resp(200, '<title>WordPress &#8250; ReadMe</title>');
       if (p === '/feed/') return resp(200, '<rss><channel><generator>https://wordpress.org/?v=6.2.1</generator></channel></rss>');

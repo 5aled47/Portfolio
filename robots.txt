@@ -2,6 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /resume-source/
 
-# All pages, including the case studies under /work/, are public and indexable.
-# /resume-source/ only holds the HTML source of the résumé PDF.
 Sitemap: https://khaledbarbar.me/sitemap.xml

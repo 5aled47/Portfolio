@@ -223,5 +223,25 @@ export const SCENES = [
           /* token: three joined segments */
           + R(426, 204, 88, 62, 10, C.soft, { w: 3.5 }) + R(436, 226, 20, 18, 4, C.red, { w: 3 }) + R(462, 226, 20, 18, 4, C.site, { w: 3 }) + R(488, 226, 18, 18, 4, C.green, { w: 3 })
           + O(459, 235, 2.5, C.ink, { stroke: null }) + O(485, 235, 2.5, C.ink, { stroke: null })
-          + O(322, 250, 18) }) }
+          + O(322, 250, 18) }) },
+
+  /* Misc: the section for handy tools that don't fit elsewhere. Bolt rests a hand on an open box of odds and ends:
+     a course card with a play button and a graduation cap (the LinkedIn Learning tool), a lightbulb and a puzzle piece. */
+  { id: 'tools-misc', vb: [57, 0, 505, 425], alt: 'Bolt resting a hand on an open box of odds and ends. Out of it rise a course card with a play button and a graduation cap, a lightbulb and a puzzle piece.',
+    svg: () => {
+      const back = P('M344 262 L372 236 L532 236 L504 262 Z', { fill: C.mid, w: 4 });
+      const card = R(354, 78, 112, 78, 12, C.white, { w: 4 }) + R(366, 90, 88, 46, 8, C.visor, { w: 3 }) + P('M402 101 L402 125 L422 113 Z', { fill: C.cyan, stroke: C.cyan, w: 3 })
+        + P('M366 146 L414 146', { stroke: C.mid, w: 5 }) + P('M422 146 L440 146', { stroke: C.siteL, w: 5 })
+        /* graduation cap on the card's corner */
+        + P('M470 88 L470 102 Q488 112 506 102 L506 88', { fill: C.site, w: 3.5 }) + P('M448 80 L488 64 L528 80 L488 96 Z', { fill: C.site, w: 3.5 })
+        + P('M528 80 L528 104', { stroke: C.amber, w: 3.5 }) + O(528, 108, 5, C.amber, { w: 2.5 });
+      const bulb = P('M380 234 Q358 226 358 204 Q358 178 384 178 Q410 178 410 204 Q410 226 388 234 Z', { fill: C.amber, w: 4 }) + R(372, 232, 24, 18, 4, C.soft, { w: 3.5 })
+        + P('M376 208 Q384 196 392 208', { w: 3 }) + P('M342 186 L332 180 M426 186 L436 180', { stroke: C.amber, w: 4 });
+      const puzzle = P('M446 180 L466 180 Q466 168 476 168 Q486 168 486 180 L506 180 L506 198 Q518 198 518 208 Q518 218 506 218 L506 246 L446 246 Z', { fill: C.site, w: 4 });
+      const front = P('M344 262 L504 262 L504 392 L344 392 Z', { fill: C.white, w: 4 }) + P('M504 262 L532 236 L532 366 L504 392 Z', { fill: C.soft, w: 4 })
+        + R(398, 300, 52, 26, 6, C.soft, { w: 3.5 }) + P('M410 313 L438 313', { stroke: C.mid, w: 4 });
+      return shadow(220, 140) + shadow(440, 110) + back + card + bulb + puzzle + front
+        + spark(326, 112, 0.8) + spark(548, 160, 0.55, C.cyan)
+        + bolt({ face: 'happy', look: [8, -4], tilt: -3, armR: { to: [350, 262], via: [300, 266] } });
+    } }
 ];

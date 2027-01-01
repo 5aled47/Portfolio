@@ -53,7 +53,8 @@ export const PLACEMENTS = {
   'tools-wordpress': { scene: 'tools-wordpress', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-server': { scene: 'tools-server', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
   'tools-guides': { scene: 'tools-guides', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
-  'tools-utilities': { scene: 'tools-utilities', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true }
+  'tools-utilities': { scene: 'tools-utilities', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true },
+  'tools-misc': { scene: 'tools-misc', size: 'xs', layout: 'stack', align: 'end', place: 'head', eager: true }
 };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

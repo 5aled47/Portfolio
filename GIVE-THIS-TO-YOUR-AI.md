@@ -551,8 +551,9 @@ He is a supporting picture that appears where he adds something, never decoratio
   "The symptom is where we start, not where we stop.", WHC "Good support should not depend on who answers the
   conversation.", Oxabox "Map, standardize, centralize."), the 404 page (`lost`), the Contact page (its two
   original states), the blog empty state only (`researcher` at a desk, "Good ideas take a little research.";
-  it disappears once an article is published), and the toolkit dashboard and each of its 8 section pages
-  (IP & Networking: network map; Utilities: digital toolkit; no captions on toolkit pages).
+  it disappears once an article is published), and the toolkit dashboard and each of its 9 section pages
+  (IP & Networking: network map; Utilities: digital toolkit; Misc: an open box of odds and ends with a course
+  card, a lightbulb and a puzzle piece; no captions on toolkit pages).
 - **Where he is not:** the menu, header, footer, skill cards, testimonials (What People Say has none on
   purpose), How I Work and Beyond Work (removed by the owner), individual tools, every blog article, the résumé, buttons. A subject-specific scene in an
   article is fine when it explains something; add it to scenes.mjs and place it with figure().

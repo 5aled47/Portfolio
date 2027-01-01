@@ -1,0 +1,35 @@
+<form class="tform" id="tool-form" novalidate>
+  <div class="tform__row">
+    <div class="field field--grow">
+      <label for="f-url">LinkedIn Learning course address</label>
+      <input id="f-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.linkedin.com/learning/course-name" required aria-describedby="f-url-hint">
+      <span class="hint" id="f-url-hint">Open the course on LinkedIn and copy the address from your browser: it looks like linkedin.com/learning/course-name.</span>
+    </div>
+  </div>
+  <div class="tform__actions">
+    <button class="btn btn--main" type="submit">Get the free link</button>
+    <p class="err" role="alert"></p>
+  </div>
+</form>
+<div class="out" id="out" aria-live="polite"></div>
+<details class="li-paste" id="li-paste">
+  <summary>Paste the page source instead</summary>
+  <div class="li-paste__b">
+    <p>If the address lookup doesn&rsquo;t work, or you need an older version of a course that LinkedIn now redirects to a newer one, use the page as your own browser sees it. The source is read on this page and is not sent anywhere.</p>
+    <ol>
+      <li>Open the course on LinkedIn.</li>
+      <li>Press <kbd>Ctrl</kbd>+<kbd>U</kbd> (<kbd>&#8984;</kbd>+<kbd>&#8997;</kbd>+<kbd>U</kbd> on a Mac) to view the page source.</li>
+      <li>Select all, copy, and paste it below.</li>
+    </ol>
+    <label for="f-src">Page source</label>
+    <textarea id="f-src" rows="6" spellcheck="false" autocomplete="off" placeholder="&lt;!DOCTYPE html&gt;&#10;&lt;html&gt;&#8230;"></textarea>
+    <div class="tform__actions">
+      <button class="btn" type="button" id="li-src-go">Find the course ID</button>
+    </div>
+  </div>
+</details>
+<aside class="li-note" aria-labelledby="li-note-h">
+  <h2 id="li-note-h">About the free 24 hours</h2>
+  <p>LinkedIn gives members free access to a course for 24 hours when it is shared in the LinkedIn feed, usually once per member account. This tool only finds the course&rsquo;s ID and builds that shared-course link: LinkedIn decides whether the free viewing applies to your account when you open it.</p>
+  <p>It is not meant to replace a LinkedIn Learning subscription, which gives unlimited access, certificates and learning paths. This tool is not affiliated with or endorsed by LinkedIn.</p>
+</aside>

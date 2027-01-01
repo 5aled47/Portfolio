@@ -17,6 +17,7 @@ export const DNS = {
   'ratelimit.example-site.com': { A: ['93.184.216.44'] },
   'challenge.example-site.com': { A: ['93.184.216.45'] },
   'pages.example-site.com': { A: ['93.184.216.46'] },
+  'www.linkedin.com': { A: ['13.107.42.14'] },
   'pages2.example-site.com': { A: ['93.184.216.47'] },
   'example-site.com': { MX: ['10 mx.example-site.com.'], TXT: ['"v=spf1 include:_spf.google.com ?all"'], CAA: [] }
 };

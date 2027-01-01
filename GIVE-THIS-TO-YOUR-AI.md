@@ -194,8 +194,8 @@ contrast before introducing a darker accent.
   owner builds with it on their own time. Dashed amber `.feat` panel (personal work), widened with `.inner--feat`.
   Copy and art side by side above 1200px; stacked with Bolt on top below that. `.feat__foot` holds the three
   `.feat__stats` (32 tools, 8 categories, 1 goal), the two CTAs (project story, `/tools/`) and the note.
-- Don't list the tools here and don't duplicate `/tools/`. Keep 32 and 8 in step with the toolkit dashboard
-  (`32 tools in 8 sections`) here, on `projects/hosting-toolkit.html`, its share image and `llms.txt`.
+- Don't list the tools here and don't duplicate `/tools/`. Keep 32 and 8 in step with the toolkit's hosting
+  sections (the dashboard's total minus the Misc section, which holds non-hosting tools) here, on `projects/hosting-toolkit.html`, its share image and `llms.txt`.
 - It is an independent personal project: never imply it was built for an employer, and never state its
   benefits as measured results (no percentages, time saved or adoption figures).
 - The project page's "Built with" list names only what the code confirms, and never the back-end platform:
@@ -498,6 +498,13 @@ Archivo (500 to 800) and Inter (400 to 600). The font stacks already fall back t
   as – or "not identified", never as 0.
   Vulnerability data comes from WPVulnerability (CC0, no key); keep its attribution line. Never name the Worker or Cloudflare on the page or in scan results. WPScan's free API is
   non-commercial and is not used. The consent checkbox is required, and a shared link never starts a scan.
+- **LinkedIn Learning Free Course Link** (section Misc, the only non-hosting section; featured) turns a course
+  address into LinkedIn's shared-course link `https://www.linkedin.com/feed/update/urn:li:lyndaCourse:<id>/`, which
+  LinkedIn opens free for 24 hours, usually once per member. The ID comes from `POST /v1/linkedin`
+  (`worker/src/linkedin.js`) or from pasted page source, read in the browser by the copy of `extractCourse()` in
+  `assets/tools/linkedin-course-link.js`: keep the two in step. Keep the note that it does not replace a
+  LinkedIn Learning subscription and is not affiliated with LinkedIn. Misc is not counted in the Hosting Toolkit
+  story's "32 tools in 8 categories".
 - **What is my IP & IP Diagnostics** shows the visitor's address on load from `/cdn-cgi/trace` (the site's own
   edge, no lookup) on a local map (`assets/tools/my-ip-data.js`, Natural Earth + OurAirports, public domain).
   "Run diagnostics" calls `POST /v1/ip` on the toolkit API (`worker/src/ip.js`, same Worker as the scanner, own

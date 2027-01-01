@@ -1,0 +1,8 @@
+{
+  "title": "LinkedIn Learning Free Course Link",
+  "short": "Paste a LinkedIn Learning course address and get the shared-course link that opens it free for 24 hours.",
+  "lead": "LinkedIn lets members watch a course shared in the feed free for 24 hours. Paste the address of the course you want, and this tool finds its course ID and builds that shared-course link for you.",
+  "runs": "api",
+  "keywords": ["linkedin", "linkedin learning", "lynda", "lynda.com", "course", "free course", "24 hours", "free 24 hours", "course link", "course id", "lyndacourse", "urn", "unlock", "share course", "online course", "training"],
+  "related": ["base64", "timestamp-converter", "password-generator"]
+}

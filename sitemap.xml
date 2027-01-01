@@ -21,6 +21,7 @@
   <url><loc>https://khaledbarbar.me/tools/server/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/guides/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/utilities/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/misc/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/dns-lookup/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/domain-lookup/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/ttl-planner/</loc></url>
@@ -53,6 +54,7 @@
   <url><loc>https://khaledbarbar.me/tools/jwt-decoder/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/timestamp-converter/</loc></url>
   <url><loc>https://khaledbarbar.me/tools/password-generator/</loc></url>
+  <url><loc>https://khaledbarbar.me/tools/linkedin-course-link/</loc></url>
   <!-- tools:end -->
   <!-- blog:start --><!-- blog:end -->
 </urlset>

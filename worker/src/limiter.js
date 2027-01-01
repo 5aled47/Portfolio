@@ -19,6 +19,8 @@ export const LIMITS = {
   ipDaily: { limit: 20000, period: 86400 }, // all IP lookups per day
   rep: { limit: 15, period: 60 },       // blacklist checks per visitor per minute
   repDaily: { limit: 10000, period: 86400 }, // all blacklist checks per day
+  li: { limit: 6, period: 60 },         // LinkedIn course lookups per visitor per minute
+  liDaily: { limit: 800, period: 86400 }, // all LinkedIn course lookups per day (cached results do not reach LinkedIn)
   siaDaily: { limit: SIA_DAILY, period: 86400 } // Spamhaus Intelligence API queries per day (monthly quota)
 };
 

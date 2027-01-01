@@ -94,5 +94,14 @@
       "timestamp-converter",
       "password-generator"
     ]
+  },
+  {
+    "id": "misc",
+    "name": "Misc",
+    "short": "Handy tools that don't fit the other sections.",
+    "lead": "Useful tools that sit outside hosting work, such as getting the free 24-hour link for a LinkedIn Learning course.",
+    "tools": [
+      "linkedin-course-link"
+    ]
   }
 ]

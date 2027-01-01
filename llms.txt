@@ -34,7 +34,7 @@ This file is a plain-language guide for AI agents and crawlers.
   - Project story: https://khaledbarbar.me/projects/hosting-toolkit.html
     Why he built it (recurring diagnostic checks turned into reusable tools), the idea, three example tools,
     what it demonstrates and the benefits it is designed to support (not measured results).
-  - The tools themselves (32 tools in 8 sections): https://khaledbarbar.me/tools/
+  - The tools themselves (33 tools in 9 sections: 32 hosting tools in 8 sections, plus a Misc section with the LinkedIn Learning Free Course Link): https://khaledbarbar.me/tools/
 - Technical Expertise (interactive explorer): https://khaledbarbar.me/#expertise
 - Projects & Experiments (personal, self-initiated work; not employer products): https://khaledbarbar.me/#projects
   - Criterion: AI-Assisted Assessment Framework (personal framework and prototype, version 5.0):
@@ -61,6 +61,7 @@ This file is a plain-language guide for AI agents and crawlers.
 - Server Configuration: [Cron Expression Generator](https://khaledbarbar.me/tools/cron-generator/), [Redirect Rule Generator](https://khaledbarbar.me/tools/redirect-rules/), [File Permissions (chmod) Calculator](https://khaledbarbar.me/tools/chmod-calculator/), [HTTP Status Code Explainer](https://khaledbarbar.me/tools/http-status-codes/)
 - Troubleshooting Guides: [Is it DNS?](https://khaledbarbar.me/tools/guides/is-it-dns/), [WordPress white screen or critical error](https://khaledbarbar.me/tools/guides/wordpress-white-screen/), [Error establishing a database connection](https://khaledbarbar.me/tools/guides/database-connection-error/), [Too many redirects](https://khaledbarbar.me/tools/guides/too-many-redirects/), [HTTPS and certificate errors](https://khaledbarbar.me/tools/guides/ssl-errors/), [Email not delivered](https://khaledbarbar.me/tools/guides/email-not-delivered/)
 - Utilities: [Base64 and URL Encoder](https://khaledbarbar.me/tools/base64/), [JWT Decoder](https://khaledbarbar.me/tools/jwt-decoder/), [Unix Timestamp Converter](https://khaledbarbar.me/tools/timestamp-converter/), [Password Generator](https://khaledbarbar.me/tools/password-generator/)
+- Misc: [LinkedIn Learning Free Course Link](https://khaledbarbar.me/tools/linkedin-course-link/)
 <!-- tools:end -->
 <!-- blog:start -->
 - Blog: https://khaledbarbar.me/blog/ (no articles published yet)

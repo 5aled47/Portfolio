@@ -61,7 +61,7 @@ if (errors.length) { console.error('Toolkit build stopped:\n - ' + errors.join('
 /* ---------------- shared pieces ---------------- */
 const NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>';
 /* One Bolt illustration per section landing page (mascot-src/placements.mjs); none on individual tools. */
-const SECTION_BOLT = { dns: 'tools-dns', email: 'tools-email', security: 'tools-ssl', ip: 'tools-ip', wordpress: 'tools-wordpress', server: 'tools-server', guides: 'tools-guides', utilities: 'tools-utilities' };
+const SECTION_BOLT = { dns: 'tools-dns', email: 'tools-email', security: 'tools-ssl', ip: 'tools-ip', wordpress: 'tools-wordpress', server: 'tools-server', guides: 'tools-guides', utilities: 'tools-utilities', misc: 'tools-utilities' };
 /* Content-Security-Policy (meta). Tool pages call public HTTPS APIs (DNS-over-HTTPS, every registry's RDAP
    server, crt.sh, a domain's MTA-STS host), so their connect-src allows https:. Scripts stay 'self'. */
 const CSP_BASE = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests";
@@ -132,6 +132,7 @@ const card = t => `<li class="tk-card" data-q="${esc((t.title + ' ' + t.short + 
 const FEATURED = [
   { id: 'wp-security-check', cta: 'Scan a WordPress site', line: 'Plugins, themes and core matched against known vulnerabilities, exposed backups and logs, login and XML-RPC exposure, headers and DNS, with a score, a coverage figure and a fix for each finding.' },
   { id: 'ssl-checker', cta: 'Check a certificate', line: 'A live test of the certificate a site serves: trust on each platform, hostname, missing intermediates, expiry, TLS versions and client compatibility, with the likely cause and fix for each problem.' },
+  { id: 'linkedin-course-link', cta: 'Get a free course link', line: 'Paste the address of any LinkedIn Learning course and get the shared-course link that LinkedIn opens free for 24 hours, with the course ID found for you.' },
   { id: 'my-ip', cta: 'Diagnose an IP', line: 'Your own address instantly, then the network and provider, registered owner and abuse contact, reverse DNS, approximate location, hosting or CDN classification, and Tor and blocklist status for any IPv4 or IPv6 address.' }
 ];
 const featCard = (t, f) => `<li class="tk-fcard">

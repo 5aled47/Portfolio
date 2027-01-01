@@ -10,7 +10,7 @@
    The token is an HMAC-signed record of the validated target, so later steps can only touch the site that
    passed validation in /start, and only for 15 minutes. (It is not tied to the visitor's IP address: browsers
    switch between IPv4 and IPv6 and mobile networks mid-scan.) Nothing is stored and URLs are not logged.
-   Also serves POST /v1/ip {ip?, reputation?} for the IP diagnostics tool (src/ip.js, own rate limits), and
+   Also serves POST /v1/linkedin {url} for the LinkedIn Learning course link tool (src/linkedin.js), and POST /v1/ip {ip?, reputation?} for the IP diagnostics tool (src/ip.js, own rate limits), and
    POST /v1/reputation {domain, mode: web|mail} for blacklist checks in other tools (src/blacklist.js). */
 import { parseTarget, makeCtx, ScanError, setTestHosts } from './net.js';
 import { overLimit } from './limiter.js';
@@ -18,6 +18,7 @@ import { discover } from './discover.js';
 import { exposure, surface } from './exposure.js';
 import { components } from './components.js';
 import { pages } from './pages.js';
+import { courseLink } from './linkedin.js';
 import { intel } from './intel.js';
 import { dnsChecks } from './dns.js';
 import { publicError } from './findings.js';
@@ -91,7 +92,7 @@ export default {
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/v1/health')) {
       return json({ service: 'WordPress Security Check API', version: VERSION, ready: !!(env.SCAN_TOKEN_KEY && env.SCAN_TOKEN_KEY.length >= 32), docs: 'https://khaledbarbar.me/tools/wp-security-check/' }, 200, cors);
     }
-    if (req.method !== 'POST' || !(url.pathname.startsWith('/v1/scan/') || url.pathname === '/v1/ip' || url.pathname === '/v1/reputation')) return fail('not_found', 'Not found.', 404, cors);
+    if (req.method !== 'POST' || !(url.pathname.startsWith('/v1/scan/') || url.pathname === '/v1/ip' || url.pathname === '/v1/reputation' || url.pathname === '/v1/linkedin')) return fail('not_found', 'Not found.', 404, cors);
     if (!cors['access-control-allow-origin']) return fail('forbidden_origin', 'This API only answers the scanner on khaledbarbar.me.', 403, cors);
     if (!env.SCAN_TOKEN_KEY || env.SCAN_TOKEN_KEY.length < 32) return fail('config', 'The scanner is not configured yet.', 503, cors);
     const ip = req.headers.get('cf-connecting-ip') || 'local';
@@ -120,6 +121,21 @@ export default {
         const known = e instanceof ScanError;
         if (!known) console.error('ip lookup failed', e && e.name);
         return fail(known ? e.code : 'internal', known ? e.message : publicError(e), known && e.code === 'invalid_ip' ? 400 : known ? 502 : 500, cors);
+      }
+    }
+
+    if (url.pathname === '/v1/linkedin') {
+      /* LinkedIn Learning course link (src/linkedin.js): no token; own rate limits; results cached 24 h */
+      try {
+        const refused = await overLimit(env, [{ rule: 'li', key: await ipKey(env, ip) }, { rule: 'liDaily', key: 'all' }]);
+        if (refused) return fail('rate_limited', refused === 'liDaily' ? 'The daily number of course lookups has been reached. Try again tomorrow, or use "Paste the page source".' : 'Too many lookups. Wait a minute and try again.', 429, { ...cors, 'retry-after': refused === 'liDaily' ? '3600' : '60' });
+        const ctx = makeCtx({ budget: 6, maxMs: 15000 });
+        const r = await courseLink(ctx, body.url);
+        return json({ ...r, requests: ctx.used }, 200, cors);
+      } catch (e) {
+        const known = e instanceof ScanError;
+        if (!known) console.error('linkedin lookup failed', e && e.name);
+        return fail(known ? e.code : 'internal', known ? e.message : publicError(e), known && ['invalid_url', 'not_found'].includes(e.code) ? 400 : known ? 502 : 500, cors);
       }
     }
 

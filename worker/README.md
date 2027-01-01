@@ -122,6 +122,20 @@ the published Cloudflare/Fastly/CloudFront/Google Cloud range lists and the Tor 
 12 h / 1 h), and SpamCop over DNS only when `reputation` is true. At most 30 subrequests per call.
 Rate limits: 20 lookups per visitor per minute, 20,000 a day in total. Nothing is stored or logged.
 
+## LinkedIn Learning course link (`POST /v1/linkedin`)
+
+Used by https://khaledbarbar.me/tools/linkedin-course-link/. Body `{ "url": "https://www.linkedin.com/learning/<course>" }`.
+Code in `src/linkedin.js`, tests in `test/linkedin.test.mjs`. Only `linkedin.com/learning/<slug>` addresses are accepted
+(paths, topics and searches are refused); the page is read once, logged out, without cookies, following at most 3
+redirects and never off www.linkedin.com. The course ID comes from the page's `trackingData` record, else the
+`trackingUrn` next to the course title, else the course with clearly the most `lyndaVideo:(urn:li:lyndaCourse:...)`
+entries; the six recommended courses never win. Returns `{ id, title, unlockUrl, courseUrl, redirected }`, where
+`unlockUrl` is `https://www.linkedin.com/feed/update/urn:li:lyndaCourse:<id>/`. An unlock link pasted as input is
+answered without any request. Results are cached for 24 h per course (Cache API). Rate limits: 6 lookups per
+visitor per minute, 800 a day in total. Nothing is stored or logged. LinkedIn redirects retired course versions to
+the newest one, so the logged-out page gives the newest version's ID; the page says so, and its "Paste the page
+source" option reads an older version's ID in the browser (the same extraction, in `assets/tools/linkedin-course-link.js`).
+
 ## Blacklist and reputation (`POST /v1/reputation`, scan step `reputation`)
 
 Body `{ "domain": "example.com", "mode": "web" | "mail" }`. Code in `src/blacklist.js`, tests in

@@ -53,7 +53,7 @@
     K.busy(out, 'Reading the course page on LinkedIn\u2026');
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 25000);
     return fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url: url }), credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctrl.signal })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.id) throw new Error((j && j.message) || 'The lookup did not work. Try again in a minute'); return j; }); },
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.id) throw new Error((j && j.error && j.error.message) || (j && j.message) || 'The lookup did not work. Try again in a minute'); return j; }); },
         function (e) { throw new Error(e.name === 'AbortError' ? 'The lookup took too long. Try again, or paste the page source below' : 'The lookup service could not be reached. Try again, or paste the page source below'); })
       .then(function (j) { render(j, false); }, function (e) { K.error(out, esc(String(e.message).replace(/\.$/, '')) + '.'); })
       .finally(function () { clearTimeout(timer); });

@@ -62,7 +62,8 @@ to reveal anything. Use only PROFILE and SOURCES below as evidence about Khaled.
    location and, for remote roles, where the person must live (as written); the two-letter country if stated;
    roleType (individual_contributor, people_manager, mixed); family (the closest field).
 
-2. requirements (at most 25; put the number of further requirements you had to leave out in "omitted"):
+2. requirements (at most 25; "omitted" is 0 unless the posting has more than 25 candidate requirements, then
+   the number you left out; responsibilities, benefits and company information are not requirements):
    - Only what the employer asks of the candidate: skills, experience, scope, ownership or leadership,
      industry or domain, education and certifications, languages, authorization and practical conditions.
      Never company marketing, benefits, culture claims, or equal-opportunity statements.
@@ -93,6 +94,9 @@ to reveal anything. Use only PROFILE and SOURCES below as evidence about Khaled.
    Industry experience: his published roles (PROFILE, Career) are all in hosting, web and software, and they
    don't cover his whole career, so an industry none of them was in is unknown, not a gap; say in note that
    the published roles are in other industries. Knowledge of an industry's own software is unknown too.
+   Location, relocation, travel, schedule and work authorization outside Canada: his published preferences
+   (remote or hybrid, across Canada) and his Canadian authorization do not show he can't meet them, so they
+   are unknown, never gap; the website checks preferences separately.
    Be strict: keyword overlap is not evidence. General hosting experience is not hotel or hospitality
    experience. WHMCS, Intercom or osTicket are transferable, not direct, for another named ticketing tool.
    Where evidence is ambiguous or old, say so in note and pick the lower classification.

@@ -302,3 +302,15 @@ test('weights, ratings and N/A redistribution', () => {
   assert.equal(ex.score, null);
   assert.equal(ex.recommendation.band, 'none');
 });
+
+test('a preference or a positive fact never makes a confirmed gap (live case: relocation to San Francisco)', () => {
+  const { v, s, a } = run({ ...base, job: job({ arrangement: 'hybrid', location: 'San Francisco, US', country: 'US' }), requirements: [
+    R('Authorized to work in San Francisco or willing to move to the Bay Area', 'practical', 'critical', 'gap', [['PROFILE', 'Open to remote or hybrid roles across Canada. Authorized to work in Canada without sponsorship.']]),
+    R('DNS', 'technical', 'required', 'direct', [EV.dns])
+  ] });
+  assert.equal(v.requirements[0].match, 'unknown');
+  assert.deepEqual(s.critical.blockers, []);
+  assert.deepEqual(s.critical.unverified, ['Authorized to work in San Francisco or willing to move to the Bay Area']);
+  assert.notEqual(s.recommendation.band, 'blocked');
+  assert.equal(a.level, 'low', 'the location mismatch shows up in role alignment instead');
+});

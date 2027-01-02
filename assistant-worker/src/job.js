@@ -90,6 +90,7 @@ const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const fold = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’‘`]/g, "'");
 const words = s => fold(s).split(/[^a-z0-9%+#.]+/).map(w => w.replace(/^\.+|\.+$/g, '')).filter(Boolean);
 const STOP = new Set('a an the and or of to in on for with at by from as is are was were be been his her he she it its this that these those their has have had over into across than more about khaled barbar who which what through while also per'.split(' '));
+const NEGATION = /\b(not|no|never|none|lacks?|isn'?t|doesn'?t|don'?t|cannot|can'?t|only)\b/i;
 const stem = w => w.length > 5 ? w.slice(0, 5) : w;
 
 /* Is the claim actually supported by the source text? Every number in the claim must appear in the source,
@@ -152,6 +153,13 @@ export function validate(raw, pack, jd = '') {
       else if (ids.has(src)) { const s = ids.get(src); if (claimSupported(claim, s.text)) refs.push(addEvidence(src, claim, s.title, s.url)); else rejected.push(claim); }
     }
     let note = str(r?.note, 280);
+    // A confirmed gap needs a published statement that the requirement isn't met. Positive facts and stated
+    // preferences ("open to remote or hybrid roles across Canada", "authorized to work in Canada") never
+    // establish one: they belong to the role-alignment check, not to capability.
+    if (match === 'gap' && refs.length && !refs.some(id => NEGATION.test(evidence.find(e => e.id === id).claim.replace(/without sponsorship/gi, '')))) {
+      refs.length = 0; match = 'unknown';
+      note = (note ? note + ' ' : '') + 'A stated preference or a positive fact doesn\u2019t prove this is missing, so it is treated as not evidenced (see role alignment).';
+    }
     if (match === 'na') refs.length = 0;
     else if (match === 'unknown') refs.length = 0;
     else if (!refs.length) {

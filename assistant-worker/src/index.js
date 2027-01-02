@@ -218,7 +218,7 @@ async function job(req, env, cors) {
     const shape = raw && typeof raw === 'object' ? Object.keys(raw).slice(0, 6).join(',') : typeof raw;
     return fail('no_requirements', source ? 'No job requirements were found on that page. Paste the job description text instead.' : 'No job requirements were found in that text. Paste the full job description.', 422, { ...cors, 'x-bolt-diag': `${provider};${diag};${shape};n=${Array.isArray(reqs) ? reqs.length : '-'};${first}`.slice(0, 200), 'access-control-expose-headers': 'x-bolt-diag' });
   }
-  return json({ ...result, ...score(result), alignment: alignment(result.job, pack.preferences), model: provider, knowledge: pack.built || '', source }, 200, cors);
+  return json({ ...result, ...score(result), alignment: alignment(result.job, pack.preferences || bundled.preferences), model: provider, knowledge: pack.built || '', source }, 200, cors);
 }
 
 export default {

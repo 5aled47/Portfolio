@@ -233,6 +233,12 @@ try {
   if (norm(before) !== norm(fresh)) err('assets/assistant/knowledge.json', 'out of date with the pages: run npm run assistant');
 } catch (e) { err('assets/assistant/knowledge.json', `could not rebuild to compare (${String(e.message).split('\n')[0]})`); }
 
+/* ---------------- footer year ---------------- */
+{
+  const y = new Date().getFullYear(), m = read('index.html').match(/Khaled Barbar &nbsp;\/&nbsp; (\d{4})/);
+  if (m && +m[1] !== y) warn('index.html', `footer year is ${m[1]}, it is now ${y}`);
+}
+
 /* ---------------- report ---------------- */
 console.log(`Checked ${pages.length} pages (${indexable.length} indexable), ${locs.length} sitemap URLs.`);
 for (const w of warns) console.log('  warn  ' + w);

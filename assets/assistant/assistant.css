@@ -144,3 +144,7 @@
   .bjob-two{grid-template-columns:1fr;}
   .bchat--page .bchat-chat{height:calc(100vh - 210px);min-height:380px;}
 }
+
+/* Room at the end of every page so the fixed "Ask Bolt" button never covers the last line of the footer. */
+html.has-bchat body::after{content:"";display:block;height:84px;}
+@media (max-width:560px){html.has-bchat body::after{height:76px;}}

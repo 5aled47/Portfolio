@@ -37,9 +37,7 @@
       + '<h3>' + esc(r.title || 'LinkedIn Learning course') + '</h3>'
       + '<div class="li-link"><input id="li-out" type="text" readonly value="' + esc(link) + '" aria-label="Free 24-hour link">'
       + '<button class="btn" type="button" data-copy="#li-out">Copy</button>'
-      + '<a class="btn btn--main li-open" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Open on LinkedIn<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a></div>'
-      + K.kv([['Course ID', esc(r.id)], ['Course page', r.courseUrl ? '<a href="' + esc(r.courseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(r.courseUrl.replace('https://www.', '')) + '<span class="sr-only"> (opens in a new tab)</span></a>' : ''],
-        ['Found from', fromSource ? 'the page source you pasted' : r.how === 'link' ? 'the link you pasted' : 'the public course page']]);
+      + '<a class="btn btn--main li-open" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Open on LinkedIn<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">&#8599;</span></a></div>';
     if (r.redirected) html += '<p class="li-redir"><strong>LinkedIn now shows a newer version of this course.</strong> The address you pasted redirects to <a href="' + esc(r.courseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(r.courseUrl.replace('https://www.', '')) + '<span class="sr-only"> (opens in a new tab)</span></a>, so this link opens that version. For the older version, use &ldquo;Paste the page source instead&rdquo; below, from a browser where the older course still opens.</p>';
     html += '</div>';
     out.innerHTML = html;

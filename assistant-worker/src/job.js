@@ -50,10 +50,15 @@ const str = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 export function validate(raw, pack) {
   const ids = new Map(pack.sections.map(s => [s.id, s]));
   const reqs = [];
-  for (const r of Array.isArray(raw?.requirements) ? raw.requirements.slice(0, 25) : []) {
-    const text = str(r?.text, 240); if (!text) continue;
-    let category = CATEGORIES[r?.category] ? r.category : 'industry';
-    let match = MATCHES.includes(r?.match) ? r.match : 'unknown';
+  for (const item of Array.isArray(raw?.requirements) ? raw.requirements.slice(0, 25) : []) {
+    // Some models rename fields or return bare strings: map the common variants, drop anything else.
+    const r = typeof item === 'string' ? { text: item } : item || {};
+    const text = str(r.text ?? r.requirement ?? r.name ?? r.description, 240); if (!text) continue;
+    const cat = String(r.category ?? '').toLowerCase();
+    let category = CATEGORIES[cat] ? cat : 'industry';
+    const lvl = String(r.match ?? r.level ?? r.match_level ?? '').toLowerCase();
+    let match = MATCHES.includes(lvl) ? lvl : 'unknown';
+    if (typeof r.mandatory !== 'boolean' && typeof r.required === 'boolean') r.mandatory = r.required;
     const evidence = [];
     for (const e of Array.isArray(r?.evidence) ? r.evidence.slice(0, 2) : []) {
       const src = str(e?.source, 20).replace(/[[\]]/g, '').toUpperCase();

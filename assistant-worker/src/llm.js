@@ -91,18 +91,26 @@ export async function* workersAiChat(env, system, messages, maxTokens = 800) {
 }
 
 /* ---------- job match: parsed JSON ---------- */
-export async function geminiJson(env, system, user, schema, maxTokens = 6000) {
-  const { r, clear } = await geminiTry(env, 'generateContent', {
-    systemInstruction: { parts: [{ text: system }] },
-    contents: [{ role: 'user', parts: [{ text: user }] }],
-    generationConfig: { maxOutputTokens: maxTokens, responseMimeType: 'application/json', responseJsonSchema: schema }
-  });
-  let j;
-  try { j = await r.json(); } catch { throw new ProviderError('gemini bad json'); } finally { clear(); }
-  const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.thought ? '' : p.text || '').join('');
-  const reason = j.candidates?.[0]?.finishReason;
-  try { return JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '').trim()); }
-  catch { throw new ProviderError('gemini unparsable' + (reason ? ' (' + reason + ')' : '')); }
+export async function geminiJson(env, system, user, schema, maxTokens = 8192) {
+  const call = async withSchema => {
+    const generationConfig = { maxOutputTokens: maxTokens, responseMimeType: 'application/json' };
+    if (withSchema) generationConfig.responseJsonSchema = schema;
+    const sys = withSchema ? system : `${system}\n\nAnswer with one JSON object only, matching this JSON Schema:\n${JSON.stringify(schema)}`;
+    const { r, clear } = await geminiTry(env, 'generateContent', {
+      systemInstruction: { parts: [{ text: sys }] },
+      contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig
+    });
+    let j;
+    try { j = await r.json(); } catch { throw new ProviderError('gemini bad json'); } finally { clear(); }
+    const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.thought ? '' : p.text || '').join('');
+    const reason = j.candidates?.[0]?.finishReason;
+    try { return JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '').trim()); }
+    catch { throw new ProviderError('gemini unparsable' + (reason ? ' ' + reason : '')); }
+  };
+  // Structured output first; if a model rejects the schema (400), ask for the same JSON in the instructions.
+  try { return await call(true); }
+  catch (e) { if (e.status === 400) return call(false); throw e; }
 }
 
 export async function workersAiJson(env, system, user, schema, maxTokens = 4000) {

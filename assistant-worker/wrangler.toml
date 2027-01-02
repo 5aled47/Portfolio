@@ -16,9 +16,10 @@ GEMINI_MODELS = "gemini-3.5-flash-lite,gemini-3.1-flash-lite"
 # Backup model on Workers AI: used when Gemini is busy, over its daily cap, or for visitors in the EEA,
 # the UK and Switzerland (Google's terms don't allow the free tier to serve them).
 WORKERS_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-# Daily caps for the whole site (reset at midnight UTC). Keep GEMINI_DAILY below the free tier's
-# requests-per-day limit shown at https://aistudio.google.com/rate-limit for the first model above.
-GEMINI_DAILY = "400"
+# Daily caps for the whole site (reset at midnight UTC). Free tier (https://aistudio.google.com/rate-limit):
+# each Flash-Lite model allows 15 requests/minute, 250K tokens/minute and 500 requests/day, with its own quota.
+# A 429 on the first model moves to the second, so GEMINI_DAILY stays below their combined 1,000.
+GEMINI_DAILY = "900"
 WORKERS_AI_DAILY = "60"
 # Where the knowledge pack is read from (built by npm run assistant). The copy bundled at deploy time is
 # used if the site can't be reached.

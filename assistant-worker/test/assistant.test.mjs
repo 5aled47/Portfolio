@@ -95,6 +95,20 @@ test('retired Gemini model (404) moves to the next model', async () => {
   assert.equal(ev.at(-1).data.model, 'gemini');
 });
 
+test('a 429 on the first Gemini model moves to the second one', async () => {
+  _setPack(pack);
+  const seen = [];
+  globalThis.fetch = async url => {
+    seen.push(String(url).split('/models/')[1].split(':')[0]);
+    return seen.length === 1 ? new Response('quota', { status: 429 }) : new Response(sseBody([gemChunk('From m2.')]));
+  };
+  const c = ctx();
+  const ev = await events(await worker.fetch(req('/v1/chat', { messages: [{ role: 'user', text: 'hi' }] }), env(), c), c);
+  assert.deepEqual(seen, ['m1', 'm2']);
+  assert.equal(ev.filter(e => e.ev === 'message').map(e => e.data.t).join(''), 'From m2.');
+  assert.equal(ev.at(-1).data.model, 'gemini');
+});
+
 test('Gemini quota error falls back to Workers AI', async () => {
   _setPack(pack);
   globalThis.fetch = async () => new Response('quota', { status: 429 });

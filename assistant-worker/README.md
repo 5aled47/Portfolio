@@ -24,8 +24,9 @@ Only the origins in `ALLOWED_ORIGINS` are served. Nothing is stored or logged; o
 
 - Per visitor (keyed by an HMAC of the IP, never the IP itself): chat 6/minute and 60/day; job match 2 per
   10 minutes and 5/day.
-- Site-wide per day: `GEMINI_DAILY` Gemini calls, then `WORKERS_AI_DAILY` backup calls, then a polite "busy".
-  Keep `GEMINI_DAILY` below the free allowance shown at https://aistudio.google.com/rate-limit.
+- Site-wide per day: `GEMINI_DAILY` (900) Gemini calls, then `WORKERS_AI_DAILY` (60) backup calls, then a polite
+  "busy". Free tier: each Flash-Lite model has its own 15 requests/minute, 250K tokens/minute and 500/day
+  (https://aistudio.google.com/rate-limit). A 429 on the first model moves to the second, then to the backup.
 
 ## Secrets
 

@@ -31,14 +31,15 @@ async function geminiRequest(env, model, action, body) {
   }
 }
 
-/* Tries each configured model; a 404 (retired model) moves to the next one, anything else stops. */
+/* Tries each configured model in order. Each free-tier model has its own quota, so a 429 (over its per-minute or
+   per-day limit) moves to the next one, like a 404 (retired model) or 400 (rejected request). Anything else stops. */
 async function geminiTry(env, action, body) {
   if (!env.GEMINI_API_KEY) throw new ProviderError('gemini not configured');
   const models = String(env.GEMINI_MODELS || 'gemini-3.5-flash-lite').split(',').map(s => s.trim()).filter(Boolean);
   let last;
   for (const model of models) {
     try { return await geminiRequest(env, model, action, body); }
-    catch (e) { last = e; if (e.status !== 404 && e.status !== 400) throw e; }
+    catch (e) { last = e; if (e.status !== 404 && e.status !== 400 && e.status !== 429) throw e; }
   }
   throw last;
 }

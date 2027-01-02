@@ -30,7 +30,7 @@ function unwrap(raw, depth = 0) {
   return raw;
 }
 
-export const VERSION = '1.0.2';
+export const VERSION = '1.0.3';
 const MAX_BODY = 24 * 1024;
 const MAX_TURNS = 10;          // messages of history sent to the model
 const MAX_USER = 1000;         // characters in the visitor's new message
@@ -91,7 +91,7 @@ const n = (v, d) => { const x = Number(v); return Number.isFinite(x) && x >= 0 ?
 async function pickProvider(env, req, { skipGemini = false } = {}) {
   const country = req.cf?.country || '';
   if (!skipGemini && env.GEMINI_API_KEY && !NO_FREE_GEMINI.has(country)) {
-    if (!(await overLimit(env, [{ rule: 'gemini', key: 'all', limit: n(env.GEMINI_DAILY, 400), period: 86400 }]))) return 'gemini';
+    if (!(await overLimit(env, [{ rule: 'gemini', key: 'all', limit: n(env.GEMINI_DAILY, 900), period: 86400 }]))) return 'gemini';
   }
   if (env.AI && !(await overLimit(env, [{ rule: 'backup', key: 'all', limit: n(env.WORKERS_AI_DAILY, 60), period: 86400 }]))) return 'backup';
   return null;

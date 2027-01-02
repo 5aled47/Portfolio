@@ -104,6 +104,8 @@
 .bjob-go{border:0;border-radius:12px;background:var(--bc-pop);color:#07090f;font-weight:700;padding:11px 20px;cursor:pointer;}
 .bjob-go:disabled{opacity:.5;cursor:not-allowed;}
 .bjob-hint{font-size:13px;color:var(--bc-muted);}
+.bjob-src{margin:0 0 14px;font-size:13.5px;color:var(--bc-muted);overflow-wrap:anywhere;}
+.bjob-src a{color:inherit;}
 .bjob-out{margin-top:22px;}
 .bjob-err{padding:12px 14px;border-radius:12px;border:1px solid #6b2a2a;background:#1d1416;}
 .bjob-top{display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center;padding:18px;border:1px solid var(--bc-line);border-radius:16px;background:var(--bc-bg2);}

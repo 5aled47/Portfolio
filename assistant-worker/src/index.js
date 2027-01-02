@@ -5,7 +5,7 @@
           data          {t:"chunk"}            the answer, as it is written
           event "done"  {model:"gemini"|"backup"}
           event "error" {message}
-     POST /v1/job  {text}  -> JSON: requirements classified by the model, evidence checked and score
+     POST /v1/job  {text} or {url}  -> JSON (a url, or a text that is only a url, is read with src/jobpage.js): requirements classified by the model, evidence checked and score
                               calculated here (src/job.js)
    Knowledge: the pack built by scripts/build-assistant.mjs, read from the site (cached) with the copy bundled
    at deploy time as fallback. Models: Gemini free tier first, Workers AI as backup (src/llm.js).
@@ -15,6 +15,8 @@ import { overLimit } from './limiter.js';
 import { retrieve } from './retrieve.js';
 import { chatSystem, jobSystem } from './prompt.js';
 import { JOB_SCHEMA, validate, score } from './job.js';
+import { fetchJobPage } from './jobpage.js';
+import { ScanError } from './net.js';
 import { geminiChat, workersAiChat, geminiJson, workersAiJson, ProviderError } from './llm.js';
 export { Limiter } from './limiter.js';
 
@@ -35,7 +37,7 @@ const MAX_BODY = 24 * 1024;
 const MAX_TURNS = 10;          // messages of history sent to the model
 const MAX_USER = 1000;         // characters in the visitor's new message
 const MAX_PREV = 2500;         // characters kept from each earlier message
-const JOB_MIN = 200, JOB_MAX = 12000;
+const JOB_MAX = 12000;
 
 /* Google's free tier may not serve users in the EEA, the UK or Switzerland: they get the backup model. */
 const NO_FREE_GEMINI = new Set(('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE ' +
@@ -171,12 +173,24 @@ async function chat(req, env, ctx, cors) {
 /* ---------- job match ---------- */
 async function job(req, env, cors) {
   const body = await readBody(req);
-  const text = String(body?.text ?? '').replace(/\u0000/g, '').trim();
-  if (text.length < JOB_MIN) return fail('too_short', 'Paste the full job description (at least a few paragraphs).', 400, cors);
+  let text = String(body?.text ?? '').replace(/\u0000/g, '').trim();
+  let link = String(body?.url ?? '').trim();
+  if (!link && /^(?:https?:\/\/)?[^\s/]+\.[a-z]{2,}(?:[/?#]\S*)?$/i.test(text)) { link = text; text = ''; }   // a text box holding only an address
+  if (!link && !text) return fail('empty', 'Paste a job posting link or the job description.', 400, cors);
   if (text.length > JOB_MAX) return fail('too_long', `The job description is too long. Keep it under ${JOB_MAX.toLocaleString('en')} characters.`, 400, cors);
   const who = await ipKey(req, env);
   const refused = await overLimit(env, [{ rule: 'job', key: who, limit: 2, period: 600 }, { rule: 'jobDay', key: who, limit: 5, period: 86400 }]);
   if (refused) return fail('rate_limited', LIMIT_MSG[refused], 429, cors);
+  let source = null;
+  if (link) {
+    try {
+      const page = await fetchJobPage(link);
+      text = page.text; source = { url: page.url, title: page.title };
+    } catch (e) {
+      const msg = e instanceof ScanError ? (['invalid_url', 'blocked_target'].includes(e.code) ? 'That link can\u2019t be read: use the public address of the job posting, or paste the text instead.' : e.message) : 'That page couldn\u2019t be read. Paste the job description text instead.';
+      return fail('unreadable', msg, 422, cors);
+    }
+  }
   let provider = await pickProvider(env, req);
   if (!provider) return fail('busy', LIMIT_MSG.busy, 503, cors);
 
@@ -202,9 +216,9 @@ async function job(req, env, cors) {
     const reqs = raw?.requirements;
     const first = Array.isArray(reqs) && reqs[0] && typeof reqs[0] === 'object' ? Object.keys(reqs[0]).slice(0, 6).join('+') : typeof reqs?.[0];
     const shape = raw && typeof raw === 'object' ? Object.keys(raw).slice(0, 6).join(',') : typeof raw;
-    return fail('no_requirements', 'No job requirements were found in that text. Paste the full job description.', 422, { ...cors, 'x-bolt-diag': `${provider};${diag};${shape};n=${Array.isArray(reqs) ? reqs.length : '-'};${first}`.slice(0, 200), 'access-control-expose-headers': 'x-bolt-diag' });
+    return fail('no_requirements', source ? 'No job requirements were found on that page. Paste the job description text instead.' : 'No job requirements were found in that text. Paste the full job description.', 422, { ...cors, 'x-bolt-diag': `${provider};${diag};${shape};n=${Array.isArray(reqs) ? reqs.length : '-'};${first}`.slice(0, 200), 'access-control-expose-headers': 'x-bolt-diag' });
   }
-  return json({ ...result, ...score(result), model: provider, knowledge: pack.built || '' }, 200, cors);
+  return json({ ...result, ...score(result), model: provider, knowledge: pack.built || '', source }, 200, cors);
 }
 
 export default {

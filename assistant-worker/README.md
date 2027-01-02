@@ -7,7 +7,8 @@ Not part of the static site (`_redirects` hides this folder). No dependencies.
 
 - `POST /v1/chat` `{messages:[{role:'user'|'assistant', text}], page}` → server-sent events:
   `event: meta` (the sources `{S#:{t,u}}`), `data: {t}` text chunks, then `event: done` or `event: error`.
-- `POST /v1/job` `{text}` (200–12,000 characters) → JSON: requirements with validated evidence, strengths, gaps,
+- `POST /v1/job` `{text}` (up to 12,000 characters) or `{url}` (a public job posting, read safely by `src/jobpage.js`
+  + `src/net.js`; a text that is only an address counts as a url) → JSON: requirements with validated evidence, strengths, gaps,
   and a score computed here (`src/job.js`, `SCORE_VERSION`), never by the model.
 
 Only the origins in `ALLOWED_ORIGINS` are served. Nothing is stored or logged; observability is off.

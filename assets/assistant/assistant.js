@@ -8,7 +8,7 @@
   'use strict';
   var API = 'https://mute-haze-4263.khaled-barbar-8f7.workers.dev';
   var STORE = 'bolt.chat.v1';
-  var MAX_LEN = 1000, JOB_MIN = 200, JOB_MAX = 12000, KEEP = 30;
+  var MAX_LEN = 1000, JOB_MAX = 12000, KEEP = 30;
   var AVATAR = '/assets/illustrations/bolt/assistant-avatar.svg';
   var SITE = 'https://khaledbarbar.me';
 
@@ -115,7 +115,7 @@
     this.live = el('div', { class: 'sr-only', 'aria-live': 'polite' });
     this.input = el('textarea', { rows: '1', maxlength: String(MAX_LEN), placeholder: 'Ask about Khaled’s experience, skills or projects…', 'aria-label': 'Your question' });
     this.sendBtn = el('button', { type: 'submit', class: 'bchat-send', 'aria-label': 'Send', html: ICONS.send });
-    var note = el('p', { class: 'bchat-note', html: 'AI answers from this site’s content; they can be wrong. Messages are processed by Google Gemini (Google may use them to improve its services) or a backup AI model. Don’t share personal information. <a href="/assistant/#privacy">More</a>' });
+    var note = el('p', { class: 'bchat-note', html: 'AI answers from this site’s content; they can be wrong. A third-party AI service generates them and may use these conversations to improve its AI models. Don’t share personal information. <a href="/assistant/#privacy">More</a>' });
     this.form = el('form', { class: 'bchat-form', novalidate: '' }, [el('div', { class: 'bchat-row' }, [this.input, this.sendBtn]), note]);
     root.appendChild(this.log); root.appendChild(this.form); root.appendChild(this.live);
 
@@ -327,32 +327,33 @@
   var LEVEL = { strong: 'Strong match', good: 'Good, transferable', partial: 'Partial', weak: 'Weak evidence', none: 'Not shown', unknown: 'Not published' };
   function jobUi(pane) {
     var box = el('div', { class: 'bjob' });
-    var ta = el('textarea', { id: 'bjob-text', maxlength: String(JOB_MAX), 'aria-describedby': 'bjob-hint' });
+    var ta = el('textarea', { id: 'bjob-text', maxlength: String(JOB_MAX), 'aria-describedby': 'bjob-hint', placeholder: 'https://… or the full job description' });
     var go = el('button', { type: 'submit', class: 'bjob-go', text: 'Analyse the match' });
     var hint = el('span', { class: 'bjob-hint', id: 'bjob-hint' });
     var out = el('div', { class: 'bjob-out', 'aria-live': 'polite' });
     var form = el('form', { novalidate: '' }, [
-      el('label', { for: 'bjob-text', text: 'Paste a job description' }), ta,
+      el('label', { for: 'bjob-text', text: 'Paste a job posting link or the job description' }), ta,
       el('div', { class: 'bjob-bar' }, [hint, go])
     ]);
-    box.appendChild(el('p', { style: 'margin:0 0 14px;color:#c9cdd6;', text: 'Bolt extracts the requirements and checks each one against Khaled’s published experience. The score is calculated from those classifications by a fixed formula, not invented by the AI, and every match links to its source.' }));
+    box.appendChild(el('p', { style: 'margin:0 0 14px;color:#c9cdd6;', text: 'Paste the address of a public job posting, or the text of the job description. Bolt extracts the requirements and checks each one against Khaled’s published experience. The score is calculated from those classifications by a fixed formula, not invented by the AI, and every match links to its source.' }));
     box.appendChild(form); box.appendChild(out);
     pane.appendChild(box);
     function count() {
       var n = ta.value.trim().length;
-      hint.textContent = n < JOB_MIN ? 'At least ' + JOB_MIN + ' characters (' + n + ' so far).' : n.toLocaleString('en') + ' / ' + JOB_MAX.toLocaleString('en') + ' characters. Not stored.';
-      go.disabled = n < JOB_MIN || busy;
+      hint.textContent = !n ? 'A link or text. Nothing is stored.' : isLink(ta.value) ? 'Job posting link. Nothing is stored.' : n.toLocaleString('en') + ' / ' + JOB_MAX.toLocaleString('en') + ' characters. Nothing is stored.';
+      go.disabled = !n || busy;
     }
     var busy = false;
     ta.addEventListener('input', count); count();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var text = ta.value.trim();
-      if (text.length < JOB_MIN || busy) return;
+      if (!text || busy) return;
+      var link = isLink(text);
       busy = true; go.disabled = true; go.textContent = 'Analysing…';
       out.textContent = '';
-      out.appendChild(el('p', { class: 'bjob-hint', text: 'Reading the job description and checking each requirement against the portfolio. This takes about 10 to 30 seconds.' }));
-      fetch(API + '/v1/job', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ text: text }) })
+      out.appendChild(el('p', { class: 'bjob-hint', text: (link ? 'Opening the job posting, reading' : 'Reading') + ' the job description and checking each requirement against the portfolio. This takes about 10 to 30 seconds.' }));
+      fetch(API + '/v1/job', { method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify(link ? { url: text } : { text: text }) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           out.textContent = '';
@@ -363,12 +364,16 @@
         .then(function () { busy = false; go.textContent = 'Analyse the match'; count(); });
     });
   }
+  /* one address and nothing else: read it as a job posting link (the server checks it again) */
+  function isLink(v) { return /^(?:https?:\/\/)?[^\s/]+\.[a-z]{2,}(?:[/?#]\S*)?$/i.test(String(v).trim()); }
   function sourceLink(ev) {
     if (ev.source === 'PROFILE') return el('span', { text: ' (verified profile)' });
     var x = safeUrl(ev.url); if (!x) return null;
     return el('span', null, [' (', el('a', { href: x.pathname + x.hash, text: ev.title.replace(/^(.{50}).+$/, '$1…') }), ')']);
   }
   function report(out, r) {
+    var src = r.source && safeUrl(r.source.url);
+    if (src) out.appendChild(el('p', { class: 'bjob-src' }, ['Read from: ', el('a', { href: src.href, target: '_blank', rel: 'noopener nofollow', text: (r.source.title || src.hostname).replace(/^(.{90}).+$/, '$1…') }), el('span', { class: 'sr-only', text: ' (opens in a new tab)' })]));
     var top = el('div', { class: 'bjob-top' });
     var ring = el('div', { class: 'bjob-score', role: 'img', 'aria-label': r.score === null ? 'Score not available' : 'Match score ' + r.score + ' out of 100' },
       [el('b', { text: r.score === null ? '–' : String(r.score) }), el('small', { text: 'out of 100' })]);

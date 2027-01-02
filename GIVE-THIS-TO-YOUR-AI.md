@@ -584,8 +584,14 @@ nothing is stored anywhere else.
   backup, and always the backup for visitors in the EEA, the UK and Switzerland (Gemini's free tier may not serve
   them). Per-visitor and daily limits, origin check, no storage, no logs. Job scores are computed by the Worker
   from the model's per-requirement classifications (`src/job.js`); the model never writes the number.
-- **Pages never say** where anything runs (no "Worker", no "Cloudflare"). The privacy notice on `/assistant/`
-  names Google Gemini and "a backup AI model"; keep it true if the providers change.
+- **Pages never say** where anything runs or which AI provider answers (no "Worker", no "Cloudflare", no
+  "Gemini"). The privacy notice only says a third-party AI service generates the answers and may use them to
+  improve its models: the owner's choice of wording. Keep it that way if providers change.
+- **Job match input:** the address of a public job posting or the description text (no minimum length). An
+  address is read by `src/jobpage.js` through `src/net.js` (a copy of the toolkit API's safe-fetch layer: public
+  http(s) sites only, every redirect re-checked, size and time limits); it uses the page's schema.org
+  `JobPosting` when present, otherwise the visible text. Sites behind a sign-in (LinkedIn, some applicant
+  systems) often refuse: the visitor is asked to paste the text instead.
 - **Changing it:** `cd assistant-worker && node --test test/assistant.test.mjs`, then the owner approves
   `npx wrangler@4 deploy`. Limits and model names are vars in `wrangler.toml`; the Gemini key is a Worker secret.
 

@@ -100,7 +100,9 @@ export async function geminiJson(env, system, user, schema, maxTokens = 6000) {
   let j;
   try { j = await r.json(); } catch { throw new ProviderError('gemini bad json'); } finally { clear(); }
   const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.thought ? '' : p.text || '').join('');
-  try { return JSON.parse(text); } catch { throw new ProviderError('gemini unparsable'); }
+  const reason = j.candidates?.[0]?.finishReason;
+  try { return JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '').trim()); }
+  catch { throw new ProviderError('gemini unparsable' + (reason ? ' (' + reason + ')' : '')); }
 }
 
 export async function workersAiJson(env, system, user, schema, maxTokens = 4000) {

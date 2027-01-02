@@ -18,7 +18,19 @@ import { JOB_SCHEMA, validate, score } from './job.js';
 import { geminiChat, workersAiChat, geminiJson, workersAiJson, ProviderError } from './llm.js';
 export { Limiter } from './limiter.js';
 
-export const VERSION = '1.0.0';
+/* Models sometimes nest the answer ({response:{…}}, {result:{…}}, a JSON string) or return the
+   requirements list alone. Unwrap to the object the schema describes. */
+function unwrap(raw, depth = 0) {
+  if (depth > 3 || raw == null) return raw;
+  if (typeof raw === 'string') { try { return unwrap(JSON.parse(raw), depth + 1); } catch { return raw; } }
+  if (Array.isArray(raw)) return { requirements: raw, strengths: [], gaps: [], summary: '' };
+  if (Array.isArray(raw.requirements)) return raw;
+  if (typeof raw.requirements === 'string') { try { return { ...raw, requirements: JSON.parse(raw.requirements) }; } catch { /* fall through */ } }
+  for (const k of ['response', 'result', 'output', 'data', 'json', 'properties']) if (raw[k] && typeof raw[k] === 'object' || typeof raw[k] === 'string') { const u = unwrap(raw[k], depth + 1); if (u && Array.isArray(u.requirements)) return u; }
+  return raw;
+}
+
+export const VERSION = '1.0.1';
 const MAX_BODY = 24 * 1024;
 const MAX_TURNS = 10;          // messages of history sent to the model
 const MAX_USER = 1000;         // characters in the visitor's new message
@@ -182,8 +194,13 @@ async function job(req, env, cors) {
       catch { return fail('unavailable', 'The analysis couldn’t be completed just now. Please try again in a moment.', 502, cors); }
     } else return fail('unavailable', 'The analysis couldn’t be completed just now. Please try again in a moment.', 502, cors);
   }
+  raw = unwrap(raw);
   const result = validate(raw, pack);
-  if (!result.requirements.length) return fail('no_requirements', 'No job requirements were found in that text. Paste the full job description.', 422, cors);
+  if (!result.requirements.length) {
+    // The keys of the model's answer (names only, never values) and which model answered, to diagnose a bad shape.
+    const shape = raw && typeof raw === 'object' ? Object.keys(raw).slice(0, 6).join(',') : typeof raw;
+    return fail('no_requirements', 'No job requirements were found in that text. Paste the full job description.', 422, { ...cors, 'x-bolt-diag': `${provider};${shape}`.slice(0, 120), 'access-control-expose-headers': 'x-bolt-diag' });
+  }
   return json({ ...result, ...score(result), model: provider, knowledge: pack.built || '' }, 200, cors);
 }
 

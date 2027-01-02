@@ -60,6 +60,9 @@
       s = esc(s);
       s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
       s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, label, u) {
+        var a = linkAttrs(u.replace(/&amp;/g, '&')); return a ? '<a ' + a + '>' + label + '</a>' : label;
+      });
       s = s.replace(/\[((?:S\d+)(?:\s*,\s*S\d+)*)\]/g, function (m, ids) {
         return ids.split(/\s*,\s*/).map(function (id) {
           var src = sources && sources[id]; if (!src) return '';

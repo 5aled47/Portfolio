@@ -324,7 +324,10 @@
   }
 
   /* ---------- job description match ---------- */
-  var LEVEL = { strong: 'Strong match', good: 'Good, transferable', partial: 'Partial', weak: 'Weak evidence', none: 'Not shown', unknown: 'Not published' };
+  var LEVEL = { direct: 'Direct match', transferable: 'Strong transferable', partial: 'Partial match', limited: 'Limited match', gap: 'Confirmed gap', unknown: 'Not evidenced', na: 'N/A' };
+  var IMP = { critical: 'Critical must-have', required: 'Required', preferred: 'Preferred' };
+  var IMP_ORDER = { critical: 0, required: 1, preferred: 2 };
+  var ALIGN = { high: 'High', medium: 'Medium', low: 'Low', unknown: 'Unknown' };
   function jobUi(pane) {
     var box = el('div', { class: 'bjob' });
     var ta = el('textarea', { id: 'bjob-text', maxlength: String(JOB_MAX), 'aria-describedby': 'bjob-hint', placeholder: 'https://… or the full job description' });
@@ -367,64 +370,113 @@
   /* one address and nothing else: read it as a job posting link (the server checks it again) */
   function isLink(v) { return /^(?:https?:\/\/)?[^\s/]+\.[a-z]{2,}(?:[/?#]\S*)?$/i.test(String(v).trim()); }
   function sourceLink(ev) {
-    if (ev.source === 'PROFILE') return el('span', { text: ' (verified profile)' });
+    if (ev.source === 'PROFILE') return el('span', { text: ' (verified profile supplied by Khaled)' });
     var x = safeUrl(ev.url); if (!x) return null;
     return el('span', null, [' (', el('a', { href: x.pathname + x.hash, text: ev.title.replace(/^(.{50}).+$/, '$1…') }), ')']);
   }
   function report(out, r) {
+    var J = r.job || {}, rec = r.recommendation || {}, m = r.mustHaves || {}, ev = {};
+    (r.evidence || []).forEach(function (e) { ev[e.id] = e; });
     var src = r.source && safeUrl(r.source.url);
     if (src) out.appendChild(el('p', { class: 'bjob-src' }, ['Read from: ', el('a', { href: src.href, target: '_blank', rel: 'noopener nofollow', text: (r.source.title || src.hostname).replace(/^(.{90}).+$/, '$1…') }), el('span', { class: 'sr-only', text: ' (opens in a new tab)' })]));
+
+    // 1–3. job, score, recommendation, summary
     var top = el('div', { class: 'bjob-top' });
-    var ring = el('div', { class: 'bjob-score', role: 'img', 'aria-label': r.score === null ? 'Score not available' : 'Match score ' + r.score + ' out of 100' },
+    var ring = el('div', { class: 'bjob-score', role: 'img', 'aria-label': r.score === null ? 'Score not available' : 'Career fit score ' + r.score + ' out of 100' },
       [el('b', { text: r.score === null ? '–' : String(r.score) }), el('small', { text: 'out of 100' })]);
     ring.style.setProperty('--v', r.score || 0);
-    var m = r.mandatory || {};
-    var kpis = el('div', { class: 'bjob-kpis' }, [
-      el('span', { text: 'Coverage ' + r.coverage + '% of requirements assessed' }),
-      m.total ? el('span', { text: 'Must-haves: ' + m.met + ' met, ' + m.partial + ' partly, ' + m.notMet + ' not shown, ' + m.unverified + ' not published' }) : null,
-      el('span', { text: 'Score method v' + r.scoreVersion })
-    ]);
     top.appendChild(ring);
-    top.appendChild(el('div', null, [el('h3', { text: r.role ? 'Match for: ' + r.role : 'Match summary' }), el('p', { text: r.summary || '' }), kpis]));
+    var head = el('div');
+    head.appendChild(el('h3', { text: (J.title || 'This role') + (J.company ? ' · ' + J.company : '') }));
+    head.appendChild(el('p', { class: 'bjob-rec bjob-rec--' + (rec.band || 'none') }, [el('strong', { text: rec.label || '' }), rec.provisional ? el('span', { text: ' (provisional)' }) : null, rec.scoreBand ? el('span', { text: ' · score band: ' + rec.scoreBand }) : null]));
+    if (r.summary) head.appendChild(el('p', { text: r.summary }));
+    // 4–5. coverage
+    var ex = r.extraction || {};
+    head.appendChild(el('div', { class: 'bjob-kpis' }, [
+      el('span', { title: 'Share of the requirements, weighted by importance, that the published profile lets Bolt assess.', text: 'Evidence coverage ' + r.evidenceCoverage + '%' }),
+      el('span', { title: 'Requirements extracted from the posting, against those left out because of the 25-requirement limit.', text: 'Requirements extracted: ' + ex.extracted + (ex.omitted ? ' of ' + (ex.extracted + ex.omitted) + ' (' + ex.coverage + '%)' : ' (all)') })
+    ]));
+    top.appendChild(head);
     out.appendChild(top);
+    (rec.flags || []).forEach(function (f) { out.appendChild(el('p', { class: 'bjob-flag bjob-flag--' + f.id, text: f.text })); });
 
+    // 6. must-haves
+    if (m.total) {
+      out.appendChild(el('h4', { text: 'Must-haves (' + m.total + ')' }));
+      var mh = el('div', { class: 'bjob-must' });
+      [['direct', m.direct, 'Direct'], ['transferable', m.transferable, 'Transferable'], ['partial', m.partial, 'Partial or limited'], ['unknown', m.unverified, 'To verify'], ['gap', m.gaps, 'Confirmed gaps']].forEach(function (x) {
+        mh.appendChild(el('div', { class: 'bjob-must-i bjob-must-i--' + x[0] }, [el('b', { text: String(x[1]) }), el('span', { text: x[2] })]));
+      });
+      out.appendChild(mh);
+    }
+
+    // 7. categories
     if (r.categories && r.categories.length) {
       out.appendChild(el('h4', { text: 'By category' }));
       var cats = el('div', { class: 'bjob-cats' });
       r.categories.forEach(function (c) {
-        var bar = el('i', null, [el('b')]); bar.firstChild.style.width = c.score + '%';
-        cats.appendChild(el('div', { class: 'bjob-cat' }, [el('span', { text: c.label + ' (' + c.weight + '%)' }), bar, el('em', { text: String(c.score) })]));
+        var bar = el('i', null, [el('b')]); bar.firstChild.style.width = (c.score || 0) + '%';
+        var w = c.status === 'scored' ? c.weight + '% → ' + c.effectiveWeight + '%' : c.weight + '%';
+        var val = c.status === 'scored' ? String(Math.round(c.score)) : c.status === 'na' ? 'N/A' : 'Not evidenced';
+        cats.appendChild(el('div', { class: 'bjob-cat' + (c.status === 'scored' ? '' : ' bjob-cat--off') }, [el('span', null, [c.label, el('small', { text: ' ' + w })]), bar, el('em', { text: val })]));
       });
       out.appendChild(cats);
+      if (r.categories.some(function (c) { return c.status !== 'scored'; }))
+        out.appendChild(el('p', { class: 'bjob-fine', text: 'Baseline weight → weight used. Categories the role doesn’t ask about (N/A) or that the profile can’t evidence are left out, and their weight is shared proportionally among the scored ones.' }));
     }
+
+    // 8. requirement cards
     out.appendChild(el('h4', { text: 'Requirement by requirement' }));
-    var ul = el('ul', { class: 'bjob-reqs' });
-    var reqs = (r.requirements || []).slice().sort(function (a, b) { return (b.mandatory ? 1 : 0) - (a.mandatory ? 1 : 0); });
-    reqs.forEach(function (q) {
+    var ul = el('ul', { class: 'bjob-reqs' }), shown = {};
+    (r.requirements || []).slice().sort(function (a, b) { return IMP_ORDER[a.importance] - IMP_ORDER[b.importance]; }).forEach(function (q) {
       var li = el('li', { class: 'bjob-req' });
       li.appendChild(el('div', { class: 'bjob-req-h' }, [
-        el('div', null, [el('strong', { text: q.text }), el('small', { text: (q.mandatory ? 'Required' : 'Preferred') })]),
+        el('div', null, [el('strong', { text: q.text }), el('small', { text: IMP[q.importance] || '' })]),
         el('span', { class: 'bjob-tag bjob-tag--' + q.match, text: LEVEL[q.match] || q.match })
       ]));
+      if (q.excerpt) li.appendChild(el('p', { class: 'bjob-quote' }, [el('span', { class: 'bjob-lbl', text: 'Employer asks: ' }), '“' + q.excerpt + '”']));
       if (q.evidence && q.evidence.length) {
-        var ev = el('ul', { class: 'bjob-ev' });
-        q.evidence.forEach(function (e) { ev.appendChild(el('li', null, [e.claim, sourceLink(e)])); });
-        li.appendChild(ev);
+        var evl = el('ul', { class: 'bjob-ev' });
+        q.evidence.forEach(function (id) {
+          var e = ev[id]; if (!e) return;
+          evl.appendChild(el('li', null, shown[id] ? [el('span', { class: 'bjob-lbl', text: 'Evidence: ' }), 'same as above', sourceLink(e)] : [el('span', { class: 'bjob-lbl', text: 'Evidence: ' }), e.claim, sourceLink(e)]));
+          shown[id] = true;
+        });
+        li.appendChild(evl);
       }
-      if (q.note) li.appendChild(el('p', { class: 'bjob-ev', text: q.note }));
+      if (q.note) li.appendChild(el('p', { class: 'bjob-ev' }, [el('span', { class: 'bjob-lbl', text: 'Bolt’s reading: ' }), q.note]));
       ul.appendChild(li);
     });
     out.appendChild(ul);
-    if ((r.strengths && r.strengths.length) || (r.gaps && r.gaps.length)) {
-      var two = el('div', { class: 'bjob-two' });
-      two.appendChild(el('div', null, [el('h4', { text: 'Strengths' }), el('ul', null, (r.strengths || []).map(function (s) { return el('li', { text: s }); }))]));
-      two.appendChild(el('div', null, [el('h4', { text: 'Gaps and points to verify' }), el('ul', null, (r.gaps || []).map(function (s) { return el('li', { text: s }); }))]));
-      out.appendChild(two);
+
+    // 9–11. strengths, gaps and points to verify, questions
+    var verify = (r.toVerify || []).map(function (x) { return 'Not covered by the profile: ' + x.text + ' (' + (IMP[x.importance] || '').toLowerCase() + ').'; }).concat(r.gaps || []);
+    var two = el('div', { class: 'bjob-two' });
+    two.appendChild(el('div', null, [el('h4', { text: 'Key strengths' }), el('ul', null, (r.strengths || []).map(function (s) { return el('li', { text: s }); }))]));
+    two.appendChild(el('div', null, [el('h4', { text: 'Gaps and points to verify' }), el('ul', null, verify.map(function (s) { return el('li', { text: s }); }))]));
+    out.appendChild(two);
+    if (r.questions && r.questions.length) {
+      out.appendChild(el('h4', { text: 'Questions to ask Khaled' }));
+      out.appendChild(el('ol', { class: 'bjob-qs' }, r.questions.map(function (s) { return el('li', { text: s }); })));
     }
-    out.appendChild(el('p', { class: 'bjob-fine', text: 'An AI-assisted reading of the published portfolio (knowledge from ' + (r.knowledge || 'this site') + '), not an assessment by Khaled. “Not published” means the site doesn’t say either way, so it isn’t counted in the score. For anything decisive, ask Khaled directly.' }));
+
+    // 12. role alignment (separate from the score)
+    var al = r.alignment;
+    if (al && al.factors && al.factors.length) {
+      out.appendChild(el('h4', { text: 'Role alignment: ' + (ALIGN[al.level] || 'Unknown') }));
+      out.appendChild(el('p', { class: 'bjob-fine', style: 'margin-top:0', text: 'Is this a good next step for Khaled? Based only on his published preferences, and not part of the score.' }));
+      out.appendChild(el('ul', { class: 'bjob-align' }, al.factors.map(function (f) {
+        return el('li', null, [el('span', { class: 'bjob-tag bjob-tag--al-' + f.level, text: ALIGN[f.level] }), el('strong', { text: f.label + ': ' }), f.text]);
+      })));
+    }
+
+    // 13–14. method and disclaimer
+    out.appendChild(el('p', { class: 'bjob-fine', text: 'Criterion Career Fit, scoring method v' + r.scoreVersion + ': evidence ratings (direct 100, transferable 75, partial 50, limited 25, confirmed gap 0) weighted by importance (critical ×3, required ×2, preferred ×1) within each category, then by category weight. “Not evidenced” requirements are left out of the score and lower the evidence coverage. Knowledge updated ' + (r.knowledge || '–') + '.' }));
+    out.appendChild(el('p', { class: 'bjob-fine', text: 'An AI-assisted assessment of published information, not an assessment made by Khaled. It evaluates documented fit only and is not a hiring decision. For anything decisive, ask Khaled directly.' }));
     out.querySelector('h3').setAttribute('tabindex', '-1');
     out.querySelector('h3').focus();
   }
+
 
   if (app) page(); else widget();
 })();

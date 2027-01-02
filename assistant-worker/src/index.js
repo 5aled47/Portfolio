@@ -14,7 +14,7 @@ import bundled from '../../assets/assistant/knowledge.json' with { type: 'json' 
 import { overLimit } from './limiter.js';
 import { retrieve } from './retrieve.js';
 import { chatSystem, jobSystem } from './prompt.js';
-import { JOB_SCHEMA, validate, score } from './job.js';
+import { JOB_SCHEMA, validate, score, alignment } from './job.js';
 import { fetchJobPage } from './jobpage.js';
 import { ScanError } from './net.js';
 import { geminiChat, workersAiChat, geminiJson, workersAiJson, ProviderError } from './llm.js';
@@ -210,7 +210,7 @@ async function job(req, env, cors) {
     } else return fail('unavailable', 'The analysis couldn’t be completed just now. Please try again in a moment.', 502, cors);
   }
   raw = unwrap(raw);
-  const result = validate(raw, pack);
+  const result = validate(raw, pack, text);
   if (!result.requirements.length) {
     // The keys of the model's answer (names only, never values) and which model answered, to diagnose a bad shape.
     const reqs = raw?.requirements;
@@ -218,7 +218,7 @@ async function job(req, env, cors) {
     const shape = raw && typeof raw === 'object' ? Object.keys(raw).slice(0, 6).join(',') : typeof raw;
     return fail('no_requirements', source ? 'No job requirements were found on that page. Paste the job description text instead.' : 'No job requirements were found in that text. Paste the full job description.', 422, { ...cors, 'x-bolt-diag': `${provider};${diag};${shape};n=${Array.isArray(reqs) ? reqs.length : '-'};${first}`.slice(0, 200), 'access-control-expose-headers': 'x-bolt-diag' });
   }
-  return json({ ...result, ...score(result), model: provider, knowledge: pack.built || '', source }, 200, cors);
+  return json({ ...result, ...score(result), alignment: alignment(result.job, pack.preferences), model: provider, knowledge: pack.built || '', source }, 200, cors);
 }
 
 export default {

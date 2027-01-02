@@ -582,8 +582,24 @@ nothing is stored anywhere else.
   at its last deploy. Facts the site doesn't publish (salary, notice period, city…) it must decline.
 - **The API** is `assistant-worker/` (a Cloudflare Worker): Google Gemini free tier first, a Workers AI model as
   backup, and always the backup for visitors in the EEA, the UK and Switzerland (Gemini's free tier may not serve
-  them). Per-visitor and daily limits, origin check, no storage, no logs. Job scores are computed by the Worker
-  from the model's per-requirement classifications (`src/job.js`); the model never writes the number.
+  them). Per-visitor and daily limits, origin check, no storage, no logs.
+- **Criterion Career Fit (the job match, scoring `SCORE_VERSION` 2.0 in `assistant-worker/src/job.js`).** The
+  model extracts requirements (each with the employer's excerpt), proposes category, importance and evidence
+  classification, cites sources and writes the summary, strengths, points to verify and recruiter questions.
+  The code checks it (excerpts must appear in the posting, cited claims must appear in the cited source,
+  numbers included; a match or a confirmed gap without valid evidence becomes "not evidenced") and calculates
+  every number. Weights (fixed, total 100): technical 30, experience 25, leadership/ownership 20, industry 10,
+  education 10, practical 5. Ratings: direct 100, transferable 75, partial 50, limited 25, confirmed gap 0;
+  not evidenced and N/A are excluded from the score (not evidenced lowers evidence coverage). Importance:
+  critical 3, required 2, preferred 1. Category score = Σ(importance × rating) / Σ(importance) over assessable
+  requirements; overall = weighted average over scored categories (weights re-based, shown as "30% → 37.5%").
+  Bands 85/75/60; "provisional" under 60% evidence coverage; a confirmed critical gap shows "Blocked" whatever
+  the score; an unverified critical must-have is flagged. Role alignment (High/Medium/Low/Unknown) is separate
+  and uses only `assistant-src/preferences.json` (approved public preferences; salary and seniority are never
+  there, so they stay unknown). Changing a weight, rating or band is a methodology change: bump
+  `SCORE_VERSION` and update `test/job.test.mjs` (regression + scenarios) and the method line in the report.
+  Tools Khaled has used that the site doesn't show (Intercom, osTicket) are in `assistant-src/profile.md`;
+  add any new verified fact there so the job match can cite it.
 - **Pages never say** where anything runs or which AI provider answers (no "Worker", no "Cloudflare", no
   "Gemini"). The privacy notice only says a third-party AI service generates the answers and may use them to
   improve its models: the owner's choice of wording. Keep it that way if providers change.

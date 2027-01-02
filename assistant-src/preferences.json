@@ -1,0 +1,8 @@
+{
+  "_note": "Approved, public career preferences used ONLY for Bolt's separate role-alignment check (never the capability score). Add a preference here only when Khaled has approved it for publication. Salary, seniority and notice period are deliberately absent: they stay 'unknown' in every report.",
+  "arrangements": ["remote", "hybrid"],
+  "region": "Canada",
+  "authorization": "Authorized to work in Canada without sponsorship",
+  "directions": ["technical_support", "customer_success", "hosting_infrastructure", "technical_operations", "support_management"],
+  "notDirections": ["software_development", "devops_sre"]
+}

@@ -82,8 +82,9 @@
   /* ---- layout: intro on the left, the assistant on the right ---- */
   .asst{max-width:1240px;margin:0 auto;padding:clamp(18px,4vh,48px) clamp(18px,4vw,48px) 64px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"intro app" "privacy app";grid-template-rows:auto 1fr;gap:0 clamp(26px,4vw,56px);align-items:start;}
   .asst__intro{grid-area:intro;} .asst__app{grid-area:app;} .privacy{grid-area:privacy;}
-  .asst h1{font-size:clamp(34px,4vw,52px);max-width:12ch;}
-  .asst .lead{font-size:17px;margin-top:16px;}
+  .asst h1{font-size:clamp(24px,2.3vw,29px);line-height:1.2;letter-spacing:-.02em;max-width:none;}
+  .asst .lead{font-size:16.5px;margin-top:14px;max-width:none;}
+  .asst .lead + .lead{margin-top:10px;}
   .asst__bolt{display:block;width:min(100%,280px);height:auto;margin:22px 0 6px;}
   .asst__intro .eyebrow{margin-bottom:14px;}
   .asst__tools{display:flex;justify-content:flex-end;margin:-4px 0 10px;}
@@ -97,11 +98,11 @@
   @media (max-width:960px){
     .asst{grid-template-columns:1fr;grid-template-areas:"intro" "app" "privacy";grid-template-rows:auto;}
     .asst__bolt{display:none;}
-    .asst .lead{margin-bottom:18px;}
+    .asst__intro .lead:last-of-type{margin-bottom:18px;}
   }
 </style>
 <link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
-<link rel="stylesheet" href="/assets/assistant/assistant.css?v=6c79ff2916">
+<link rel="stylesheet" href="/assets/assistant/assistant.css?v=e2b65a422e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -117,8 +118,10 @@
 <main id="main" class="asst">
   <section class="asst__intro" aria-labelledby="asst-h">
     <p class="eyebrow">AI assistant</p>
-    <h1 id="asst-h">Ask Bolt about Khaled&rsquo;s work.</h1>
-    <p class="lead">Bolt answers questions about Khaled&rsquo;s experience, skills and projects from what&rsquo;s published on this site, and links to the pages it used. Recruiters can also paste a job posting link or a job description to see how his experience matches it.</p>
+    <h1 id="asst-h">I&rsquo;ve delegated the talking to Bolt.</h1>
+    <p class="lead">Hi, I&rsquo;m Khaled. Rather than make you dig through my portfolio, I&rsquo;ve delegated the tour to Bolt. Ask him about my experience, technical work or projects, or give him a job description to compare with what I&rsquo;ve actually done.</p>
+    <p class="lead">He&rsquo;ll point you to the evidence and flag anything my profile doesn&rsquo;t cover.</p>
+    <p class="lead">He&rsquo;s answering on my behalf for now. If AI ever takes over the world, we&rsquo;ll revisit the reporting structure.</p>
     <img class="asst__bolt" src="/assets/illustrations/bolt/assistant.svg?v=6a79131d5c" width="470" height="425" alt="Bolt waving hello next to a speech bubble with three dots.">
   </section>
   <section class="asst__app" aria-label="Assistant">
@@ -144,6 +147,6 @@
   <span><a href="/">Portfolio</a> &nbsp;&middot;&nbsp; <a href="/contact.html">Contact</a></span>
 </footer>
 
-<script src="/assets/assistant/assistant.js?v=d8ec0e1232"></script>
+<script src="/assets/assistant/assistant.js?v=a3219a2c63"></script>
 </body>
 </html>

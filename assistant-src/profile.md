@@ -17,6 +17,10 @@ Lines starting with ">" are instructions for the build script and are not sent.
 - Oxabox: Operations Manager, Mar 2021 to Sep 2021. Centralized WHMCS operations across 11 different sources, saving approximately 10 hours of work per week.
 - Web Hosting Canada (WHC): Feb 2017 to Feb 2021. Web Solutions Specialist, then Team Lead (Feb 2017 to Aug 2018); Customer Experience Manager (Aug 2018 to Feb 2021). As manager: approximately 30 support professionals and 4 team leaders, a 60-day onboarding program, 100+ knowledge-base articles. Team results under his management: communication handling went from 2 to 3 per hour, and dropped customer communications went from 18% to below 5%. These two are team results, not individual metrics.
 
+## Tools and platforms (verified by Khaled)
+- Support and ticketing platforms used: Intercom, osTicket and WHMCS. Jira with Development and QA at Decide4Action.
+- No other ticketing or CRM product is published (for example Zendesk, Freshdesk, Salesforce or HubSpot): a requirement for one of those is not evidenced, not a confirmed gap.
+
 ## Education and certification
 - B.Sc. Telecommunications Engineering, Iset'Com, Tunisia, Sept 2007 to Jan 2010.
 - PMP (Project Management Professional) certified. 35-hour project management preparation training with Ben Hamouda Consulting, Feb to Apr 2025.

@@ -114,7 +114,9 @@ const profile = read('assistant-src/profile.md').split('\n')
 const seen = new Set();
 const out = all.filter(s => { const k = s.text.slice(0, 200); if (seen.has(k)) return false; seen.add(k); return true; })
   .map((s, i) => ({ id: 'S' + (i + 1), ...s }));
-const pack = { version: 1, built: new Date().toISOString().slice(0, 10), site: SITE, profile, sections: out };
+/* Approved public career preferences, for the job match's separate role-alignment check only. */
+const { _note, ...preferences } = JSON.parse(read('assistant-src/preferences.json'));
+const pack = { version: 1, built: new Date().toISOString().slice(0, 10), site: SITE, profile, preferences, sections: out };
 fs.mkdirSync(path.join(ROOT, 'assets/assistant'), { recursive: true });
 const json = JSON.stringify(pack);
 // --out <file> writes elsewhere (scripts/check-site.mjs uses it to compare without touching the real file).

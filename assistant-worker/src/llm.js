@@ -94,7 +94,8 @@ export async function* workersAiChat(env, system, messages, maxTokens = 800) {
 /* ---------- job match: parsed JSON ---------- */
 export async function geminiJson(env, system, user, schema, maxTokens = 8192) {
   const call = async withSchema => {
-    const generationConfig = { maxOutputTokens: maxTokens, responseMimeType: 'application/json' };
+    // temperature 0 and a fixed seed: the same posting gets the same reading as far as the model allows
+    const generationConfig = { maxOutputTokens: maxTokens, responseMimeType: 'application/json', temperature: 0, seed: 7 };
     if (withSchema) generationConfig.responseJsonSchema = schema;
     const sys = withSchema ? system : `${system}\n\nAnswer with one JSON object only, matching this JSON Schema:\n${JSON.stringify(schema)}`;
     const { r, clear } = await geminiTry(env, 'generateContent', {
@@ -120,7 +121,7 @@ export async function workersAiJson(env, system, user, schema, maxTokens = 4000)
   try {
     out = await env.AI.run(env.WORKERS_AI_MODEL, {
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
-      max_tokens: maxTokens, response_format: { type: 'json_schema', json_schema: schema }
+      max_tokens: maxTokens, temperature: 0, seed: 7, response_format: { type: 'json_schema', json_schema: schema }
     });
   } catch { throw new ProviderError('workers ai failed', false); }
   const res = out?.response;

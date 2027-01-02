@@ -9,7 +9,11 @@ Not part of the static site (`_redirects` hides this folder). No dependencies.
   `event: meta` (the sources `{S#:{t,u}}`), `data: {t}` text chunks, then `event: done` or `event: error`.
 - `POST /v1/job` `{text}` (up to 12,000 characters) or `{url}` (a public job posting, read safely by `src/jobpage.js`
   + `src/net.js`; a text that is only an address counts as a url) → JSON: requirements with validated evidence, strengths, gaps,
-  and a score computed here (`src/job.js`, `SCORE_VERSION`), never by the model.
+  and a score computed here (`src/job.js`, `SCORE_VERSION` 2.0, "Criterion Career Fit"), never by the model: category
+  scores, evidence and extraction coverage, must-have summary, critical-requirement status, recommendation band
+  and a separate role alignment from `assistant-src/preferences.json` (bundled in the knowledge pack). Tests:
+  `test/job.test.mjs` (regression against the 1.0 formula in `test/job-v1.mjs`, scenarios, determinism,
+  citations, injection).
 
 Only the origins in `ALLOWED_ORIGINS` are served. Nothing is stored or logged; observability is off.
 

@@ -142,30 +142,6 @@ test('no provider available: a clear error, no crash', async () => {
   assert.doesNotMatch(JSON.stringify(ev), /500|down|gemini/i);
 });
 
-test('job evidence is checked and the score is calculated, not taken from the model', () => {
-  const raw = {
-    role: 'Support Lead', score: 99,
-    requirements: [
-      { text: 'WordPress troubleshooting', category: 'technical', mandatory: true, match: 'strong', evidence: [{ source: 'S14', claim: 'Advanced WordPress troubleshooting' }] },
-      { text: 'Kubernetes', category: 'technical', mandatory: false, match: 'strong', evidence: [{ source: 'S999', claim: 'invented' }] },
-      { text: 'Team leadership', category: 'leadership', mandatory: true, match: 'good', evidence: [{ source: 'PROFILE', claim: 'Managed ~30 people' }] },
-      { text: 'Security clearance', category: 'other', mandatory: true, match: 'unknown', evidence: [] },
-      { text: 'Japanese', category: 'languages', mandatory: false, match: 'none', evidence: [{ source: 'S1', claim: 'x' }] }
-    ],
-    strengths: ['a'], gaps: ['b'], summary: 's'
-  };
-  const v = validate(raw, pack);
-  assert.equal(v.requirements[1].match, 'unknown', 'invented source downgraded');
-  assert.equal(v.requirements[1].evidence.length, 0);
-  assert.equal(v.requirements[3].category, 'industry');
-  assert.equal(v.requirements[4].evidence.length, 0);
-  const s = score(v);
-  // technical 100 (w30), leadership 75 (w20), languages 0 (w5): (3000+1500+0)/55 = 81.8
-  assert.equal(s.score, 82);
-  assert.equal(s.coverage, 60);
-  assert.deepEqual(s.mandatory, { total: 3, met: 2, partial: 0, notMet: 0, unverified: 1 });
-  assert.equal(score({ requirements: [{ match: 'unknown', category: 'technical' }] }).score, null);
-});
 
 test('job endpoint: input limits, JSON schema request, backup on failure', async () => {
   _setPack(pack);

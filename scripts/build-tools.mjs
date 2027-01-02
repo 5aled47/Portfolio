@@ -11,7 +11,7 @@
  *   tools/index.html               the dashboard
  *   tools/<section>/index.html     one page per section
  *   tools/<id>/index.html          one page per tool (guides: tools/guides/<id>/index.html)
- *   the <!-- tools:start --> ... <!-- tools:end --> blocks in sitemap.xml and llms.txt
+ *   the <!-- tools:start --> ... <!-- tools:end --> block in llms.txt (the sitemap is built by scripts/build-sitemap.mjs)
  * No dependencies. */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -59,6 +59,15 @@ if (ids.size !== tools.length) errors.push('duplicate tool id');
 if (errors.length) { console.error('Toolkit build stopped:\n - ' + errors.join('\n - ')); process.exit(1); }
 
 /* ---------------- shared pieces ---------------- */
+/* Search results show about 60 characters of a title and 155 of a description. fitTitle drops the middle part of
+   "Name · Kind · Khaled Barbar" when the whole would be longer than 65; pickDesc chooses the first text that fits
+   110–160 characters, else the one closest to that range. scripts/check-site.mjs warns outside these ranges. */
+const fitTitle = (...parts) => { const full = parts.join(' · '); return full.length <= 65 || parts.length < 3 ? full : [parts[0], parts.at(-1)].join(' · '); };
+const pickDesc = (...texts) => {
+  const c = texts.filter(Boolean).map(t => String(t).trim());
+  const dist = t => t.length < 110 ? 110 - t.length : t.length > 160 ? t.length - 160 : 0;
+  return c.slice().sort((a, b) => dist(a) - dist(b))[0] || '';
+};
 const NEWTAB = '<span class="sr-only"> (opens in a new tab)</span>';
 /* One Bolt illustration per section landing page (mascot-src/placements.mjs); none on individual tools. */
 const SECTION_BOLT = { dns: 'tools-dns', email: 'tools-email', security: 'tools-ssl', ip: 'tools-ip', wordpress: 'tools-wordpress', server: 'tools-server', guides: 'tools-guides', utilities: 'tools-utilities', misc: 'tools-misc' };
@@ -153,8 +162,8 @@ const live = sections.filter(s => s.items.length);
 
 /* dashboard */
 {
-  const desc = `Free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, a live SSL / TLS checker, cron generator, WordPress helpers and step-by-step guides. ${tools.length} free tools.`;
-  const html = `${head({ title: 'Hosting Toolkit · Free DNS, email, SSL and WordPress tools · Khaled Barbar', desc, url: '/tools/', mascot: true, ld: [{
+  const desc = `${tools.length} free hosting troubleshooting tools by Khaled Barbar: DNS lookup, SPF, DKIM and DMARC checks, a live SSL checker, WordPress security and guides.`;
+  const html = `${head({ title: 'Hosting Toolkit: free DNS, email & SSL tools · Khaled Barbar', desc, url: '/tools/', mascot: true, ld: [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${SITE}/tools/#page`, url: `${SITE}/tools/`, name: 'Hosting Toolkit', description: desc, inLanguage: 'en',
     author: PERSON, isPartOf: { '@id': `${SITE}/#website` },
     hasPart: tools.map(t => ({ '@type': 'WebApplication', name: t.title, url: SITE + t.url }))
@@ -208,8 +217,8 @@ ${foot}
 
 /* section pages */
 for (const s of live) {
-  const url = `/tools/${s.id}/`, desc = `${s.short} Free tools by Khaled Barbar.`;
-  const html = `${head({ title: `${s.name} tools · Hosting Toolkit · Khaled Barbar`, desc, url, mascot: true, ld: [{
+  const url = `/tools/${s.id}/`, desc = pickDesc(`${s.short} Free tools by Khaled Barbar.`, s.lead, s.short);
+  const html = `${head({ title: fitTitle(`${s.name} tools`, 'Hosting Toolkit', 'Khaled Barbar'), desc, url, mascot: true, ld: [{
     '@context': 'https://schema.org', '@type': 'CollectionPage', url: SITE + url, name: `${s.name} tools`, description: desc, inLanguage: 'en', author: PERSON,
     isPartOf: { '@id': `${SITE}/tools/#page` }, hasPart: s.items.map(t => ({ '@type': 'WebApplication', name: t.title, url: SITE + t.url }))
   }, crumbsLd([['Tools', '/tools/'], [s.name, url]])] })}
@@ -245,8 +254,8 @@ ${foot}
 /* tool pages */
 for (const t of tools) {
   const s = t.section;
-  const title = `${t.title} · ${s.id === 'guides' ? 'Troubleshooting guide' : 'Free tool'} · Khaled Barbar`;
-  const desc = t.description || t.short;
+  const title = fitTitle(t.title, s.id === 'guides' ? 'Troubleshooting guide' : 'Free tool', 'Khaled Barbar');
+  const desc = t.description || pickDesc(t.short, t.lead);
   const related = (t.related || s.items.filter(x => x !== t).map(x => x.id)).map(id => tools.find(x => x.id === id)).filter(Boolean).slice(0, 3);
   const ld = s.id === 'guides'
     ? { '@context': 'https://schema.org', '@type': 'HowTo', name: t.title, description: desc, url: SITE + t.url, inLanguage: 'en', author: PERSON, isPartOf: { '@id': `${SITE}/tools/#page` } }
@@ -317,10 +326,8 @@ const splice = (file, start, end, block) => {
   if (next !== s) fs.writeFileSync(f, next);
 };
 const lastmod = TODAY;
-const urls = ['/tools/', ...live.map(s => `/tools/${s.id}/`), ...tools.map(t => t.url)];
-splice('sitemap.xml', '<!-- tools:start -->', '<!-- tools:end -->', '\n' + urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n') + '\n  ');
 splice('llms.txt', '<!-- tools:start -->', '<!-- tools:end -->', `\n## Hosting Toolkit\n\n- Dashboard: ${SITE}/tools/ (free hosting troubleshooting tools)\n` +
-  live.map(s => `- ${s.name}: ` + s.items.map(t => `[${t.title}](${SITE}${t.url})`).join(', ')).join('\n') + '\n');
+  live.map(s => `- [${s.name}](${SITE}/tools/${s.id}/): ` + s.items.map(t => `[${t.title}](${SITE}${t.url})`).join(', ')).join('\n') + '\n');
 if (errors.length) { console.error('Toolkit build stopped:\n - ' + errors.join('\n - ')); process.exit(1); }
 
 console.log(`Toolkit built: ${tools.length} tool(s) in ${live.length} section(s).`);

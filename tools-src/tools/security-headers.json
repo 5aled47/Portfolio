@@ -2,6 +2,7 @@
   "title": "Security Headers Generator",
   "short": "Build HSTS, CSP, X-Frame-Options and other security headers for Nginx, Apache or a _headers file.",
   "lead": "Choose the protections you want and get the matching security headers for Nginx, Apache or a static host's _headers file, with what each one does and the mistakes to avoid.",
+  "description": "Generate HSTS, CSP, X-Frame-Options and other security headers for Nginx, Apache or a _headers file, with what each one does and mistakes to avoid.",
   "runs": "browser",
   "keywords": [
     "security headers",

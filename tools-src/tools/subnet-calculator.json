@@ -2,6 +2,7 @@
   "title": "Subnet Calculator",
   "short": "Network, broadcast, usable range and host count for any IPv4 CIDR block.",
   "lead": "Work out the network address, broadcast address, usable host range, netmask and wildcard mask for an IPv4 address in CIDR notation, and check whether an address falls inside it.",
+  "description": "Free IPv4 subnet calculator: network and broadcast address, usable host range, netmask and wildcard mask for any CIDR block, and whether an IP falls inside it.",
   "runs": "browser",
   "keywords": [
     "subnet",

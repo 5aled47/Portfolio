@@ -10,7 +10,7 @@
  *   blog/<slug>/index.html                     one page per published article
  *   blog/search-index.json                     the local search index (metadata, headings, topic terms)
  *   blog/feed.xml                              RSS 2.0
- *   sitemap.xml, llms.txt, index.html          only the parts between their "blog" markers
+ *   llms.txt, index.html                       only the parts between their "blog" markers (sitemap: build-sitemap.mjs)
  *
  * The whole blog/ folder is generated: never edit it by hand, it is wiped on every run.
  * Only articles with "status": "published" appear anywhere public. Drafts are skipped entirely.
@@ -528,11 +528,7 @@ function splice(file, start, end, content) {
   if (a < 0 || b < a) { fail(`${file}: markers ${start} / ${end} not found`); return; }
   fs.writeFileSync(f, s.slice(0, a + start.length) + content + s.slice(b));
 }
-const lastmod = p => p.updated || p.published;
-splice('sitemap.xml', '<!-- blog:start -->', '<!-- blog:end -->', posts.length ? '\n' + [
-  `  <url><loc>${SITE}/blog/</loc><lastmod>${lastmod(posts[0])}</lastmod></url>`,
-  ...Array.from({ length: pages - 1 }, (_, k) => `  <url><loc>${SITE}/blog/page/${k + 2}/</loc></url>`),
-  ...posts.map(p => `  <url><loc>${abs(p.url)}</loc><lastmod>${lastmod(p)}</lastmod></url>`)].join('\n') + '\n  ' : '');
+// sitemap.xml is built from the pages themselves by scripts/build-sitemap.mjs (npm run blog runs it).
 splice('llms.txt', '<!-- blog:start -->', '<!-- blog:end -->', '\n' + (posts.length
   ? `- Blog: ${SITE}/blog/ (RSS: ${SITE}/blog/feed.xml), newest first:\n` + posts.map(p => `  - ${p.title} (${p.published}, ${p.categoryName}): ${abs(p.url)}`).join('\n')
   : `- Blog: ${SITE}/blog/ (no articles published yet)`) + '\n');

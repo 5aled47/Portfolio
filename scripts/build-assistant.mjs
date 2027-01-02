@@ -81,7 +81,10 @@ all.push(...sections('index.html', 'Homepage', SITE + '/', { titleFallback: 'Int
 all.push(...sections('contact.html', 'Contact', SITE + '/contact.html', { titleFallback: 'Contact' }));
 for (const dir of ['work', 'projects']) {
   for (const f of fs.readdirSync(path.join(ROOT, dir)).filter(n => n.endsWith('.html')).sort()) {
-    const name = title(`${dir}/${f}`).split(':')[0].trim();   // "Kinsta case study", "Criterion"…
+    // Short page label for sources: "Kinsta case study", "Criterion"… Case studies always say "case study",
+    // whatever their <title> wording (titles are tuned for search results and can change).
+    let name = title(`${dir}/${f}`).split(':')[0].trim();
+    if (dir === 'work' && !/case study/i.test(name)) name += ' case study';
     all.push(...sections(`${dir}/${f}`, name, `${SITE}/${dir}/${f}`, { prefix: name, titleFallback: 'Overview' }));
   }
 }
@@ -114,6 +117,9 @@ const out = all.filter(s => { const k = s.text.slice(0, 200); if (seen.has(k)) r
 const pack = { version: 1, built: new Date().toISOString().slice(0, 10), site: SITE, profile, sections: out };
 fs.mkdirSync(path.join(ROOT, 'assets/assistant'), { recursive: true });
 const json = JSON.stringify(pack);
-fs.writeFileSync(path.join(ROOT, 'assets/assistant/knowledge.json'), json + '\n');
+// --out <file> writes elsewhere (scripts/check-site.mjs uses it to compare without touching the real file).
+const outArg = process.argv.indexOf('--out');
+const OUT = outArg > 0 ? process.argv[outArg + 1] : path.join(ROOT, 'assets/assistant/knowledge.json');
+fs.writeFileSync(OUT, json + '\n');
 const chars = out.reduce((n, s) => n + s.text.length, 0);
 console.log(`Assistant knowledge: ${out.length} sections from ${new Set(out.map(s => s.page)).size} pages, ${Math.round(chars / 1000)}k characters (~${Math.round((chars + profile.length) / 4000)}k tokens); profile ${profile.length} characters.`);

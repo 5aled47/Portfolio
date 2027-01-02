@@ -2,6 +2,7 @@
   "title": "Unix Timestamp Converter",
   "short": "Convert Unix timestamps to dates and back, in UTC and your time zone.",
   "lead": "Convert a Unix timestamp (seconds, milliseconds or microseconds, detected automatically) to a date in UTC, your own time zone and any other, or a date and time back to a timestamp.",
+  "description": "Convert Unix timestamps (seconds, milliseconds or microseconds) to dates in UTC and any time zone, or a date and time back to a timestamp. Free tool.",
   "runs": "browser",
   "keywords": [
     "unix time",

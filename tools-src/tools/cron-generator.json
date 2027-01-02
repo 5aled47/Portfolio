@@ -2,6 +2,7 @@
   "title": "Cron Expression Generator",
   "short": "Build a cron schedule, read it in plain English and see the next run times.",
   "lead": "Build a cron schedule from plain choices or paste an expression to see what it means in plain English, with the next run times in your time zone and the mistakes that commonly catch people out.",
+  "description": "Build a cron schedule from plain choices or paste an expression: read it in plain English and see the next run times in your time zone. Free tool.",
   "runs": "browser",
   "keywords": [
     "cron",

@@ -1,0 +1,206 @@
+{
+ "/": {
+  "hash": "441ac5a93b6af3cf",
+  "date": "2027-01-02"
+ },
+ "/assistant/": {
+  "hash": "4d0c9bf2564da9cd",
+  "date": "2027-01-02"
+ },
+ "/contact.html": {
+  "hash": "9d4599579f0cee26",
+  "date": "2026-12-15"
+ },
+ "/projects/criterion.html": {
+  "hash": "06b990f73bad87f7",
+  "date": "2027-01-02"
+ },
+ "/projects/hosting-toolkit.html": {
+  "hash": "f32c58c3a199dd8a",
+  "date": "2027-01-02"
+ },
+ "/tools/": {
+  "hash": "0f6b79fe9e15f22f",
+  "date": "2027-01-02"
+ },
+ "/tools/base64/": {
+  "hash": "9ba66a963d1afb14",
+  "date": "2027-01-02"
+ },
+ "/tools/certificate-decoder/": {
+  "hash": "6d46d832d2ca9366",
+  "date": "2027-01-02"
+ },
+ "/tools/chmod-calculator/": {
+  "hash": "108a11920daa584d",
+  "date": "2027-01-02"
+ },
+ "/tools/cron-generator/": {
+  "hash": "93df9c0197992354",
+  "date": "2027-01-02"
+ },
+ "/tools/dmarc-generator/": {
+  "hash": "21155e1481e71928",
+  "date": "2027-01-02"
+ },
+ "/tools/dns-lookup/": {
+  "hash": "bc2a2cd16fec0179",
+  "date": "2027-01-02"
+ },
+ "/tools/dns/": {
+  "hash": "e5d31831aaa5ce9c",
+  "date": "2027-01-02"
+ },
+ "/tools/domain-lookup/": {
+  "hash": "5c4bed21a85db30b",
+  "date": "2027-01-02"
+ },
+ "/tools/email-auth/": {
+  "hash": "4fba67f4da810e80",
+  "date": "2027-01-02"
+ },
+ "/tools/email-headers/": {
+  "hash": "698db98ab711d51d",
+  "date": "2027-01-02"
+ },
+ "/tools/email/": {
+  "hash": "0e03406f4ae07d8c",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/": {
+  "hash": "05b1606d061da213",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/database-connection-error/": {
+  "hash": "01cc0005aa1ac875",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/email-not-delivered/": {
+  "hash": "b934d2b42efc6918",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/is-it-dns/": {
+  "hash": "3911c1cf4aa7074b",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/ssl-errors/": {
+  "hash": "c97febe4898ab712",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/too-many-redirects/": {
+  "hash": "4e90b8b98a365d2b",
+  "date": "2027-01-02"
+ },
+ "/tools/guides/wordpress-white-screen/": {
+  "hash": "525e11a5e381d681",
+  "date": "2027-01-02"
+ },
+ "/tools/header-analyzer/": {
+  "hash": "6cc5f2a25f6de382",
+  "date": "2027-01-02"
+ },
+ "/tools/http-status-codes/": {
+  "hash": "3b92b4fbf9cee3f1",
+  "date": "2027-01-02"
+ },
+ "/tools/imapsync-builder/": {
+  "hash": "fb31c2eb4264551b",
+  "date": "2027-01-02"
+ },
+ "/tools/ip/": {
+  "hash": "48e24b79e71c2c36",
+  "date": "2027-01-02"
+ },
+ "/tools/jwt-decoder/": {
+  "hash": "c3834093acc59624",
+  "date": "2027-01-02"
+ },
+ "/tools/linkedin-course-link/": {
+  "hash": "a4bd7e7a3833d893",
+  "date": "2027-01-02"
+ },
+ "/tools/misc/": {
+  "hash": "f3c924363a3877f6",
+  "date": "2027-01-02"
+ },
+ "/tools/my-ip/": {
+  "hash": "7ea378bce654b9ee",
+  "date": "2027-01-02"
+ },
+ "/tools/password-generator/": {
+  "hash": "c6e32dc1a4d93ee3",
+  "date": "2027-01-02"
+ },
+ "/tools/redirect-rules/": {
+  "hash": "12410b61581c808e",
+  "date": "2027-01-02"
+ },
+ "/tools/security-headers/": {
+  "hash": "10d4d776d5ebe2ab",
+  "date": "2027-01-02"
+ },
+ "/tools/security/": {
+  "hash": "33bbfb9225ac980d",
+  "date": "2027-01-02"
+ },
+ "/tools/server/": {
+  "hash": "28432942ac5b2e59",
+  "date": "2027-01-02"
+ },
+ "/tools/spf-builder/": {
+  "hash": "7f6b42ad34ece7bd",
+  "date": "2027-01-02"
+ },
+ "/tools/ssl-checker/": {
+  "hash": "15f8d0a6659db054",
+  "date": "2027-01-02"
+ },
+ "/tools/subnet-calculator/": {
+  "hash": "34582976253bbc42",
+  "date": "2027-01-02"
+ },
+ "/tools/timestamp-converter/": {
+  "hash": "7397dcaeacf5bb80",
+  "date": "2027-01-02"
+ },
+ "/tools/ttl-planner/": {
+  "hash": "8e3289bbf23e34f8",
+  "date": "2027-01-02"
+ },
+ "/tools/utilities/": {
+  "hash": "37d7b574ef9c5f25",
+  "date": "2027-01-02"
+ },
+ "/tools/wordpress/": {
+  "hash": "153cefde10abae14",
+  "date": "2027-01-02"
+ },
+ "/tools/wp-cli-builder/": {
+  "hash": "6054677d462874ac",
+  "date": "2027-01-02"
+ },
+ "/tools/wp-config-generator/": {
+  "hash": "0f2bb888b2d40d4f",
+  "date": "2027-01-02"
+ },
+ "/tools/wp-htaccess/": {
+  "hash": "c2dc9dc28fc69cdc",
+  "date": "2027-01-02"
+ },
+ "/tools/wp-security-check/": {
+  "hash": "aeeab8c134168948",
+  "date": "2027-01-02"
+ },
+ "/work/kinsta-customer-experience.html": {
+  "hash": "928d88805f1d7035",
+  "date": "2027-01-02"
+ },
+ "/work/oxabox-whmcs-centralization.html": {
+  "hash": "2ac0be2bc13628be",
+  "date": "2027-01-02"
+ },
+ "/work/whc-support-operations.html": {
+  "hash": "2fdf02777f987f75",
+  "date": "2027-01-02"
+ }
+}

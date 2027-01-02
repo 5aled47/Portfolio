@@ -13,3 +13,17 @@
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
+
+# Discovery files and the assistant's knowledge change with content: keep them fresh for crawlers and the
+# assistant API (the 30-day default would serve an old sitemap after a deploy).
+/sitemap.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=3600
+/llms.txt
+  Cache-Control: public, max-age=3600, s-maxage=3600
+/blog/feed.xml
+  Cache-Control: public, max-age=3600, s-maxage=3600
+/assets/assistant/knowledge.json
+  Cache-Control: public, max-age=600, s-maxage=600
+  X-Robots-Tag: noindex

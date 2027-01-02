@@ -9,7 +9,7 @@ everything else. Never edit files in `blog/` by hand: each run deletes and rewri
 | `blog-src/posts.json` (metadata for every article, published and draft) | `blog/index.html` and `blog/page/N/index.html` (archive and pagination, 8 per page, newest first) |
 | `blog-src/posts/<slug>.html` (one body per article) | `blog/<slug>/index.html` (the article page) |
 | `assets/blog/<slug>/` (images for that article, optional) | `blog/search-index.json`, `blog/feed.xml` (RSS 2.0) |
-| | the blog lines in `sitemap.xml` and `llms.txt`, and the homepage "Latest from the Blog" section |
+| | the blog lines in `llms.txt`, the homepage "Latest from the Blog" section, the assistant's knowledge and `sitemap.xml` (built from the pages) |
 
 Requirements: Node 18 or later. No packages to install.
 
@@ -124,12 +124,12 @@ frequent topic words of each body. It never contains the article text.
 
 ### 10. Sitemap, RSS and publish
 
-Also rebuilt on every run: `blog/feed.xml`, the blog block in `sitemap.xml`, the blog block in
+Also rebuilt on every run: `blog/feed.xml`, `sitemap.xml` (from the pages), the assistant's knowledge, the blog block in
 `llms.txt` and the homepage "Latest from the Blog" section (3 newest articles). Then:
 
 1. Preview with `python3 -m http.server 8765` and open `http://localhost:8765/blog/` and the article.
 2. Check the article at desktop and phone widths.
-3. Commit `blog-src/`, `blog/`, `assets/blog/<slug>/`, `index.html`, `sitemap.xml` and `llms.txt`, then push to `main`. Sevalla deploys in about a minute.
+3. Run `npm run check` (it must say "No errors"), then commit `blog-src/`, `blog/`, `assets/blog/<slug>/`, `index.html`, `sitemap.xml`, `scripts/sitemap-state.json`, `assets/assistant/knowledge.json` and `llms.txt`, and push to `main`. Sevalla deploys in about a minute.
 
 ## Drafts
 

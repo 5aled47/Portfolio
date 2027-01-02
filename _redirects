@@ -4,6 +4,7 @@
 # "404!" is forced: it applies even though the files exist.
 /blog-src/*    /404.html    404!
 /scripts/*     /404.html    404!
+/.github/*     /404.html    404!
 /tools-src/*   /404.html    404!
 /mascot-src/*  /404.html    404!
 /worker/*      /404.html    404!
@@ -27,6 +28,15 @@
 /tools/pagespeed/*            /tools/    301
 /tools/cache-control/*        /tools/header-analyzer/    301
 /tools/php-fpm-calculator/*   /tools/server/    301
+
+# Addresses typed or linked without ".html" go to the real page (permanent), instead of the 404 page.
+# scripts/check-site.mjs checks that every hand-written page outside a folder index has its line here.
+/contact                                  /contact.html                                  301
+/work/kinsta-customer-experience          /work/kinsta-customer-experience.html          301
+/work/whc-support-operations              /work/whc-support-operations.html              301
+/work/oxabox-whmcs-centralization         /work/oxabox-whmcs-centralization.html         301
+/projects/criterion                       /projects/criterion.html                       301
+/projects/hosting-toolkit                 /projects/hosting-toolkit.html                 301
 
 # Any URL with no file gets the branded 404 page, with HTTP status 404.
 # Not forced, so it never hides a page or asset that exists.

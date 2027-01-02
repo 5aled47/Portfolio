@@ -1,0 +1,34 @@
+# Runs on every push and pull request: the site checker (SEO, sitemap, llms.txt, links, structured data,
+# toolkit counts, assistant knowledge), a check that generated files were rebuilt, and both Workers' tests.
+# Read-only: it never deploys (Sevalla deploys main; the Workers are deployed by hand with wrangler).
+name: Site checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build-sitemap reads commit dates for pages it has not seen before
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Site checker
+        run: node scripts/check-site.mjs
+      - name: Generated files are up to date
+        run: |
+          node scripts/build-tools.mjs > /dev/null
+          node scripts/build-blog.mjs > /dev/null
+          node scripts/build-mascot.mjs > /dev/null
+          node scripts/stamp-assets.mjs > /dev/null
+          # knowledge.json carries its build date and the sitemap its own dates; the checker covers both.
+          git diff --exit-code --stat -- . ':(exclude)assets/assistant/knowledge.json' ':(exclude)sitemap.xml' ':(exclude)scripts/sitemap-state.json' \
+            || { echo "::error::Generated files differ from their sources: run npm run tools / npm run blog / npm run mascot and commit."; exit 1; }
+      - name: Toolkit API tests
+        run: node --test worker/test/*.test.mjs
+      - name: Assistant API tests
+        run: node --test assistant-worker/test/*.test.mjs

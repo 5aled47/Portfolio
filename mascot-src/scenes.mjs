@@ -243,5 +243,16 @@ export const SCENES = [
       return shadow(220, 140) + shadow(440, 110) + back + card + bulb + puzzle + front
         + spark(326, 112, 0.8) + spark(548, 160, 0.55, C.cyan)
         + bolt({ face: 'happy', look: [8, -4], tilt: -3, armR: { to: [350, 262], via: [300, 266] } });
-    } }
+    } },
+
+  /* the site assistant: Bolt's head as the chat avatar (the widget button and every answer), and Bolt waving
+     next to a speech bubble on the assistant page. */
+  { id: 'assistant-avatar', vb: [76, 6, 248, 208], alt: 'Bolt, the site\u2019s robot assistant.',
+    svg: () => bolt({ face: 'happy' }) },
+  { id: 'assistant', vb: [40, 0, 470, 425], alt: 'Bolt waving hello next to a speech bubble with three dots.',
+    svg: () => shadow(200, 110)
+      + P('M322 70 Q322 44 348 44 L468 44 Q494 44 494 70 L494 134 Q494 160 468 160 L384 160 L352 190 L356 160 L348 160 Q322 160 322 134 Z', { fill: C.white })
+      + O(368, 102, 9, C.site, { stroke: null }) + O(408, 102, 9, C.siteL, { stroke: null }) + O(448, 102, 9, C.cyan, { stroke: null })
+      + spark(300, 40, 0.6, C.cyan)
+      + bolt({ face: 'happy', look: [6, -2], tilt: 4, armL: { to: [92, 156], via: [96, 236] }, armR: { to: [300, 300], via: [280, 280] } }) }
 ];

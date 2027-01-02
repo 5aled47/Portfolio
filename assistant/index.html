@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Bolt, the site assistant: full page. The chat and the job-description match are built by
+     /assets/assistant/assistant.js inside #bolt-app (the same script is the floating widget on every other page).
+     The API is the assistant Worker (assistant-worker/); the knowledge comes from assets/assistant/knowledge.json,
+     built by npm run assistant. See "The site assistant" in GIVE-THIS-TO-YOUR-AI.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy: scripts, styles, fonts and images only from this site; the assistant API is the only other connection. Keep in sync with GIVE-THIS-TO-YOUR-AI.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://mute-haze-4263.khaled-barbar-8f7.workers.dev; form-action 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<title>Ask Bolt, the AI assistant · Khaled Barbar</title>
+<meta name="description" content="Ask Bolt, an AI assistant that answers questions about Khaled Barbar's experience, skills and projects from his published portfolio, and matches a job description against it.">
+<meta property="og:title" content="Ask Bolt about Khaled Barbar's work">
+<meta property="og:description" content="An AI assistant that answers from Khaled Barbar's published portfolio, with sources, and checks a job description against his experience.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Khaled Barbar">
+<link rel="canonical" href="https://khaledbarbar.me/assistant/">
+<meta property="og:url" content="https://khaledbarbar.me/assistant/">
+<meta property="og:image" content="https://khaledbarbar.me/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Share card: Khaled Barbar, technical support, infrastructure and customer experience.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://khaledbarbar.me/assets/og/home.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://khaledbarbar.me/assistant/#page",
+  "url": "https://khaledbarbar.me/assistant/",
+  "name": "Ask Bolt, the AI assistant",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://khaledbarbar.me/#website" },
+  "about": { "@type": "Person", "@id": "https://khaledbarbar.me/#person", "name": "Khaled Barbar", "url": "https://khaledbarbar.me/" }
+}
+</script>
+
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=e049472139">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=59abbf599a">
+<style>
+  :root{
+    --bg:#0b0c11;--panel:#13151c;--panel2:#171a22;--ink:#f3f4f7;--muted:#9498a3;--line:#262833;
+    --pop:#5b84ff;--ok:#28e08c;--warn:#ffb15c;--bad:#ff8a7a;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{background:var(--bg);overflow-x:clip;}
+  body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;
+    background-image:radial-gradient(48% 40% at 82% 8%,rgba(91,132,255,.13),transparent 70%),radial-gradient(40% 36% at 6% 92%,rgba(242,177,60,.06),transparent 70%);}
+  a{color:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--pop);color:#060b1a;font-weight:600;padding:11px 18px;border-radius:8px;text-decoration:none;transition:top .18s ease;}
+  .skip:focus{top:12px;}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--pop);outline-offset:3px;}
+  /* ---- topbar (same as the case studies) ---- */
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;}
+  .home{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em;color:var(--ink);background:rgba(10,13,16,.74);border:1px solid var(--line);border-radius:999px;padding:9px 16px;transition:border-color .2s ease,color .2s ease;}
+  .home .ar{display:inline-block;transition:transform .2s ease;}
+  .home:hover{border-color:var(--pop);color:var(--pop);}
+  .home:hover .ar{transform:translateX(-4px);}
+  .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 15px;}
+  .eyebrow{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--pop);font-weight:600;margin-bottom:20px;}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,5.4vw,66px);line-height:1.03;letter-spacing:-.035em;max-width:13ch;}
+  .lead{margin-top:24px;font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:#dfe2e8;max-width:40ch;}
+  @media (prefers-reduced-motion: reduce){
+    .home,.home .ar,.send,.btn{transition:none;}
+  }
+  footer{border-top:1px solid var(--line);padding:26px clamp(22px,5vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);max-width:1180px;margin:0 auto;}
+  footer a{color:#c3c7d0;text-decoration:none;}
+  footer a:hover{color:var(--pop);}
+  @media (max-width:900px){
+    .topbar{padding:14px 15px;}
+    .tag{display:none;}
+  }
+</style>
+<style>
+  /* ---- layout: intro on the left, the assistant on the right ---- */
+  .asst{max-width:1240px;margin:0 auto;padding:clamp(18px,4vh,48px) clamp(18px,4vw,48px) 64px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-areas:"intro app" "privacy app";grid-template-rows:auto 1fr;gap:0 clamp(26px,4vw,56px);align-items:start;}
+  .asst__intro{grid-area:intro;} .asst__app{grid-area:app;} .privacy{grid-area:privacy;}
+  .asst h1{font-size:clamp(34px,4vw,52px);max-width:12ch;}
+  .asst .lead{font-size:17px;margin-top:16px;}
+  .asst__bolt{display:block;width:min(100%,280px);height:auto;margin:22px 0 6px;}
+  .asst__intro .eyebrow{margin-bottom:14px;}
+  .asst__tools{display:flex;justify-content:flex-end;margin:-4px 0 10px;}
+  .asst__tools button{font:inherit;font-size:13.5px;font-weight:600;color:#c3c7d0;background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;}
+  .asst__tools button:hover{border-color:var(--pop);color:var(--ink);}
+  .privacy{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:14px;line-height:1.55;color:#c3c7d0;}
+  .privacy h2{font-family:var(--display);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.01em;}
+  .privacy ul{padding-left:18px;display:grid;gap:6px;}
+  .privacy a{color:var(--pop);}
+  .noscript{padding:18px;border:1px solid var(--line);border-radius:16px;}
+  @media (max-width:960px){
+    .asst{grid-template-columns:1fr;grid-template-areas:"intro" "app" "privacy";grid-template-rows:auto;}
+    .asst__bolt{display:none;}
+    .asst .lead{margin-bottom:18px;}
+  }
+</style>
+<link rel="stylesheet" href="/assets/sitenav.css?v=9d2f3cb5a2">
+<link rel="stylesheet" href="/assets/assistant/assistant.css?v=f61b732a21">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <a class="home" href="/"><span class="ar" aria-hidden="true">&#8592;</span> Khaled Barbar</a>
+</div>
+<nav class="sitenav" aria-label="Site">
+  <a href="/#about">About</a>
+  <a href="/blog/">Blog</a>
+  <a href="/tools/">Tools</a>
+  <a href="/contact.html">Contact</a>
+</nav>
+<main id="main" class="asst">
+  <section class="asst__intro" aria-labelledby="asst-h">
+    <p class="eyebrow">AI assistant</p>
+    <h1 id="asst-h">Ask Bolt about Khaled&rsquo;s work.</h1>
+    <p class="lead">Bolt answers questions about Khaled&rsquo;s experience, skills and projects from what&rsquo;s published on this site, and links to the pages it used. Recruiters can also paste a job description to see how his experience matches it.</p>
+    <img class="asst__bolt" src="/assets/illustrations/bolt/assistant.svg?v=6a79131d5c" width="470" height="425" alt="Bolt waving hello next to a speech bubble with three dots.">
+  </section>
+  <section class="asst__app" aria-label="Assistant">
+    <div class="asst__tools"><button type="button" id="bolt-reset">New conversation</button></div>
+    <div id="bolt-app">
+      <noscript><p class="noscript">The assistant needs JavaScript. You can still read Khaled&rsquo;s <a href="/#experience">experience</a> or <a href="/contact.html">contact him</a>.</p></noscript>
+    </div>
+  </section>
+  <section class="privacy" id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">How it works, and your privacy</h2>
+      <ul>
+        <li>Bolt only uses Khaled&rsquo;s published pages and verified profile. AI can still get things wrong: check the linked sources, and ask Khaled for anything decisive.</li>
+        <li>Your messages are processed by Google&rsquo;s Gemini API (free tier). Google may use them to improve its services, and its reviewers may read them once they are disconnected from any account. If Gemini is busy, and for visitors in the EEA, the UK and Switzerland, a backup AI model answers instead.</li>
+        <li>This site stores nothing: no account, no cookies, no saved conversations. The conversation stays in this browser tab and is gone when you close it.</li>
+        <li>Don&rsquo;t share personal, confidential or sensitive information. For a job match, paste the public posting only.</li>
+        <li>To keep it free, each visitor gets a few messages a minute and a daily limit.</li>
+      </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Khaled Barbar</span>
+  <span><a href="/">Portfolio</a> &nbsp;&middot;&nbsp; <a href="/contact.html">Contact</a></span>
+</footer>
+
+<script src="/assets/assistant/assistant.js?v=a65088d52c"></script>
+</body>
+</html>

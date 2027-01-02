@@ -6,9 +6,10 @@
   "license": "MIT",
   "scripts": {
     "build": "echo \"Static site: no build step. Publish the repository root.\"",
-    "blog": "node scripts/build-blog.mjs && node scripts/stamp-assets.mjs",
-    "tools": "node scripts/build-tools.mjs && node scripts/stamp-assets.mjs",
+    "blog": "node scripts/build-blog.mjs && node scripts/build-assistant.mjs && node scripts/stamp-assets.mjs",
+    "tools": "node scripts/build-tools.mjs && node scripts/build-assistant.mjs && node scripts/stamp-assets.mjs",
     "stamp": "node scripts/stamp-assets.mjs",
-    "mascot": "node scripts/build-mascot.mjs"
+    "mascot": "node scripts/build-mascot.mjs",
+    "assistant": "node scripts/build-assistant.mjs"
   }
 }
